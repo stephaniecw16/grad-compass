@@ -16,31 +16,36 @@ Read the career-visibility/economic-context discussion, curriculum recommendatio
 
 The design follows the paper's distinction between first-generation status and financial circumstances, ability, family support or aspirations. Family/community commitments are treated as assets and priorities. The page does not claim all first-generation students share the same experiences or that career uncertainty explains a student's actual degree choice.
 
+## Current Revision
+
+The owner requested a mathematics-only Section 02. Computing salary/commitment series and the comparison toggle were removed from the rendered charts, data table and CSV. The section introduction now quotes the manuscript exactly: “Career visibility also concerns knowing how a subject connects to work.” The quotation is from the Economic Context and the Visibility of Mathematical Futures subsection, read in the prior source review. Visitor-facing draft/reproduction process notes were removed; normal title/author attribution and statistical scope remain. The related-field guidance elsewhere is unchanged.
+
+The new [community-resource research inventory](MATH-COMMUNITY-RESOURCES.md) covers the Resources and Community subtab.
+
 ## Visual 1: Expected New-Doctorate Salaries
 
-| 2024 position type | Mathematics and statistics | Computer and information sciences | Source |
-| --- | ---: | ---: | --- |
-| Industry or business, non-postdoc | $150,000 | $180,000 | NCSES SED Table 6-7 |
-| Academia, non-postdoc | $68,000 | $100,000 | NCSES SED Table 6-7 |
-| Postdoctoral study | $70,000 | $70,000 | NCSES SED Table 6-6 |
+| 2024 position type | Mathematics and statistics | Source |
+| --- | ---: | --- |
+| Industry or business, non-postdoc | $150,000 | NCSES SED Table 6-7 |
+| Academia, non-postdoc | $68,000 | NCSES SED Table 6-7 |
+| Postdoctoral study | $70,000 | NCSES SED Table 6-6 |
 
 - [Table 6-7: salary by employment sector](https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab006-007.pdf).
 - [Table 6-6: salary by postgraduation plan](https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab006-006.pdf).
 
 Population: new research doctorate recipients from U.S. institutions who reported salary and definite relevant U.S. commitments, including some returning to earlier employment. These are expected basic annual salaries, not bonuses/total compensation. Mathematics and statistics is a broad field, not a pure-mathematics-only outcome. The three position categories must not be interpreted as placement proportions.
 
-Use direct detailed tables for sector definitions. The related NCSES InfoChart has a broad explanatory industry note; Table 6-7 separately identifies industry/business, government, nonprofits and other employment. Do not merge those sectors or infer an industry share from salary medians. The chart uses a common $0–$200,000 scale, an optional computing series, printed values and a data table. Field differences are descriptive, not causal comparisons between equivalent applicants.
+Use direct detailed tables for sector definitions. The related NCSES InfoChart has a broad explanatory industry note; Table 6-7 separately identifies industry/business, government, nonprofits and other employment. Do not merge those sectors or infer an industry share from salary medians. The chart uses a common $0–$200,000 scale, printed values and a data table. Sector differences describe selected commitments, not causal degree returns.
 
 ## Visual 2: Definite Commitments at Survey Completion
 
 | 2024 trend broad field | Percent |
 | --- | ---: |
 | Mathematics and statistics | 71.6% |
-| Computer and information sciences | 75.7% |
 
 [NCSES, Doctorate Recipients from U.S. Universities: 2024, Postgraduation Trends, Figure 11](https://ncses.nsf.gov/pubs/nsf26315/report/postgraduation-trends).
 
-Denominator: recipients responding to the postgraduation-status question, not all entrants to a PhD. Commitments include employment and postdoctoral training. People without definite commitments at that time are not necessarily unemployed later. The chart has a common 0–100% scale. Neither series is broken out by first-generation status.
+Denominator: recipients responding to the postgraduation-status question, not all entrants to a PhD. Commitments include employment and postdoctoral training. People without definite commitments at that time are not necessarily unemployed later. The chart has a common 0–100% scale. This result is not broken out by first-generation status.
 
 ## Visual 3: Occupation-Wide Wages
 
@@ -71,4 +76,4 @@ Fifteen public references are recorded in `src/catalog/math-outcomes.js`, with t
 - Separate `math-outcomes.js` evidence records, `outcomes-view.js` rendering/controls and scoped `outcomes.css`; existing browser JavaScript and build allowlist retained, with no new dependency.
 - Public `#why-math` route and homepage entry. Interest filters, chart-series toggle and section jumps retain keyboard focus and do not write account data.
 - Source-linked CSV contains chart values, populations, years and units only; no account records or private manuscript links. Salary table and printed numeric labels provide alternatives to color/visual length.
-- All 30 Chromium/WebKit cases and 25 model/catalog/research checks passed. Browser coverage includes public access during account-config outage, filters/reset, chart toggling/table/source links/CSV and 390px layout. Standard source, lint, formatting, type-contract and static-build checks passed. Local visual review inspected hero and salary chart.
+- All 32 Chromium/WebKit cases and 27 model/catalog/research checks passed. Browser coverage includes public access during account-config outage, filters/reset, math-only table/source links/CSV, resource navigation and 390px layout. Standard source, lint, formatting, type-contract and static-build checks passed. Local visual review inspected hero and salary chart.

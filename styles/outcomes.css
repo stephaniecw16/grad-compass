@@ -219,10 +219,6 @@
 .math-bar {
   background: var(--green);
 }
-.computing-key,
-.computing-bar {
-  background: var(--outcome-accent);
-}
 .outcome-toggle {
   font-size: 0.8rem;
   margin-bottom: 1.3rem;
@@ -323,9 +319,6 @@
   height: 100%;
   background: var(--green);
   border-radius: 4px;
-}
-.commitment-row:nth-of-type(2) .commitment-track > span {
-  background: var(--outcome-accent);
 }
 .outcome-takeaway {
   padding: 1rem;
@@ -457,6 +450,112 @@
     left: 7px;
   }
   .outcome-jump-nav button {
+    font-size: 0.8rem;
+    padding: 0.6rem;
+  }
+}
+
+/* Linked subtabs support direct URLs and normal browser history. */
+.math-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: var(--soft);
+  border-radius: 12px;
+  width: fit-content;
+}
+.math-subtabs a {
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 9px;
+  font-size: 0.88rem;
+}
+.math-subtabs a[aria-current='page'] {
+  background: white;
+  box-shadow: 0 1px 4px #213b3512;
+}
+.outcome-manuscript-quote {
+  border-left: 3px solid var(--outcome-accent);
+  margin: 0 0 2rem;
+  padding: 0.5rem 1.5rem;
+  max-width: 940px;
+}
+.outcome-manuscript-quote blockquote {
+  margin: 0;
+  font:
+    1.3rem/1.6 Georgia,
+    serif;
+}
+.outcome-manuscript-quote figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.math-resources-intro {
+  max-width: 850px;
+  padding: 2.3rem 0 1rem;
+}
+.math-resources-intro h2 {
+  font:
+    2.8rem/1.15 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.math-resource-tools {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  padding: 1.4rem;
+  margin-bottom: 1.4rem;
+}
+.math-filter-label {
+  font-size: 0.83rem;
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+.math-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.math-resource-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.6rem;
+}
+.math-resource-card h3 {
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+}
+.math-resource-card dt {
+  font-weight: 650;
+  font-size: 0.85rem;
+  margin: 1.1rem 0 0.3rem;
+}
+.math-resource-card dd {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.math-resource-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 0.25rem 0.65rem;
+  background: var(--soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .math-resource-grid {
+    grid-template-columns: 1fr;
+  }
+  .math-resources-intro h2 {
+    font-size: 2.1rem;
+  }
+  .math-subtabs a {
     font-size: 0.8rem;
     padding: 0.6rem;
   }

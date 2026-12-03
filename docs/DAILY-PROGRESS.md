@@ -1,5 +1,15 @@
 # Daily Progress
 
+## December 3, 2026 — Math-Only Outcomes and Community Resources
+
+- Removed computer/information-science comparisons from Section 02, the salary table and the downloadable dataset. Retained sourced mathematics/statistics values and clearly distinguished occupation-wide wages.
+- Replaced the Section 02 introduction with the exact manuscript sentence “Career visibility also concerns knowing how a subject connects to work.” Retained attribution and removed the visitor-facing author-review/reproduction notes.
+- Added Careers and Outcomes / Resources and Community subtabs with direct hash URLs, browser history and a shared active Why Math? parent tab.
+- Researched nine mathematics resources: EDGE, NCUWM, GROW, AWM Research Symposium, AWM Mentor Network, AWM Student Chapters, Math Alliance/F-GAP, Field of Dreams and NAM Undergraduate MATHFest. Included eligibility, starting steps, costs/support, dates/status, checked dates and source links.
+- Preserved key distinctions: EDGE 2027 is pending funding; NCUWM registration is closed and its current name is Undergraduate Wisdom in Mathematics; GROW 2026 and NAM 2026 are past editions; many conferences welcome all genders. Unverified future dates/funding are not invented.
+- All 32 Chromium/WebKit browser cases and 27 model/catalog/research checks passed, including subtab navigation/history, composable filters, reset/empty states, mobile width, closed-cycle handling and absence of the removed chart comparison. Source checks, lint, formatting, type contracts and build passed. Local visual review confirmed resources and quote/math-only chart.
+- Updated README, research and verification documentation. Account data, database permissions, 742 AMS listings and deployment protection are unchanged.
+
 ## December 3, 2026 — Why Math? Career Visibility and Outcomes
 
 - Added a public Why Math? tab and homepage entry, available without signup or online account configuration. Kept all 742 AMS records, saved IDs and account storage unchanged.

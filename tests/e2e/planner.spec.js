@@ -377,17 +377,21 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await page.getByRole('button', { name: 'See the Outcome Data', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Real Numbers. Clear Context.' })).toBeFocused();
   await expect(page.locator('#outcome-salary')).toContainText('$150,000');
-  await expect(page.locator('#outcome-salary')).toContainText('$180,000');
-  await page.getByRole('button', { name: 'Hide Computing Comparison' }).click();
-  await expect(page.locator('#outcome-salary .computing-bar')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Show Computing Comparison' }).click();
-  await expect(page.locator('#outcome-salary .computing-bar')).toHaveCount(3);
+  await expect(page.locator('#outcome-evidence')).not.toContainText(
+    'Computer and Information Sciences',
+  );
+  await expect(page.locator('#outcome-compare')).toHaveCount(0);
+  await expect(page.locator('.outcome-manuscript-quote')).toContainText(
+    'Career visibility also concerns knowing how a subject connects to work.',
+  );
   await page.getByText('View Salary Data Table', { exact: true }).click();
   await expect(
     page.getByRole('table').filter({ hasText: '2024 Expected Basic Annual Salary' }),
   ).toBeVisible();
   await expect(page.locator('.outcome-commitments')).toContainText('71.6%');
-  await expect(page.locator('.outcome-commitments')).toContainText('75.7%');
+  await expect(page.locator('.outcome-commitments')).not.toContainText('75.7%');
+  await expect(page.locator('#outcome-access')).not.toContainText('Author-review');
+  await expect(page.locator('#outcome-access')).not.toContainText('not reproduced');
   await expect(page.locator('.outcome-commitments')).toContainText('not necessarily unemployed');
   await expect(page.locator('#outcome-access')).toContainText(
     '13 survey responses and five linked student interviews',
@@ -420,4 +424,44 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
     page.getByRole('heading', { name: 'You Deserve a Map, Not a Guessing Game.' }),
   ).toBeFocused();
   await expect(page.locator('#outcome-access')).toContainText('Your Background Is Not a Deficit.');
+});
+
+test('math resources subtabs expose official eligibility, closed cycles and composable filters', async ({
+  page,
+}) => {
+  await page.goto('/#why-math');
+  await page.getByRole('link', { name: 'Resources and Community', exact: true }).click();
+  await expect(page).toHaveURL(/#math-resources$/);
+  await expect(page.locator('.tabs a[href="#why-math"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.math-subtabs a[href="#math-resources"]')).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(page.locator('.math-resource-card')).toHaveCount(9);
+  await expect(page.locator('[data-resource="edge"]')).toContainText('February 12, 2027');
+  await expect(page.locator('[data-resource="edge"]')).toContainText('Funding Pending');
+  await expect(page.locator('[data-resource="edge"] a').first()).toHaveAttribute(
+    'href',
+    'https://www.mathprograms.org/db/programs/1956',
+  );
+  await expect(page.locator('[data-resource="ncuwm"]')).toContainText('Registration Closed');
+  await expect(page.locator('[data-resource="grow"]')).toContainText('Past Edition');
+  await page.getByRole('button', { name: 'Women and Gender Minorities', exact: true }).click();
+  await page.getByRole('button', { name: 'Conferences', exact: true }).click();
+  await expect(page.locator('.math-resource-card')).toHaveCount(3);
+  await page.getByLabel('Search Math Resources').fill('AWM');
+  await expect(page.locator('.math-resource-card')).toHaveCount(1);
+  await expect(page.locator('.math-resource-card')).toContainText('May 21–23, 2027');
+  await page.getByLabel('Search Math Resources').fill('no-matching-resource');
+  await expect(page.getByRole('heading', { name: 'No Matching Resources' })).toBeVisible();
+  await page.getByRole('button', { name: 'Clear Filters', exact: true }).click();
+  await expect(page.locator('.math-resource-card')).toHaveCount(9);
+  await page.getByRole('button', { name: 'First-Generation and Access', exact: true }).click();
+  await expect(page.locator('[data-resource="math-alliance"]')).toBeVisible();
+  await page.getByRole('link', { name: 'Careers and Outcomes', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /A Math Degree/ })).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-resource="math-alliance"]')).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

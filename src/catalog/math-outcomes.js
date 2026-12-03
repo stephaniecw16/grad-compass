@@ -98,16 +98,13 @@ export const outcomeSources = {
   },
 };
 
-// All three series share a 2024 cohort. Postdocs are shown separately from jobs.
+// All three position types share a 2024 mathematics/statistics cohort.
 export const phdSalary = [
-  { sector: 'Industry or Business', math: 150000, computing: 180000, source: 'salary' },
-  { sector: 'Academia · Non-Postdoc', math: 68000, computing: 100000, source: 'salary' },
-  { sector: 'Postdoctoral Study', math: 70000, computing: 70000, source: 'postdoc' },
+  { sector: 'Industry or Business', math: 150000, source: 'salary' },
+  { sector: 'Academia · Non-Postdoc', math: 68000, source: 'salary' },
+  { sector: 'Postdoctoral Study', math: 70000, source: 'postdoc' },
 ];
-export const doctorateCommitments = [
-  { field: 'Mathematics and Statistics', percent: 71.6 },
-  { field: 'Computer and Information Sciences', percent: 75.7 },
-];
+export const doctorateCommitments = [{ field: 'Mathematics and Statistics', percent: 71.6 }];
 export const occupationWages = [
   { occupation: 'Operations Research Analysts', median: 88940, source: 'operations' },
   { occupation: 'Statisticians', median: 105650, source: 'statistics' },
@@ -205,21 +202,16 @@ export const careerPaths = [
 /** Portable chart evidence only: never include account data or private manuscript links. */
 export function outcomesCsv() {
   const rows = [['Dataset', 'Population', 'Year', 'Category', 'Value', 'Unit', 'Source']];
-  for (const row of phdSalary) {
-    for (const [field, name] of [
-      ['math', 'Mathematics and statistics'],
-      ['computing', 'Computer and information sciences'],
-    ])
-      rows.push([
-        'SED salary',
-        'New U.S. research doctorates with definite U.S. plans and reported salary',
-        2024,
-        `${name}: ${row.sector}`,
-        row[field],
-        'USD per year, median expected basic salary',
-        outcomeSources[row.source].url,
-      ]);
-  }
+  for (const row of phdSalary)
+    rows.push([
+      'SED salary',
+      'New U.S. research doctorates with definite U.S. plans and reported salary',
+      2024,
+      `Mathematics and statistics: ${row.sector}`,
+      row.math,
+      'USD per year, median expected basic salary',
+      outcomeSources[row.source].url,
+    ]);
   for (const row of doctorateCommitments)
     rows.push([
       'SED commitments',
@@ -246,3 +238,10 @@ export function outcomesCsv() {
       .join('\r\n') + '\r\n'
   );
 }
+
+// Exact narrative quotation from the owner-provided manuscript, read December 3, 2026.
+export const manuscriptQuote = {
+  text: 'Career visibility also concerns knowing how a subject connects to work.',
+  authors: 'Stephanie Wang, Anuraag Kumar and Robin Frye',
+  title: 'Making Mathematics a Viable and Visible Choice',
+};

@@ -1,5 +1,12 @@
 # Verification
 
+## Math-Only Outcomes and Resource Subtabs · December 3, 2026
+
+- All 32 Chromium/WebKit browser cases and 27 model/catalog/research checks passed. Added coverage for resource subtabs/direct URLs/parent highlighting/browser history, official links, eligibility/status text, combined audience/type/search filters, empty/reset states and 390px layout.
+- Updated chart regressions require no computer/information-science comparison in Section 02 or CSV; the manuscript quotation, retained math values and removal of draft/reproduction notes are covered.
+- Resource models test unique records, sourced participation/cost/starting-step fields, NCUWM’s closed registration and all-gender age/stage criteria, EDGE’s funding condition, future deadline expiry and past-edition transitions.
+- Source/dependency checks, lint, formatting, type contracts and allowlisted build passed. Local visual inspection reviewed both subtabs and the quotation above the math-only salary chart. No auth/database changes were made.
+
 ## Why Math? · December 3, 2026
 
 - All 30 Chromium/WebKit browser cases passed, including public access after account configuration returns HTTP 503, six-path filtering/reset, focused section navigation, comparison toggling, source links, the salary table, CSV download, directory return and narrow-screen layout. Existing signup, local account isolation, saving, comparisons, deadlines and funding/writing journeys remain green.

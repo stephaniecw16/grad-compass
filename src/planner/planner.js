@@ -1,3 +1,4 @@
+import { drawMathResources, handleMathResourceEvent } from './math-resources-view.js';
 import { drawOutcomes, handleOutcomesClick } from './outcomes-view.js';
 import { departmentInfo } from '../catalog/department-info.js';
 import {
@@ -71,6 +72,7 @@ function route() {
   return [
     'directory',
     'why-math',
+    'math-resources',
     'funding',
     'requirements',
     'compare',
@@ -252,7 +254,8 @@ function drawAbout() {
 function render() {
   const key = route();
   document.querySelectorAll('.tabs a').forEach((a) => {
-    if (a.hash === '#' + key) a.setAttribute('aria-current', 'page');
+    if (a.hash === '#' + (key === 'math-resources' ? 'why-math' : key))
+      a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   document.querySelector('#hero').hidden = key !== 'directory' || !!location.hash;
@@ -268,6 +271,7 @@ function render() {
   ({
     directory: drawDirectory,
     'why-math': () => drawOutcomes(view),
+    'math-resources': () => drawMathResources(view),
     funding: () => drawFunding(view),
     requirements: () => drawWriting(view, plan.saved),
     compare: drawComparison,
@@ -298,6 +302,7 @@ function confirmDiscard() {
   return !dirty || confirm('You have unsaved changes. Leave this page and discard them?');
 }
 view.addEventListener('input', (event) => {
+  if (handleMathResourceEvent(event, view)) return;
   handleResearchEvent(event, view, plan.saved);
   const id = event.target.id;
   if (id === 'search') {
@@ -365,6 +370,7 @@ view.addEventListener('submit', async (event) => {
 async function actions(event) {
   const button = event.target.closest('button');
   if (!button || saving) return;
+  if (handleMathResourceEvent(event, view)) return;
   if (handleOutcomesClick(event, view)) return;
   handleResearchEvent(event, view, plan.saved);
   if (button.dataset.writing) {

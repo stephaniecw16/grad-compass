@@ -1,3 +1,4 @@
+import { mathSubnavigation } from './math-resources-view.js';
 import { html, sourceLink } from './markup.js';
 import {
   outcomesCheckedOn,
@@ -7,10 +8,10 @@ import {
   occupationWages,
   careerPaths,
   outcomesCsv,
+  manuscriptQuote,
 } from '../catalog/math-outcomes.js';
 
 let selectedArea = 'All Paths';
-let compareComputing = true;
 const dollars = (amount) => '$' + amount.toLocaleString('en-US');
 const cite = (...keys) =>
   `<div class="outcome-citations">${keys.map((key) => sourceLink(outcomeSources[key].url, outcomeSources[key].label)).join('')}</div>`;
@@ -19,77 +20,42 @@ const sectionHead = (number, title, description) =>
 <span class="outcome-number">${number}</span>
 <div>
 <h3>${title}</h3>
-<p>${description}</p>
+${description ? `<p>${description}</p>` : ''}
 </div>
 </div>`;
 
 function salaryChart() {
   return `<figure class="outcome-figure" aria-labelledby="salary-title">
-<figcaption>
-<p class="eyebrow">After the Doctorate · U.S. Commitments · 2024</p>
-<h4 id="salary-title">Different Sectors. Different Starting Points.</h4>
-<p>Median expected basic annual salary, among new research doctorates reporting salary and definite U.S. commitments.</p>
-</figcaption>
-<div class="outcome-legend">
-<span>
-<i class="math-key">
-</i> Mathematics and Statistics</span>
-<span ${compareComputing ? '' : 'hidden'}>
-<i class="computing-key">
-</i> Computer and Information Sciences</span>
-</div>
-<button class="small outcome-toggle" type="button" id="outcome-compare" aria-pressed="${compareComputing}">${compareComputing ? 'Hide' : 'Show'} Computing Comparison</button>
-<div class="salary-chart">
-<div class="outcome-axis">
-<span>$0</span>
-<span>$100k</span>
-<span>$200k</span>
-</div>${phdSalary
-    .map(
-      (row) => `<div class="salary-group">
-<h5>${html(row.sector)}</h5>
-<div class="salary-track">
-<div class="salary-bar math-bar" style="width:${row.math / 2000}%" aria-hidden="true">
-</div>
-<span>${dollars(row.math)}<span class="outcome-sr-only"> · Mathematics and Statistics</span>
-</span>
-</div>${
-        compareComputing
-          ? `<div class="salary-track">
-<div class="salary-bar computing-bar" style="width:${row.computing / 2000}%" aria-hidden="true">
-</div>
-<span>${dollars(row.computing)}<span class="outcome-sr-only"> · Computer and Information Sciences</span>
-</span>
-</div>`
-          : ''
-      }</div>`,
-    )
-    .join('')}</div>
-<p class="outcome-note">Math/statistics is a broad field, not pure mathematics alone. Non-postdoc sector values come from Table 6-7; postdoc values come from Table 6-6. These are selected groups with commitments, not all graduates. They do not measure the wage gain caused by a degree or predict your offer.</p>${cite('salary', 'postdoc')}<details class="outcome-data">
-<summary>View Salary Data Table</summary>
-<div class="table-wrap">
-<table>
-<caption>2024 Expected Basic Annual Salary · USD</caption>
-<thead>
-<tr>
-<th scope="col">Position</th>
-<th scope="col">Math and Statistics</th>
-<th scope="col">Computer and Information Sciences</th>
-</tr>
-</thead>
-<tbody>${phdSalary
-    .map(
-      (r) => `<tr>
-<th scope="row">${html(r.sector)}</th>
-<td>${dollars(r.math)}</td>
-<td>${dollars(r.computing)}</td>
-</tr>`,
-    )
-    .join('')}</tbody>
-</table>
-</div>
-</details>
-</figure>`;
+    <figcaption>
+      <p class="eyebrow">After the Doctorate · Mathematics and Statistics · 2024</p>
+      <h4 id="salary-title">Different Sectors. Different Starting Points.</h4>
+      <p>Median expected basic annual salary, among new research doctorates reporting salary and definite U.S. commitments.</p>
+    </figcaption>
+    <div class="salary-chart">
+      <div class="outcome-axis"><span>$0</span><span>$100k</span><span>$200k</span></div>
+      ${phdSalary
+        .map(
+          (row) => `<div class="salary-group">
+        <h5>${html(row.sector)}</h5>
+        <div class="salary-track">
+          <div class="salary-bar math-bar" style="width:${row.math / 2000}%" aria-hidden="true"></div>
+          <span>${dollars(row.math)}</span>
+        </div>
+      </div>`,
+        )
+        .join('')}
+    </div>
+    <p class="outcome-note">Math/statistics is a broad field, not pure mathematics alone. Non-postdoc sector values come from Table 6-7; postdoc values come from Table 6-6. These are selected groups with commitments, not all graduates. They do not measure the wage gain caused by a degree or predict your offer.</p>
+    ${cite('salary', 'postdoc')}
+    <details class="outcome-data">
+      <summary>View Salary Data Table</summary>
+      <div class="table-wrap"><table>
+        <caption>2024 Expected Basic Annual Salary · USD</caption>
+        <thead><tr><th scope="col">Position</th><th scope="col">Mathematics and Statistics</th></tr></thead>
+        <tbody>${phdSalary.map((row) => `<tr><th scope="row">${html(row.sector)}</th><td>${dollars(row.math)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </details>
+  </figure>`;
 }
 function commitmentChart() {
   return `<figure class="outcome-figure outcome-commitments" aria-labelledby="commitment-title">
@@ -228,7 +194,7 @@ function pathwaySection() {
 }
 
 function evidenceSection() {
-  return `<section id="outcome-evidence" class="outcome-section">${sectionHead('02', 'Real Numbers. Clear Context.', 'Read the population and year with every chart. A graduate outcome, an occupation’s wage, and a return on education are different measures.')}<div id="outcome-salary">${salaryChart()}</div>
+  return `<section id="outcome-evidence" class="outcome-section">${sectionHead('02', 'Real Numbers. Clear Context.', '')}<figure class="outcome-manuscript-quote"><blockquote><p>“${html(manuscriptQuote.text)}”</p></blockquote><figcaption>${html(manuscriptQuote.authors)} · <cite>${html(manuscriptQuote.title)}</cite></figcaption></figure><div id="outcome-salary">${salaryChart()}</div>
 <div class="outcome-evidence-grid">${commitmentChart()}<article class="outcome-context-card">
 <p class="eyebrow">What the Evidence Can’t Tell You</p>
 <h4>Your Route Is More Specific Than an Average.</h4>
@@ -236,7 +202,7 @@ function evidenceSection() {
 <li>National math/statistics results combine different subfields and institutions.</li>
 <li>Reported salaries exclude people without a reported salary and definite relevant commitment.</li>
 <li>A postdoc is a temporary research or training position, not a permanent faculty appointment.</li>
-<li>These data do not establish a first-generation math-versus-CS information gap or predict an individual student’s outcome.</li>
+<li>National averages do not predict an individual student’s outcome.</li>
 </ul>
 <p>Compare actual programs’ alumni destinations, completion rates, funding guarantees and support for the kind of work you want.</p>
 <a class="button" href="#compare">Compare Programs</a>
@@ -330,7 +296,7 @@ function accessSection() {
 <p class="eyebrow">Informed by Stephanie Wang, Anuraag Kumar and Robin Frye</p>
 <h4>Making Mathematics a Viable and Visible Choice</h4>
 <p>The authors’ working manuscript connects career visibility, financial feasibility, peer community and explicit guidance. Its exploratory Rochester case includes 13 survey responses and five linked student interviews. It informs this page’s design; it is not a national outcome estimate or a tested intervention.</p>
-<p class="quiet">Full manuscript title: <em>Making Mathematics a Viable and Visible Choice: First-Generation Students, Early Course Pathways, and Curriculum Design.</em> Author-review draft read with permission, December 3, 2026. Private interview text and access links are not reproduced.</p>
+<p class="quiet"><cite>Making Mathematics a Viable and Visible Choice: First-Generation Students, Early Course Pathways, and Curriculum Design.</cite></p>
 </div>
 <div class="outcome-access-grid">
 <article>
@@ -361,7 +327,7 @@ function accessSection() {
 }
 
 function sourcesSection() {
-  return `<section id="outcome-sources" class="outcome-section outcome-source-list">${sectionHead('05', 'Follow the Evidence', 'Sources checked December 3, 2026. Government statistics, research abstracts, professional guidance and an unpublished manuscript serve different purposes.')}<ol>${Object.entries(
+  return `<section id="outcome-sources" class="outcome-section outcome-source-list">${sectionHead('05', 'Follow the Evidence', 'Explore the government data, research and professional guidance behind this page. Sources checked December 3, 2026.')}<ol>${Object.entries(
     outcomeSources,
   )
     .map(
@@ -380,7 +346,7 @@ function sourcesSection() {
 
 /** A public learning pane. It never reads or writes a student's planning record. */
 export function drawOutcomes(view) {
-  view.innerHTML = `<div class="outcomes">${heroSection()}${jumpNavigation()}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
+  view.innerHTML = `${mathSubnavigation('outcomes')}<div class="outcomes">${heroSection()}${jumpNavigation()}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
   drawPaths(view);
 }
 
@@ -401,12 +367,6 @@ export function handleOutcomesClick(event, view) {
   if (button.dataset.outcomeArea) {
     selectedArea = button.dataset.outcomeArea;
     drawPaths(view);
-    return true;
-  }
-  if (button.id === 'outcome-compare') {
-    compareComputing = !compareComputing;
-    view.querySelector('#outcome-salary').innerHTML = salaryChart();
-    view.querySelector('#outcome-compare').focus({ preventScroll: true });
     return true;
   }
   if (button.id === 'outcome-download') {
