@@ -1,3 +1,4 @@
+import { drawOutcomes, handleOutcomesClick } from './outcomes-view.js';
 import { departmentInfo } from '../catalog/department-info.js';
 import {
   drawFunding,
@@ -69,6 +70,7 @@ function route() {
   const key = location.hash.slice(1);
   return [
     'directory',
+    'why-math',
     'funding',
     'requirements',
     'compare',
@@ -265,6 +267,7 @@ function render() {
   }
   ({
     directory: drawDirectory,
+    'why-math': () => drawOutcomes(view),
     funding: () => drawFunding(view),
     requirements: () => drawWriting(view, plan.saved),
     compare: drawComparison,
@@ -362,6 +365,7 @@ view.addEventListener('submit', async (event) => {
 async function actions(event) {
   const button = event.target.closest('button');
   if (!button || saving) return;
+  if (handleOutcomesClick(event, view)) return;
   handleResearchEvent(event, view, plan.saved);
   if (button.dataset.writing) {
     if (!confirmDiscard()) return;

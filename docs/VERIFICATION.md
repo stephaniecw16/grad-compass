@@ -1,5 +1,12 @@
 # Verification
 
+## Why Math? · December 3, 2026
+
+- All 30 Chromium/WebKit browser cases passed, including public access after account configuration returns HTTP 503, six-path filtering/reset, focused section navigation, comparison toggling, source links, the salary table, CSV download, directory return and narrow-screen layout. Existing signup, local account isolation, saving, comparisons, deadlines and funding/writing journeys remain green.
+- All 25 model/catalog/research checks passed. New evidence checks retain the exact reviewed source values, valid government-source references, chart bounds, separate 2024/2025 cohorts, source-linked export units and exclusion of private manuscript/session data from exports.
+- Source/dependency validation, ESLint, Prettier, type contracts and the allowlisted static build passed. Local visual inspection reviewed the hero and the full-width, zero-based salary bars. No online student records were changed or used for this public content feature.
+- Research limitations and primary data tables are documented in [MATH-OUTCOMES-RESEARCH.md](MATH-OUTCOMES-RESEARCH.md). The page does not estimate a causal degree wage premium, first-generation population preference gap, graduate completion probability or individual employment guarantee.
+
 ## Full AMS Directory · November 23, 2026
 
 - Snapshot completeness: all 742 unique AMS IDs; 1,295 degree tracks; all 25 original saved IDs preserved. Duplicated departments remain separate listings.

@@ -1,0 +1,463 @@
+/* Career guidance stays visually distinct without changing the planning workspace. */
+.outcomes {
+  --outcome-accent: #9b573d;
+  --outcome-cream: #f5f0e5;
+  line-height: 1.7;
+}
+.outcomes h3,
+.outcomes h4,
+.outcomes h5 {
+  line-height: 1.3;
+}
+.outcomes h4 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0 0.8rem;
+}
+.outcomes h5 {
+  font-size: 0.84rem;
+  margin: 1.25rem 0 0.35rem;
+}
+.outcome-hero {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 3.5rem;
+  padding: 2.5rem 0 3rem;
+  align-items: center;
+}
+.outcome-hero h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 4.1vw, 3.65rem);
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  margin: 1rem 0 1.4rem;
+}
+.outcome-hero h2 em {
+  color: #58725e;
+}
+.outcome-lead {
+  font-size: 1.12rem;
+}
+.outcome-hero-card {
+  position: relative;
+  background: var(--outcome-cream);
+  border: 1px solid #e7e1d3;
+  border-radius: 90px 18px 18px 18px;
+  padding: 2.6rem 2rem 1.5rem;
+  overflow: hidden;
+}
+.outcome-hero-symbol {
+  position: absolute;
+  font:
+    11rem Georgia,
+    serif;
+  color: #e6dfcb;
+  top: -3rem;
+  right: 0;
+  transform: rotate(-18deg);
+}
+.outcome-hero-card > p,
+.outcome-hero-card > div {
+  position: relative;
+}
+.outcome-hero-question {
+  font:
+    1.8rem/1.3 Georgia,
+    serif;
+}
+.outcome-hero-card > div {
+  padding: 0.8rem 0;
+  border-top: 1px solid #ded8c9;
+  font-size: 0.88rem;
+}
+.outcome-hero-card > div span {
+  color: var(--outcome-accent);
+  margin-right: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+.outcome-jump-nav,
+.outcome-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.outcome-jump-nav {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.outcome-jump-nav button {
+  background: transparent;
+  border: 0;
+  font-size: 0.86rem;
+}
+.outcome-section {
+  padding: 3.2rem 0 0;
+  scroll-margin-top: 1.5rem;
+}
+.outcome-section-heading {
+  display: flex;
+  gap: 1.3rem;
+  max-width: 800px;
+  margin-bottom: 1.7rem;
+}
+.outcome-number {
+  padding-top: 0.4rem;
+  color: var(--outcome-accent);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.outcome-section-heading h3 {
+  font-size: clamp(1.6rem, 2.7vw, 2.1rem);
+  letter-spacing: -0.025em;
+  margin: 0 0 0.6rem;
+}
+.outcome-section-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+.outcome-filters button {
+  border-radius: 30px;
+  font-size: 0.8rem;
+  padding: 0.6rem 0.9rem;
+}
+.outcome-filters button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.outcome-path-grid,
+.outcome-degree-grid,
+.outcome-access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.outcome-path,
+.outcome-degree-grid > article,
+.outcome-access-grid > article {
+  min-width: 0;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.outcome-path p,
+.outcome-degree-grid p,
+.outcome-access-grid p {
+  font-size: 0.9rem;
+}
+.path-symbol {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--green);
+  font:
+    1.75rem Georgia,
+    serif;
+}
+.outcome-roles {
+  color: var(--green);
+  font-weight: 600;
+}
+.outcome-next {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+.outcome-next p {
+  margin-top: 0.3rem;
+}
+.outcome-citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+.outcome-profile-strip {
+  margin-top: 1.5rem;
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 1.4rem 1.7rem;
+}
+.outcome-profile-strip p {
+  max-width: 870px;
+}
+.outcome-figure {
+  margin: 0 0 1.3rem;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 2rem;
+  border-radius: 18px;
+  min-width: 0;
+}
+.outcome-figure figcaption p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 850px;
+}
+.outcome-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.82rem;
+  margin: 1rem 0;
+}
+.outcome-legend i {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+}
+.math-key,
+.math-bar {
+  background: var(--green);
+}
+.computing-key,
+.computing-bar {
+  background: var(--outcome-accent);
+}
+.outcome-toggle {
+  font-size: 0.8rem;
+  margin-bottom: 1.3rem;
+}
+.outcome-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.salary-group {
+  margin-bottom: 1.5rem;
+}
+.salary-group h5 {
+  margin: 0.7rem 0 0.5rem;
+}
+.salary-track {
+  position: relative;
+  height: 34px;
+  margin: 0.35rem 0;
+  background: repeating-linear-gradient(
+    to right,
+    #f1f4ef 0,
+    #f1f4ef calc(25% - 1px),
+    #dce4dc calc(25% - 1px),
+    #dce4dc 25%
+  );
+  border-radius: 5px;
+}
+.salary-bar {
+  height: 100%;
+  border-radius: 5px;
+}
+.salary-track > span {
+  position: absolute;
+  left: 10px;
+  top: 3px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.outcome-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.outcome-data {
+  margin-top: 1.5rem;
+}
+.outcome-data summary {
+  cursor: pointer;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.outcome-data table,
+.outcome-table table {
+  min-width: 650px;
+}
+.outcome-data caption,
+.outcome-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.9rem 0;
+}
+.outcome-evidence-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+  margin: 1.3rem 0;
+}
+.outcome-commitments {
+  margin: 0;
+}
+.commitment-row {
+  margin: 1.5rem 0;
+}
+.commitment-row > div:first-child,
+.wage-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+}
+.commitment-track,
+.wage-track {
+  height: 12px;
+  background: #edf1eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.commitment-track > span,
+.wage-track > span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-radius: 4px;
+}
+.commitment-row:nth-of-type(2) .commitment-track > span {
+  background: var(--outcome-accent);
+}
+.outcome-takeaway {
+  padding: 1rem;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  margin-top: 1.5rem;
+}
+.outcome-takeaway p {
+  margin-bottom: 0;
+}
+.outcome-context-card {
+  padding: 2rem;
+  border-radius: 18px;
+  background: var(--outcome-cream);
+}
+.outcome-context-card li {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.outcome-context-card ul {
+  padding-left: 1.2rem;
+}
+.wage-chart {
+  margin-top: 1.6rem;
+}
+.wage-row {
+  margin: 1.3rem 0;
+}
+.wage-row p {
+  font-size: 0.75rem;
+  margin-top: 0.35rem;
+}
+.outcome-degree-grid > article {
+  border-top: 3px solid #748d76;
+}
+.outcome-table {
+  margin-top: 1.5rem;
+}
+.outcome-finance,
+.outcome-next-steps {
+  padding: 1.8rem;
+  border-radius: 16px;
+  background: var(--soft);
+  margin-top: 1.3rem;
+}
+.outcome-question-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+.outcome-paper {
+  border-left: 3px solid var(--outcome-accent);
+  padding: 0.5rem 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 900px;
+}
+.outcome-next-steps li {
+  margin-bottom: 1rem;
+}
+.outcome-source-list ol {
+  padding-left: 1.4rem;
+  columns: 2;
+  column-gap: 3rem;
+}
+.outcome-source-list li {
+  break-inside: avoid;
+  padding: 0.4rem 0 1rem 0.2rem;
+  font-size: 0.9rem;
+}
+.outcome-source-list li p {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+.outcome-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 950px) {
+  .outcome-path-grid,
+  .outcome-access-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .outcome-hero {
+    gap: 1.7rem;
+  }
+}
+@media (max-width: 700px) {
+  .outcome-hero,
+  .outcome-evidence-grid,
+  .outcome-degree-grid,
+  .outcome-path-grid,
+  .outcome-access-grid,
+  .outcome-question-grid {
+    grid-template-columns: 1fr;
+  }
+  .outcome-hero {
+    padding-top: 1.2rem;
+  }
+  .outcome-hero-card {
+    padding-top: 1.3rem;
+    border-top-left-radius: 50px;
+  }
+  .outcome-figure,
+  .outcome-context-card {
+    padding: 1.15rem;
+  }
+  .outcome-source-list ol {
+    columns: 1;
+  }
+  .outcome-section-heading {
+    gap: 0.7rem;
+  }
+  .outcome-section {
+    padding-top: 2.5rem;
+  }
+  .salary-track > span {
+    font-size: 0.76rem;
+    top: 6px;
+    left: 7px;
+  }
+  .outcome-jump-nav button {
+    font-size: 0.8rem;
+    padding: 0.6rem;
+  }
+}

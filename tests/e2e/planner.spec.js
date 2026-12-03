@@ -356,3 +356,68 @@ test('empty searches, three-school comparisons and removing saved programs work'
   await page.getByRole('link', { name: 'Deadlines', exact: true }).click();
   await expect(page.locator('#view')).toContainText('No Deadlines Yet');
 });
+
+test('why math is public, shows sourced evidence, filters paths and downloads chart data', async ({
+  page,
+}) => {
+  await page.route('**/public-config.json', (route) => route.fulfill({ status: 503, body: '{}' }));
+  await page.goto('/#why-math');
+  await expect(page.getByRole('heading', { name: /A Math Degree/ })).toBeVisible();
+  await expect(page.locator('.tabs a[href="#why-math"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(6);
+  await page.getByRole('button', { name: 'Data and AI', exact: true }).click();
+  await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(1);
+  await expect(page.locator('#outcome-path-count')).toContainText('1 path');
+  await expect(page.getByRole('button', { name: 'Data and AI', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('button', { name: 'All Paths', exact: true }).click();
+  await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(6);
+  await page.getByRole('button', { name: 'See the Outcome Data', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Real Numbers. Clear Context.' })).toBeFocused();
+  await expect(page.locator('#outcome-salary')).toContainText('$150,000');
+  await expect(page.locator('#outcome-salary')).toContainText('$180,000');
+  await page.getByRole('button', { name: 'Hide Computing Comparison' }).click();
+  await expect(page.locator('#outcome-salary .computing-bar')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show Computing Comparison' }).click();
+  await expect(page.locator('#outcome-salary .computing-bar')).toHaveCount(3);
+  await page.getByText('View Salary Data Table', { exact: true }).click();
+  await expect(
+    page.getByRole('table').filter({ hasText: '2024 Expected Basic Annual Salary' }),
+  ).toBeVisible();
+  await expect(page.locator('.outcome-commitments')).toContainText('71.6%');
+  await expect(page.locator('.outcome-commitments')).toContainText('75.7%');
+  await expect(page.locator('.outcome-commitments')).toContainText('not necessarily unemployed');
+  await expect(page.locator('#outcome-access')).toContainText(
+    '13 survey responses and five linked student interviews',
+  );
+  await expect(page.locator('.outcomes a[href*="overleaf"]')).toHaveCount(0);
+  await expect(page.locator('#outcome-salary a').first()).toHaveAttribute(
+    'href',
+    /ncses\.nsf\.gov.*tab006-007\.pdf/,
+  );
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download Chart Data and Sources (CSV)' }).click();
+  expect((await download).suggestedFilename()).toBe('Grad-Compass-Math-Outcomes-and-Sources.csv');
+  await expect(page.locator('#outcome-download-status')).toContainText('downloaded');
+  await page.getByRole('link', { name: 'Find Programs That Fit You' }).click();
+  await expect(page.locator('#results .card')).toHaveCount(24);
+});
+
+test('why math charts and pathways fit a narrow screen without requiring an account', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#why-math');
+  await expect(page.getByRole('heading', { name: /A Math Degree/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Real Outcome Data', exact: true }).click();
+  await expect(page.locator('#outcome-salary')).toBeVisible();
+  const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  expect(fits).toBe(true);
+  await page.getByRole('button', { name: 'Guidance and Belonging', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'You Deserve a Map, Not a Guessing Game.' }),
+  ).toBeFocused();
+  await expect(page.locator('#outcome-access')).toContainText('Your Background Is Not a Deficit.');
+});

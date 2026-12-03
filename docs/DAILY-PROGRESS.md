@@ -1,5 +1,15 @@
 # Daily Progress
 
+## December 3, 2026 — Why Math? Career Visibility and Outcomes
+
+- Added a public Why Math? tab and homepage entry, available without signup or online account configuration. Kept all 742 AMS records, saved IDs and account storage unchanged.
+- Built six filterable career pathways, preparation/entry-route guidance, a comparison of math/applied math/statistics/CS/data-science emphases, financial questions and mentoring links.
+- Added three real-data visuals: sector-specific 2024 expected new-PhD salaries with an optional computing comparison, 2024 definite employment/postdoc commitments, and May 2025 occupation-wide median wages. Kept the populations distinct, used zero-based common scales, labeled years and limitations, and linked sources next to charts.
+- Read the owner-authorized First Gen in Math working manuscript. Applied its career-visibility, feasibility, community and explicit-guidance themes without reproducing interview quotations, raw transcripts or private project links. Identified the 13-survey/five-interview Rochester case as exploratory, not national or causal evidence.
+- Added keyboard-friendly section jumps, chart comparison controls, salary data table, source-linked CSV export, mobile layouts and a 15-source evidence inventory. Kept first-generation identity distinct from income, ability and family support.
+- All 30 Chromium/WebKit browser cases and 25 model/catalog/research checks passed. Source/dependency checks, lint, formatting, type contracts and static build passed; local visual review confirmed the hero and salary comparison. The initial restricted browser-test launch could not bind a local port; the permitted run passed.
+- Updated README, verification and the outcome research documentation. No paid services, public release, auth/database change, private-paper upload or external email was introduced.
+
 ## November 24, 2026 — Separate Supabase Organization and GitHub Link
 
 - Created the Grad Compass organization on the Free ($0/month) plan, separate from the older GradApp organization. Saved the owner-requested “Yes” answer for coding experience.
