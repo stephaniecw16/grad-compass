@@ -24,7 +24,7 @@ The preview is protected and may require Vercel sign-in. Choose **Try the Studen
 - A public **Why Math?** tab with three photographed career stories, six career paths and guidance on choosing a degree. It shows median PhD duration and salary data, with NCSES and BLS sources, population and year labels, and a downloadable CSV. The manuscript quotation and **Resources and Community** subtab introduce first-generation navigation, mentoring and conferences. [Research and methods](docs/MATH-OUTCOMES-RESEARCH.md).
 - Student account creation and sign-in. After signing in, open **My Profile** to edit your profile, view **Saved Programs**, or check **Deadlines**. Hover, click, tap, or press Enter to open the menu. The **Saved Programs Only** filter in Application Requirements also requires sign-in.
 - Degree-specific confirmed deadlines, labeled personal planning dates, a sorted timeline, and calendar downloads. A doctoral deadline never silently becomes a master’s deadline.
-- An interface styled alongside AppHelper, with a navy header, teal controls, compact tabs, and white panels. Save controls and feedback adapt to phones and larger screens.
+- An interface styled alongside AppHelper, with a navy header, teal controls, compact tabs, and white panels. Headings use [Aspekta](https://github.com/ivodolenc/aspekta) and body text uses [Figtree](https://github.com/erikdkennedy/figtree). Both variable fonts are served locally with their [SIL Open Font Licenses](vendor/fonts/). Save controls and feedback adapt to phones and larger screens.
 
 Students apply through each university's official website. This repository contains no application submission, faculty review, department administration, private transcript uploads, or recommendation-letter collection.
 

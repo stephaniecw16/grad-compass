@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 16, 2026 · Typography
+
+- Matched Kate Stone Prep’s type pairing with Aspekta for headings and Figtree for body text, navigation, and forms. Kept the Greek gamma and Why Math formula in their original typeface.
+- Added both fonts and their licenses to the build so readers don’t need to connect to an external font service.
+- Balanced the home page heading and stacked directory filters on small phones. Checked font loading and layout at 320, 390, and 1440 pixels in Chromium and WebKit. All 46 browser tests and 31 planner tests passed.
+
 ## December 14, 2026 · Acceptance Rates and Interface
 
 - Verified 12 additional rates from Stanford, UW–Madison, and UC Santa Barbara. The directory now has 35 rates across 26 AMS listings at ten universities. Separate figures identify master’s tracks when the data applies to a named program. [Research notes](ACCEPTANCE-RATES.md)
