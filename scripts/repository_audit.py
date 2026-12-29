@@ -5,8 +5,12 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
-# No uploaded documents or admissions fixtures belong in the student-site repository.
-FIXTURES = set()
+# Only these three licensed, credited portraits are approved image assets.
+PUBLIC_PORTRAITS = {
+    "src/planner/why-math/cathy-oneil.webp",
+    "src/planner/why-math/ingrid-daubechies.webp",
+    "src/planner/why-math/katherine-johnson.webp",
+}
 
 PRIVATE_DIRS = {
     "uploads",
@@ -64,7 +68,7 @@ def audit(root, staged=False):
             )
             or path.name.endswith("-receipt.json")
             or (path.name.startswith(".env") and path.name != ".env.example")
-            or (path.suffix.lower() in PRIVATE_SUFFIXES and name not in FIXTURES)
+            or (path.suffix.lower() in PRIVATE_SUFFIXES and name not in PUBLIC_PORTRAITS)
         ):
             issues.append((name, "private artifact or unreviewed attachment"))
         if (root / name).is_symlink():
@@ -100,7 +104,7 @@ def main():
     if not count or issues:
         raise SystemExit("Repository audit failed; review files before committing.")
     print(
-        f"Repository audit passed ({count} files; reviewed fictional attachments only)."
+        f"Repository audit passed ({count} files; public portraits allowlisted)."
     )
 
 

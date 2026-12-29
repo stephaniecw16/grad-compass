@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Why Math Visual Redesign
+
+- Added a distinct layout, an interactive polar rose and photographed career stories about Katherine Johnson, Ingrid Daubechies and Cathy O’Neil. Included biography sources and photo credits, with a link to SIAM’s career profiles.
+- Replaced the survey snapshot of job and postdoc plans with median time to a research doctorate. The page and source-linked CSV show the overall mathematics and statistics median and the medians for mathematics, applied mathematics and statistics.
+- Passed 38 Chromium and WebKit browser cases and 27 planner checks. The browser suite verifies that the curve redraws, the portraits load, the median links to its source and the data export works. Source checks, lint, formatting, type checking and build passed.
+
 ## December 7, 2026 · Guest Navigation Cleanup
 
 - Hid the saved-program filter on Application Requirements for guests. Added coverage for private links on the public homepage, after sign-out and when visitors follow old bookmarks.

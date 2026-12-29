@@ -1,6 +1,6 @@
 # Why Math? — Research and Data Notes
 
-Reviewed December 3, 2026. This is a public educational pane within the protected Grad Compass preview. No signup is required by the website. Existing Vercel preview protection is separate.
+Updated December 7, 2026. This is a public educational pane within the protected Grad Compass preview. No signup is required by the website. Existing Vercel preview protection is separate.
 
 ## Purpose and Evidence Boundaries
 
@@ -37,15 +37,24 @@ Population: new research doctorate recipients from U.S. institutions who reporte
 
 Use direct detailed tables for sector definitions. The related NCSES InfoChart has a broad explanatory industry note; Table 6-7 separately identifies industry/business, government, nonprofits and other employment. Do not merge those sectors or infer an industry share from salary medians. The chart uses a common $0–$200,000 scale, printed values and a data table. Sector differences describe selected commitments, not causal degree returns.
 
-## Visual 2: Definite Commitments at Survey Completion
+## Median Time to a Research Doctorate
 
-| 2024 trend broad field | Percent |
+| 2024 U.S. research doctorate field | Median years from program start |
 | --- | ---: |
-| Mathematics and statistics | 71.6% |
+| Mathematics and statistics, all fields | 5.3 |
+| Mathematics | 5.8 |
+| Applied mathematics | 5.1 |
+| Statistics | 5.0 |
 
-[NCSES, Doctorate Recipients from U.S. Universities: 2024, Postgraduation Trends, Figure 11](https://ncses.nsf.gov/pubs/nsf26315/report/postgraduation-trends).
+The survey measures time among people who earned a research doctorate. NCSES starts the clock at master’s entry if that degree was a prerequisite or was in the same field at the same doctoral institution. Otherwise it uses doctoral entry. The overall median comes directly from NCSES. The page directs students to ask individual departments about completion rates and guaranteed funding years. [NCSES Survey of Earned Doctorates 2024, Table 8-9](https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab008-009.pdf).
 
-Denominator: recipients responding to the postgraduation-status question, not all entrants to a PhD. Commitments include employment and postdoctoral training. People without definite commitments at that time are not necessarily unemployed later. The chart has a common 0–100% scale. This result is not broken out by first-generation status.
+## Career Stories and Portrait Credits
+
+The portraits are cropped to a common aspect ratio and shipped as WebP files with the original credits and license information. These stories give examples of work in spaceflight, imaging and data science.
+
+- Katherine Johnson’s work on orbital flight calculations comes from her [NASA biography](https://www.nasa.gov/centers-and-facilities/langley/katherine-johnson-biography/). Her 1983 portrait is by NASA and is in the U.S. public domain. [Original portrait](https://commons.wikimedia.org/wiki/File:Katherine_Johnson_1983.jpg).
+- Ingrid Daubechies’s wavelet work is described in her [Duke research profile](https://today.duke.edu/2025/01/ingrid-daubechies-awarded-national-medal-science). Rodrigo Leão / R2 / ICM 2018 took the photo, labeled Public Domain Mark 1.0. [Original portrait](https://commons.wikimedia.org/wiki/File:Ingrid_Daubechies_ICM_2018_(42687401960)_(cropped).jpg).
+- Cathy O’Neil describes her mathematics, finance and algorithm-audit work in her [professional biography](https://mathbabe.org/about/). GRuban took the photo. The cropped file is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Original portrait](https://commons.wikimedia.org/wiki/File:Cathy_O%27Neil_at_Google_Cambridge.jpg).
 
 ## Visual 3: Occupation-Wide Wages
 
@@ -74,6 +83,6 @@ Fifteen public references are recorded in `src/catalog/math-outcomes.js`, with t
 ## Implementation and Validation
 
 - Separate `math-outcomes.js` evidence records, `outcomes-view.js` rendering/controls and scoped `outcomes.css`; existing browser JavaScript and build allowlist retained, with no new dependency.
-- Public `#why-math` route and homepage entry. Interest filters, chart-series toggle and section jumps retain keyboard focus and do not write account data.
+- Public `#why-math` route and homepage entry. Interest filters, the polar rose controls and section jumps retain keyboard focus and do not write account data. The polar rose shows the equation `r = cos(kθ)` with three odd values of `k` for students to try.
 - Source-linked CSV contains chart values, populations, years and units only; no account records or private manuscript links. Salary table and printed numeric labels provide alternatives to color/visual length.
 - All 32 Chromium/WebKit cases and 27 model/catalog/research checks passed. Browser coverage includes public access during account-config outage, filters/reset, math-only table/source links/CSV, resource navigation and 390px layout. Standard source, lint, formatting, type-contract and static-build checks passed. Local visual review inspected hero and salary chart.

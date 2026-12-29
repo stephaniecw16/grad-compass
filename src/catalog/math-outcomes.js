@@ -17,11 +17,11 @@ export const outcomeSources = {
     scope:
       'Expected basic annual salary among new U.S. research doctorates reporting salary and definite U.S. postdoctoral commitments.',
   },
-  commitments: {
-    label: 'NCSES · Doctorate Recipients 2024, Figure 11',
-    url: 'https://ncses.nsf.gov/pubs/nsf26315/report/postgraduation-trends',
+  duration: {
+    label: 'NCSES · SED 2024, Table 8-9',
+    url: 'https://ncses.nsf.gov/pubs/nsf25349/assets/data-tables/tables/nsf25349-tab008-009.pdf',
     scope:
-      'Share of respondents to the postgraduation-status question with definite employment or postdoc commitments at survey completion; not a long-term employment rate.',
+      'Median years from doctoral entry among 2024 U.S. research doctorate recipients. NCSES uses master’s entry when the master’s was a prerequisite or was at the same institution in the same field.',
   },
   degree: {
     label: 'BLS · Field of Degree: Mathematics, 2024',
@@ -103,7 +103,14 @@ export const phdSalary = [
   { sector: 'Academia · Non-Postdoc', math: 68000, source: 'salary' },
   { sector: 'Postdoctoral Study', math: 70000, source: 'postdoc' },
 ];
-export const doctorateCommitments = [{ field: 'Mathematics and Statistics', percent: 71.6 }];
+export const doctorateDuration = {
+  median: 5.3,
+  fields: [
+    { field: 'Mathematics', years: 5.8 },
+    { field: 'Applied Mathematics', years: 5.1 },
+    { field: 'Statistics', years: 5.0 },
+  ],
+};
 export const occupationWages = [
   { occupation: 'Operations Research Analysts', median: 88940, source: 'operations' },
   { occupation: 'Statisticians', median: 105650, source: 'statistics' },
@@ -207,15 +214,19 @@ export function outcomesCsv() {
       'USD per year, median expected basic salary',
       outcomeSources[row.source].url,
     ]);
-  for (const row of doctorateCommitments)
+  const durationRows = [
+    { field: 'Mathematics and Statistics (Overall)', years: doctorateDuration.median },
+    ...doctorateDuration.fields,
+  ];
+  for (const row of durationRows)
     rows.push([
-      'SED commitments',
-      'Respondents to postgraduation-status question',
+      'SED time to doctorate',
+      '2024 U.S. research doctorate recipients with reported duration',
       2024,
       row.field,
-      row.percent,
-      'Percent with definite employment or postdoc commitment',
-      outcomeSources.commitments.url,
+      row.years.toFixed(1),
+      'Median years from doctoral program start (master’s entry in some cases)',
+      outcomeSources.duration.url,
     ]);
   for (const row of occupationWages)
     rows.push([

@@ -3,12 +3,14 @@ import { html, sourceLink } from './markup.js';
 import {
   outcomeSources,
   phdSalary,
-  doctorateCommitments,
+  doctorateDuration,
   occupationWages,
   careerPaths,
   outcomesCsv,
   manuscriptQuote,
 } from '../catalog/math-outcomes.js';
+import { careerProfiles } from './why-math/career-profiles.js';
+import { drawPolarCurve, polarCurveFigure } from './why-math/polar-curve.js';
 
 let selectedArea = 'All Paths';
 const dollars = (amount) => '$' + amount.toLocaleString('en-US');
@@ -53,31 +55,17 @@ function salaryChart() {
     </details>
   </figure>`;
 }
-function commitmentChart() {
-  return `<figure class="outcome-figure outcome-commitments" aria-labelledby="commitment-title">
-<figcaption>
-<h4 id="commitment-title">Employment and Postdoc Plans at Graduation</h4>
-<p>Share of 2024 mathematics and statistics doctorate recipients who reported a definite job or postdoc when surveyed near graduation.</p>
-</figcaption>${doctorateCommitments
-    .map(
-      (r) => `<div class="commitment-row">
-<div>
-<span>${html(r.field)}</span>
-<strong>${r.percent}%</strong>
-</div>
-<div class="commitment-track">
-<span style="width:${r.percent}%" aria-hidden="true">
-</span>
-</div>
-</div>`,
-    )
-    .join(
-      '',
-    )}<p class="outcome-note">The survey reports plans near graduation. Some respondents accepted positions later. This published figure covers respondents across first-generation backgrounds.</p>${cite('commitments')}<div class="outcome-takeaway">
-<strong>Ask Departments About Recent Graduates</strong>
-<p>“Where did your last five graduating cohorts go, how many were seeking work, and how many placements were temporary?”</p>
-</div>
-</figure>`;
+function doctorateDurationCard() {
+  return `<figure class="outcome-figure outcome-duration" aria-labelledby="duration-title">
+    <figcaption>
+      <h4 id="duration-title">How Long Does a PhD Take?</h4>
+      <p>2024 U.S. research doctorate recipients in mathematics and statistics</p>
+    </figcaption>
+    <div class="outcome-duration-median"><strong>${doctorateDuration.median.toFixed(1)}</strong> <span>years from program start<br>Median across mathematics and statistics</span></div>
+    <dl class="outcome-duration-fields">${doctorateDuration.fields.map(({ field, years }) => `<div><dt>${html(field)}</dt><dd>${years.toFixed(1)} years</dd></div>`).join('')}</dl>
+    <p class="outcome-note">The survey counts people who earned a doctorate. For a master’s that was a prerequisite or in the same field at the same institution, NCSES starts the clock at master’s entry.</p>
+    ${cite('duration')}
+  </figure>`;
 }
 function careerCard(path) {
   return `<article class="outcome-path">
@@ -129,18 +117,22 @@ function occupationChart() {
 
 function heroSection() {
   return `<section class="outcome-hero">
-    <h2>Studying Mathematics and Choosing a Career</h2>
-    <p class="outcome-lead">Mathematics graduates work in fields such as public health, computing, insurance and education. The preparation varies by role. Use these examples to decide which courses and experiences to pursue and whether an advanced degree would help.</p>
-    <div class="actions">
-      <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
-      <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
-      <a href="#math-resources">Find Mentoring and Conferences</a>
+    <div class="outcome-hero-copy">
+      <h2>What Can You Do with <em>Mathematics?</em></h2>
+      <p class="outcome-lead">Mathematicians plan spacecraft trajectories, develop tools for imaging, and study how algorithms affect people. Explore what the work involves and when graduate study can help.</p>
+      <div class="actions">
+        <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
+        <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
+      </div>
+      <a class="outcome-hero-resource" href="#math-resources">Find Mentoring and Conferences</a>
     </div>
+    ${polarCurveFigure()}
   </section>`;
 }
 
 function jumpNavigation() {
   return `<nav class="outcome-jump-nav" aria-label="Why Math Sections">${[
+    ['stories', 'Career Stories'],
     ['pathways', 'Career Paths'],
     ['evidence', 'Career Outcomes'],
     ['degree', 'Choosing a Degree'],
@@ -157,27 +149,20 @@ function pathwaySection() {
 </p>
 <div id="outcome-paths" class="outcome-path-grid">
 </div>
-<div class="outcome-profile-strip">
-<div>
-<h4>Career Profiles from SIAM</h4>
-</div>
-<p>SIAM’s published profiles include Sharon Arroyo at Boeing, Jieqiu Chen at Microsoft, and Rachel Crowell in math and science writing. Each profile describes the author’s training and work.</p>${cite('siam')}</div>
 </section>`;
 }
 
 function evidenceSection() {
-  return `<section id="outcome-evidence" class="outcome-section">${sectionHead('Career Outcomes')}<figure class="outcome-manuscript-quote"><blockquote><p>“${html(manuscriptQuote.text)}”</p></blockquote><figcaption>${html(manuscriptQuote.authors)} · <cite>${html(manuscriptQuote.title)}</cite></figcaption></figure><div id="outcome-salary">${salaryChart()}</div>
-<div class="outcome-evidence-grid">${commitmentChart()}<article class="outcome-context-card">
+  return `<section id="outcome-evidence" class="outcome-section">${sectionHead('Career Outcomes')}<figure class="outcome-manuscript-quote"><blockquote><p>“${html(manuscriptQuote.text)}”</p></blockquote><figcaption>${html(manuscriptQuote.authors)} · <cite>${html(manuscriptQuote.title)}</cite></figcaption></figure>
+<div class="outcome-evidence-grid">${doctorateDurationCard()}<article class="outcome-context-card">
 <h4>How to Read These Figures</h4>
 <ul>
-<li>National math/statistics results combine different subfields and institutions.</li>
-<li>Reported salaries exclude people without a reported salary and definite relevant commitment.</li>
-<li>A postdoc is a temporary research or training position.</li>
-<li>Ask each department for completion rates and where its recent graduates work.</li>
+<li>Ask a department how long its students usually take to finish, how many complete the degree, and how many years of funding it guarantees.</li>
+<li>Expected salaries cover recent graduates who reported a salary for a definite U.S. job or postdoc. A postdoc is a temporary research or training position.</li>
 </ul>
 <a class="button" href="#compare">Compare Programs</a>
 </article>
-</div>${occupationChart()}<div class="actions">
+</div><div id="outcome-salary">${salaryChart()}</div>${occupationChart()}<div class="actions">
 <button type="button" id="outcome-download">Download Chart Data and Sources (CSV)</button>
 <span id="outcome-download-status" class="quiet" role="status">
 </span>
@@ -294,7 +279,7 @@ function accessSection() {
 }
 
 function sourcesSection() {
-  return `<section id="outcome-sources" class="outcome-section outcome-source-list">${sectionHead('Sources', 'Sources reviewed December 3, 2026.')}<ol>${Object.entries(
+  return `<section id="outcome-sources" class="outcome-section outcome-source-list">${sectionHead('Sources')}<ol>${Object.entries(
     outcomeSources,
   )
     .map(
@@ -313,7 +298,8 @@ function sourcesSection() {
 
 /** A public learning pane. It never reads or writes a student's planning record. */
 export function drawOutcomes(view) {
-  view.innerHTML = `${mathSubnavigation('outcomes')}<div class="outcomes">${heroSection()}${jumpNavigation()}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
+  view.innerHTML = `${mathSubnavigation('outcomes')}<div class="outcomes">${heroSection()}${jumpNavigation()}${careerProfiles(outcomeSources.siam.url)}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
+  drawPolarCurve(view);
   drawPaths(view);
 }
 
@@ -321,6 +307,10 @@ export function drawOutcomes(view) {
 export function handleOutcomesClick(event, view) {
   const button = event.target.closest('button');
   if (!button || !view.querySelector('.outcomes')) return false;
+  if (button.dataset.outcomePetals) {
+    drawPolarCurve(view, Number(button.dataset.outcomePetals));
+    return true;
+  }
   if (button.dataset.outcomeJump) {
     const section = view.querySelector('#outcome-' + button.dataset.outcomeJump);
     if (section) {

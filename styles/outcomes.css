@@ -1,8 +1,26 @@
 /* Career guidance stays visually distinct without changing the planning workspace. */
 .outcomes {
-  --outcome-accent: #9b573d;
-  --outcome-cream: #f5f0e5;
+  --outcome-ink: #2e223e;
+  --outcome-accent: #5e3b88;
+  --outcome-soft: #ede6f9;
+  --outcome-cream: #f5eddd;
+  color: var(--outcome-ink);
   line-height: 1.7;
+}
+.outcomes a {
+  color: var(--outcome-accent);
+}
+.outcomes .primary {
+  color: white;
+  background: var(--outcome-accent);
+  border-color: var(--outcome-accent);
+}
+.outcomes .primary:hover {
+  background: #482c69;
+}
+.outcomes :focus-visible {
+  outline: 3px solid #9663c4;
+  outline-offset: 4px;
 }
 .outcomes h3,
 .outcomes h4,
@@ -18,18 +36,88 @@
   margin: 1.25rem 0 0.35rem;
 }
 .outcome-hero {
-  max-width: 780px;
-  padding: 2.5rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: stretch;
+  margin: 1.1rem 0 0;
+  padding: 0.75rem;
+  border-radius: 24px;
+  background: #ede4fa;
+}
+.outcome-hero-copy {
+  align-self: center;
+  padding: clamp(1.2rem, 3.5vw, 3.8rem);
 }
 .outcome-hero h2 {
   font:
-    400 clamp(2rem, 4vw, 3.2rem)/1.15 Georgia,
+    400 clamp(2.75rem, 5.1vw, 5.15rem)/1 Georgia,
     serif;
-  letter-spacing: -0.025em;
-  margin: 0 0 1rem;
+  letter-spacing: -0.05em;
+  margin: 0 0 1.25rem;
+}
+.outcome-hero h2 em {
+  color: var(--outcome-accent);
 }
 .outcome-lead {
-  font-size: 1.08rem;
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+}
+.outcome-hero .actions {
+  margin-block: 1.6rem 1rem;
+}
+.outcome-hero .actions button {
+  font-size: 0.88rem;
+}
+.outcome-hero-resource {
+  font-size: 0.88rem;
+}
+.math-curve {
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding: clamp(1.2rem, 2.9vw, 2rem);
+  min-width: 0;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 65% 48%, #4c2862, #24192f 70%);
+  color: white;
+}
+.math-curve h3 {
+  font-size: 1.02rem;
+  margin: 0;
+}
+.math-curve figcaption p {
+  margin: 0.3rem 0 0;
+  color: #e5d7ee;
+  font-size: 0.85rem;
+}
+.math-curve canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.15rem auto;
+}
+.math-curve-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.math-curve-controls button {
+  font-size: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  color: #f7edf9;
+  background: #ffffff14;
+  border-color: #ffffff55;
+  border-radius: 999px;
+}
+.math-curve-controls button:hover {
+  background: #ffffff30;
+}
+.math-curve-controls button[aria-pressed='true'] {
+  color: #281734;
+  background: #f0d9ff;
+  border-color: #f0d9ff;
 }
 .outcome-jump-nav,
 .outcome-filters {
@@ -38,8 +126,8 @@
   gap: 0.5rem;
 }
 .outcome-jump-nav {
+  margin-top: 0.65rem;
   padding: 1rem 0;
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .outcome-jump-nav button {
@@ -56,8 +144,10 @@
   margin-bottom: 1.7rem;
 }
 .outcome-section-heading h3 {
-  font-size: clamp(1.6rem, 2.7vw, 2.1rem);
-  letter-spacing: -0.025em;
+  font:
+    400 clamp(2rem, 3.75vw, 3rem)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.035em;
   margin: 0 0 0.6rem;
 }
 .outcome-section-heading p {
@@ -70,9 +160,9 @@
   padding: 0.6rem 0.9rem;
 }
 .outcome-filters button[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--outcome-accent);
   color: white;
-  border-color: var(--green);
+  border-color: var(--outcome-accent);
 }
 .outcome-path-grid,
 .outcome-degree-grid,
@@ -96,7 +186,7 @@
   font-size: 0.9rem;
 }
 .outcome-roles {
-  color: var(--green);
+  color: var(--outcome-accent);
   font-weight: 600;
 }
 .outcome-next {
@@ -115,14 +205,51 @@
   font-size: 0.78rem;
   overflow-wrap: anywhere;
 }
-.outcome-profile-strip {
-  margin-top: 1.5rem;
-  background: var(--soft);
-  border-radius: 16px;
-  padding: 1.4rem 1.7rem;
+.outcome-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
-.outcome-profile-strip p {
-  max-width: 870px;
+.outcome-profile {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--outcome-soft);
+}
+.outcome-profile:nth-child(2) {
+  background: #f5eddd;
+}
+.outcome-profile:nth-child(3) {
+  background: #e3eee8;
+}
+.outcome-profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.outcome-profile-copy {
+  padding: clamp(1rem, 2.2vw, 1.6rem);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.outcome-profile-field {
+  color: var(--outcome-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin: 0;
+}
+.outcomes .outcome-profile h4 {
+  font:
+    400 clamp(1.45rem, 2.5vw, 2.05rem)/1.15 Georgia,
+    serif;
+}
+.outcome-photo-credit {
+  color: var(--muted);
+  font-size: 0.73rem;
+  margin: 1.4rem 0 0;
+}
+.outcome-more-profiles {
+  margin-top: 0.95rem;
+  font-size: 0.9rem;
 }
 .outcome-figure {
   margin: 0 0 1.3rem;
@@ -138,7 +265,7 @@
   max-width: 850px;
 }
 .math-bar {
-  background: var(--green);
+  background: var(--outcome-accent);
 }
 .outcome-axis {
   display: flex;
@@ -209,13 +336,43 @@
   gap: 1rem;
   margin: 1.3rem 0;
 }
-.outcome-commitments {
+.outcome-duration {
   margin: 0;
+  background: var(--outcome-soft);
+  border-color: transparent;
 }
-.commitment-row {
-  margin: 1.5rem 0;
+.outcome-duration-median {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin: 1.25rem 0;
+  line-height: 1.35;
+  font-size: 0.87rem;
 }
-.commitment-row > div:first-child,
+.outcome-duration-median strong {
+  color: var(--outcome-accent);
+  font:
+    400 clamp(3.8rem, 6.5vw, 5.4rem)/0.9 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.outcome-duration-fields {
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+.outcome-duration-fields div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 0.65rem;
+  padding: 0.48rem 0;
+  border-top: 1px solid #d4c7e5;
+}
+.outcome-duration-fields dd {
+  margin: 0;
+  font-weight: 700;
+}
 .wage-row > div:first-child {
   display: flex;
   justify-content: space-between;
@@ -223,29 +380,17 @@
   font-size: 0.88rem;
   margin-bottom: 0.5rem;
 }
-.commitment-track,
 .wage-track {
   height: 12px;
   background: #edf1eb;
   border-radius: 4px;
   overflow: hidden;
 }
-.commitment-track > span,
 .wage-track > span {
   display: block;
   height: 100%;
-  background: var(--green);
+  background: var(--outcome-accent);
   border-radius: 4px;
-}
-.outcome-takeaway {
-  padding: 1rem;
-  background: var(--soft);
-  border-radius: 10px;
-  font-size: 0.88rem;
-  margin-top: 1.5rem;
-}
-.outcome-takeaway p {
-  margin-bottom: 0;
 }
 .outcome-context-card {
   padding: 2rem;
@@ -319,6 +464,8 @@
   }
 }
 @media (max-width: 700px) {
+  .outcome-hero,
+  .outcome-profile-grid,
   .outcome-evidence-grid,
   .outcome-degree-grid,
   .outcome-path-grid,
@@ -327,7 +474,15 @@
     grid-template-columns: 1fr;
   }
   .outcome-hero {
-    padding-top: 1.2rem;
+    gap: 0.75rem;
+  }
+  .outcome-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .outcome-profile img {
+    height: 100%;
+    object-fit: cover;
   }
   .outcome-figure,
   .outcome-context-card {
@@ -347,6 +502,17 @@
   .outcome-jump-nav button {
     font-size: 0.8rem;
     padding: 0.6rem;
+  }
+}
+@media (max-width: 460px) {
+  .outcome-hero h2 {
+    font-size: clamp(2.1rem, 10.7vw, 2.75rem);
+  }
+  .outcome-profile {
+    display: block;
+  }
+  .outcome-profile img {
+    height: auto;
   }
 }
 

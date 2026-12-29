@@ -369,9 +369,22 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await page.route('**/public-config.json', (route) => route.fulfill({ status: 503, body: '{}' }));
   await page.goto('/#why-math');
   await expect(
-    page.getByRole('heading', { name: 'Studying Mathematics and Choosing a Career' }),
+    page.getByRole('heading', { name: 'What Can You Do with Mathematics?' }),
   ).toBeVisible();
   await expect(page.locator('.tabs a[href="#why-math"]')).toHaveAttribute('aria-current', 'page');
+  const curve = page.locator('#outcome-curve');
+  const originalCurve = await curve.evaluate((canvas) => canvas.toDataURL());
+  const sevenPetals = page.getByRole('button', { name: '7 Petals' });
+  await sevenPetals.click();
+  await expect(sevenPetals).toHaveAttribute('aria-pressed', 'true');
+  expect(await curve.evaluate((canvas) => canvas.toDataURL())).not.toBe(originalCurve);
+  await page.getByRole('button', { name: 'Career Stories' }).click();
+  await expect(page.getByRole('heading', { name: 'Mathematics at Work' })).toBeFocused();
+  await expect(page.locator('.outcome-profile')).toHaveCount(3);
+  for (const portrait of await page.locator('.outcome-profile img').all()) {
+    await portrait.scrollIntoViewIfNeeded();
+    await expect.poll(() => portrait.evaluate((img) => img.naturalWidth)).toBe(600);
+  }
   await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(6);
   await page.getByRole('button', { name: 'Data and AI', exact: true }).click();
   await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(1);
@@ -396,13 +409,14 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await expect(
     page.getByRole('table').filter({ hasText: '2024 Expected Basic Annual Salary' }),
   ).toBeVisible();
-  await expect(page.locator('.outcome-commitments')).toContainText('71.6%');
-  await expect(page.locator('.outcome-commitments')).not.toContainText('75.7%');
+  const duration = page.locator('.outcome-duration');
+  await expect(duration).toContainText(/5\.3\s*years from program start/);
+  await expect(duration).toContainText('Applied Mathematics');
+  await expect(duration.locator('a')).toHaveAttribute('href', /ncses\.nsf\.gov.*tab008-009\.pdf/);
+  await expect(page.locator('#outcome-evidence')).not.toContainText('Plans at Graduation');
   await expect(page.locator('#outcome-access')).not.toContainText('Author-review');
   await expect(page.locator('#outcome-access')).not.toContainText('not reproduced');
-  await expect(page.locator('.outcome-commitments')).toContainText(
-    'Some respondents accepted positions later',
-  );
+  await expect(duration).toContainText('The survey counts people who earned a doctorate');
   await expect(page.locator('#outcome-access')).toContainText(
     '13 survey responses and five linked student interviews',
   );
@@ -425,7 +439,7 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#why-math');
   await expect(
-    page.getByRole('heading', { name: 'Studying Mathematics and Choosing a Career' }),
+    page.getByRole('heading', { name: 'What Can You Do with Mathematics?' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Career Outcomes', exact: true }).click();
   await expect(page.locator('#outcome-salary')).toBeVisible();
@@ -470,7 +484,7 @@ test('math resources subtabs expose official eligibility, closed cycles and comp
   await expect(page.locator('[data-resource="math-alliance"]')).toBeVisible();
   await page.getByRole('link', { name: 'Careers and Outcomes', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'Studying Mathematics and Choosing a Career' }),
+    page.getByRole('heading', { name: 'What Can You Do with Mathematics?' }),
   ).toBeVisible();
   await page.goBack();
   await expect(page.locator('[data-resource="math-alliance"]')).toBeVisible();
