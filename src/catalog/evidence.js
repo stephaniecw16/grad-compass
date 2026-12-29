@@ -1,3 +1,4 @@
+import { admissionsEvidence } from './admissions.js';
 import { departmentEvidence } from './department-info.js';
 import { formatLocation } from './catalog.js';
 import {
@@ -20,6 +21,8 @@ export const fieldLabels = [
   ['departmentContacts', 'Department / Admissions Contacts'],
   ['location', 'Location'],
   ['areas', 'Areas of Expertise'],
+  ['deadline', 'Application Deadline'],
+  ['materials', 'Application Materials'],
   ['grePolicy', 'University GRE Policy · Overall'],
   ['greGeneral', 'GRE General'],
   ['greMath', 'GRE Math Subject'],
@@ -33,7 +36,6 @@ export const fieldLabels = [
   ['milestones', 'Degree Requirements / Milestones'],
   ['preparation', 'Preparation / Admissions Notes'],
   ['acceptanceRate', 'Acceptance Rate'],
-  ['deadline', 'Application Deadline'],
   ['feePublished', 'Published Base Application Fee'],
   ['feeDomestic', 'Application Fee · Domestic'],
   ['feeInternational', 'Application Fee · International'],
@@ -98,6 +100,10 @@ export function fieldEvidence(program, key) {
   }
   if (key === 'departmentWebsite' || key === 'departmentContacts')
     return departmentEvidence(program, key) || unknown(key);
+  if (['deadline', 'materials', 'greGeneral', 'greMath', 'grePolicy'].includes(key)) {
+    const published = admissionsEvidence(report.amsId, key);
+    if (published) return published;
+  }
   const reviewed = universityChecks[report.amsId]?.[key];
   if (reviewed)
     return {

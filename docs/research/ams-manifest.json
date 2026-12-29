@@ -791,23 +791,35 @@
       "ams": 452,
       "unverified": 289
     },
+    "deadline": {
+      "label": "Application Deadline",
+      "university": 326,
+      "ams": 0,
+      "unverified": 416
+    },
+    "materials": {
+      "label": "Application Materials",
+      "university": 183,
+      "ams": 0,
+      "unverified": 559
+    },
     "grePolicy": {
       "label": "University GRE Policy · Overall",
-      "university": 15,
+      "university": 122,
       "ams": 0,
-      "unverified": 727
+      "unverified": 620
     },
     "greGeneral": {
       "label": "GRE General",
-      "university": 44,
+      "university": 109,
       "ams": 0,
-      "unverified": 698
+      "unverified": 633
     },
     "greMath": {
       "label": "GRE Math Subject",
-      "university": 46,
+      "university": 102,
       "ams": 0,
-      "unverified": 696
+      "unverified": 640
     },
     "amsGre": {
       "label": "AMS-Reported GRE Policy by Degree",
@@ -868,12 +880,6 @@
       "university": 26,
       "ams": 0,
       "unverified": 716
-    },
-    "deadline": {
-      "label": "Application Deadline",
-      "university": 37,
-      "ams": 0,
-      "unverified": 705
     },
     "feePublished": {
       "label": "Published Base Application Fee",

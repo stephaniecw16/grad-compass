@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { fieldEvidence } from '../../src/catalog/evidence.js';
+import { admissionsResearch } from '../../src/catalog/admissions-data.js';
 import { writingResearch } from '../../src/catalog/application-writing.js';
 import { directorySchools } from '../../src/catalog/directory.js';
 
@@ -310,15 +312,31 @@ test('writing requirements show only researched degrees and support saved-progra
   page,
 }) => {
   await page.goto('/#requirements');
-  const researchedCount = new Set(writingResearch.flatMap((entry) => entry.programIds)).size;
+  const admissionsIds = new Set(admissionsResearch.flatMap((record) => record.amsIds));
+  const writingIds = new Set(writingResearch.flatMap((entry) => entry.programIds));
+  const researchedCount = directorySchools
+    .flatMap((school) => school.programs)
+    .filter(
+      ({ program }) =>
+        writingIds.has(program.id) ||
+        admissionsIds.has(program.ams.amsId) ||
+        ['deadline', 'grePolicy', 'greGeneral', 'greMath'].some(
+          (key) => fieldEvidence(program, key).status === 'university',
+        ),
+    ).length;
   await expect(page.locator('#writing-count')).toContainText(
     `${researchedCount} matching listings`,
   );
   await expect(page.getByLabel('Saved Programs Only')).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search Application Requirements' }).fill('Stanford');
   await expect(page.locator('#writing-results')).toContainText('1–2 paragraphs');
+  await expect(page.locator('[data-writing-program="ams-2528"]')).toHaveCount(0);
   await page.getByLabel('Degree to Research').selectOption('Masters');
-  await expect(page.getByRole('heading', { name: 'No Matching Programs' })).toBeVisible();
+  await expect(page.locator('[data-writing-program="ams-529"]')).toContainText(
+    'hardship exemption',
+  );
+  await expect(page.locator('[data-writing-program="ams-8485"]')).toHaveCount(0);
+  await expect(page.locator('[data-writing-program="ams-6270"]')).toHaveCount(0);
   await signup(page, 'writing-demo@example.invalid', 'Fictional Writing Researcher');
   await page.getByRole('link', { name: 'Program Directory', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
@@ -780,4 +798,35 @@ test('touch users can open and dismiss the profile dropdown', async ({ browser }
   } finally {
     await context.close();
   }
+});
+
+test('visitors can find sourced deadlines and GRE rules on the same card and compare degree tracks', async ({
+  page,
+}) => {
+  await page.goto('/#directory');
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('University of Washington');
+  await page.locator('.directory-extra-filters summary').click();
+  await page.locator('#admissions').selectOption('gre');
+  const stats = page.locator('[data-program="ams-8655"] .admissions-summary');
+  await expect(stats).toContainText('Dec 30, 2026');
+  await expect(stats).toContainText('Apr 15, 2027');
+  await expect(stats).toContainText('GRE General Not considered');
+  await expect(stats).toContainText('GRE Math Subject Optional');
+  await expect(stats.getByRole('link', { name: 'University Instructions' })).toHaveAttribute(
+    'href',
+    'https://stat.uw.edu/academics/graduate/applying',
+  );
+  await page.locator('#admissions').selectOption('calendar');
+  await page.locator('#degree').selectOption('Masters');
+  await expect(stats).toHaveCount(0);
+  await page.locator('#admissions').selectOption('deadline');
+  await expect(stats).toHaveCount(1);
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('University of Kansas');
+  const math = page.locator('[data-program="ams-1099"] .admissions-summary');
+  await expect(math).toContainText('Oct 7 spring');
+  await expect(math).toContainText('Year not specified');
+  await expect(math).not.toContainText('Mathematics PhD');
+  await page.locator('#degree').selectOption('Doctoral');
+  await expect(math).toContainText('Mathematics PhD');
+  await expect(math).not.toContainText('Oct 7 spring');
 });

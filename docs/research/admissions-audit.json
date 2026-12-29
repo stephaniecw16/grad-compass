@@ -1,0 +1,1910 @@
+{
+  "Acadia University": {
+    "candidates": 12,
+    "readable": 10
+  },
+  "Air Force Institute of Technology": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Alabama A & M University": {
+    "candidates": 17,
+    "readable": 17
+  },
+  "Alabama State University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Albany State University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Alcorn State University": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "American University": {
+    "candidates": 3,
+    "readable": 1
+  },
+  "Appalachian State University": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "Arizona State University at West Campus": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "Arkansas State University-Jonesboro": {
+    "candidates": 13,
+    "readable": 10
+  },
+  "Auburn University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Augusta University": {
+    "candidates": 6,
+    "readable": 4
+  },
+  "Aurora Univ": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Austin Peay State University": {
+    "candidates": 16,
+    "readable": 16
+  },
+  "Azusa Pacific University": {
+    "candidates": 9,
+    "readable": 6
+  },
+  "Baker College of Muskegon": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "Ball State University": {
+    "candidates": 17,
+    "readable": 0
+  },
+  "Baylor University": {
+    "candidates": 9,
+    "readable": 0
+  },
+  "Bemidji State University": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "Bentley University": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "Bernard M Baruch College/City University of New York": {
+    "candidates": 17,
+    "readable": 14
+  },
+  "Binghamton University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Boise State University": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "Boston College": {
+    "candidates": 17,
+    "readable": 16
+  },
+  "Boston University": {
+    "candidates": 19,
+    "readable": 12
+  },
+  "Bowie State University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Bowling Green State University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Bridgewater State University": {
+    "candidates": 12,
+    "readable": 10
+  },
+  "Brigham Young University": {
+    "candidates": 7,
+    "readable": 5
+  },
+  "Brock University": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "Brooklyn College, CUNY": {
+    "candidates": 16,
+    "readable": 14
+  },
+  "Brown University": {
+    "candidates": 29,
+    "readable": 27
+  },
+  "Bryn Mawr College": {
+    "candidates": 16,
+    "readable": 15
+  },
+  "California Baptist University": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "California Institute of Technology": {
+    "candidates": 17,
+    "readable": 16
+  },
+  "California Polytechnic State University": {
+    "candidates": 5,
+    "readable": 3
+  },
+  "California State Polytechnic University, Pomona": {
+    "candidates": 9,
+    "readable": 5
+  },
+  "California State University Channel Islands": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "California State University East Bay": {
+    "candidates": 24,
+    "readable": 23
+  },
+  "California State University Los Angeles": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "California State University Northridge": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "California State University San Marcos": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "California State University, Chico": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "California State University, Fresno": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "California State University, Fullerton": {
+    "candidates": 19,
+    "readable": 16
+  },
+  "California State University, Long Beach": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "California State University, Sacramento": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "California State University, San Bernardino": {
+    "candidates": 16,
+    "readable": 15
+  },
+  "California University of Pennsylvania": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Carleton University": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Carnegie Mellon University": {
+    "candidates": 23,
+    "readable": 22
+  },
+  "Case Western Reserve University": {
+    "candidates": 13,
+    "readable": 11
+  },
+  "Catholic University of America": {
+    "candidates": 4,
+    "readable": 0
+  },
+  "Centenary University": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "Central Connecticut State University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Central Methodist University": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "Central Michigan University": {
+    "candidates": 16,
+    "readable": 14
+  },
+  "Chadron State College": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Chapman University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "City College (CUNY)": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Claremont Graduate University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Clark Atlanta University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Clarkson University": {
+    "candidates": 14,
+    "readable": 12
+  },
+  "Clayton State University": {
+    "candidates": 15,
+    "readable": 15
+  },
+  "Clemson University": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "Cleveland State University": {
+    "candidates": 10,
+    "readable": 6
+  },
+  "College of Charleston": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "College of William & Mary": {
+    "candidates": 16,
+    "readable": 16
+  },
+  "Colorado School of Mines": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "Colorado State University": {
+    "candidates": 9,
+    "readable": 7
+  },
+  "Columbia University": {
+    "candidates": 17,
+    "readable": 9
+  },
+  "Concordia University": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "Concordia University Chicago": {
+    "candidates": 15,
+    "readable": 15
+  },
+  "Cornell University": {
+    "candidates": 36,
+    "readable": 23
+  },
+  "CUNY Graduate School and University Center": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "CUNY John Jay Coll of Criminal Justice": {
+    "candidates": 15,
+    "readable": 13
+  },
+  "CUNY Queens College": {
+    "candidates": 13,
+    "readable": 10
+  },
+  "Dalhousie University": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Dana Farber Cancer Inst": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Dartmouth College": {
+    "candidates": 11,
+    "readable": 7
+  },
+  "Delaware State University": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "DePaul University": {
+    "candidates": 17,
+    "readable": 16
+  },
+  "DeSales University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Drexel University": {
+    "candidates": 17,
+    "readable": 12
+  },
+  "Duke University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Duquesne University": {
+    "candidates": 11,
+    "readable": 8
+  },
+  "East Carolina University": {
+    "candidates": 4,
+    "readable": 0
+  },
+  "East Tennessee State University": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "Eastern Kentucky University": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Eastern Michigan University": {
+    "candidates": 8,
+    "readable": 1
+  },
+  "Elizabeth City State University": {
+    "candidates": 5,
+    "readable": 1
+  },
+  "Emory University": {
+    "candidates": 13,
+    "readable": 12
+  },
+  "Emporia State University": {
+    "candidates": 18,
+    "readable": 16
+  },
+  "Fairfield University": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "Fairleigh Dickinson University, Teaneck": {
+    "candidates": 14,
+    "readable": 13
+  },
+  "Fayetteville State University": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "Florida Atlantic University": {
+    "candidates": 16,
+    "readable": 13
+  },
+  "Florida Gulf Coast University": {
+    "candidates": 17,
+    "readable": 13
+  },
+  "Florida Institute of Technology": {
+    "candidates": 11,
+    "readable": 8
+  },
+  "Florida International University": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "Florida State University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Fontbonne University": {
+    "candidates": 1,
+    "readable": 0
+  },
+  "Framingham State University": {
+    "candidates": 10,
+    "readable": 10
+  },
+  "Fresno Pacific University": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "George Mason University": {
+    "candidates": 20,
+    "readable": 20
+  },
+  "George Washington University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Georgetown University": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Georgia Institute of Technology": {
+    "candidates": 15,
+    "readable": 12
+  },
+  "Georgia Southern University": {
+    "candidates": 12,
+    "readable": 8
+  },
+  "Georgia State University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Georgian Court University": {
+    "candidates": 12,
+    "readable": 10
+  },
+  "Governors State University": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "Hampton University": {
+    "candidates": 12,
+    "readable": 9
+  },
+  "Hardin-Simmons University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Harvard University": {
+    "candidates": 9,
+    "readable": 5
+  },
+  "Howard University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Icahn School of Medicine at Mount Sinai": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "Idaho State University": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "Illinois Institute of Technology": {
+    "candidates": 4,
+    "readable": 0
+  },
+  "Illinois State University": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "Indiana State University": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Indiana University Bloomington": {
+    "candidates": 22,
+    "readable": 19
+  },
+  "Indiana University Indianapolis": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Indiana University of Pennsylvania": {
+    "candidates": 15,
+    "readable": 15
+  },
+  "Indiana University South Bend": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "Indiana University-Purdue University Indianapolis": {
+    "candidates": 14,
+    "readable": 12
+  },
+  "Inter American Univ, Hato Rey": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "Iowa State University": {
+    "candidates": 21,
+    "readable": 7
+  },
+  "Jackson State University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Jacksonville State University": {
+    "candidates": 14,
+    "readable": 13
+  },
+  "John Carroll University": {
+    "candidates": 15,
+    "readable": 11
+  },
+  "Johns Hopkins University": {
+    "candidates": 6,
+    "readable": 1
+  },
+  "Kansas State University": {
+    "candidates": 14,
+    "readable": 10
+  },
+  "Kennesaw St Univ": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "Kennesaw State University": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "Kent State University": {
+    "candidates": 17,
+    "readable": 15
+  },
+  "Kent State University, Geauga and Twinsburg Academic Center": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Kentucky State University": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "La Salle University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Lakehead University": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "Lamar University": {
+    "candidates": 14,
+    "readable": 14
+  },
+  "Laurentian University": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "Lawrence Technical University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Lehigh University": {
+    "candidates": 14,
+    "readable": 10
+  },
+  "Lehman College, CUNY": {
+    "candidates": 20,
+    "readable": 18
+  },
+  "Lewis University": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "LIU Post": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "Lock Haven University": {
+    "candidates": 14,
+    "readable": 14
+  },
+  "Louisiana State University, Baton Rouge": {
+    "candidates": 18,
+    "readable": 18
+  },
+  "Louisiana Tech University": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "Loyola Marymount University": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "Loyola University Chicago": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "LSU Health Sciences Center, New Orleans": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "Manhattan College": {
+    "candidates": 6,
+    "readable": 2
+  },
+  "Marquette University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Marshall University": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Maryville University": {
+    "candidates": 16,
+    "readable": 13
+  },
+  "Massachusetts Institute of Technology": {
+    "candidates": 38,
+    "readable": 27
+  },
+  "McMaster University": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "McNeese State University": {
+    "candidates": 6,
+    "readable": 1
+  },
+  "Medical University of South Carolina": {
+    "candidates": 3,
+    "readable": 2
+  },
+  "Memorial Univ of Newfoundland": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Miami University, Oxford": {
+    "candidates": 12,
+    "readable": 8
+  },
+  "Michigan State University": {
+    "candidates": 12,
+    "readable": 7
+  },
+  "Michigan Tech University": {
+    "candidates": 15,
+    "readable": 13
+  },
+  "Middle Tennessee State University": {
+    "candidates": 12,
+    "readable": 11
+  },
+  "Mills College": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "Minnesota State University, Mankato": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "Mississippi College": {
+    "candidates": 17,
+    "readable": 13
+  },
+  "Mississippi State University": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "Missouri State University": {
+    "candidates": 13,
+    "readable": 12
+  },
+  "Missouri Western State University": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "Montana State University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Montclair State University": {
+    "candidates": 12,
+    "readable": 11
+  },
+  "Morgan State University": {
+    "candidates": 12,
+    "readable": 11
+  },
+  "Murray State University": {
+    "candidates": 16,
+    "readable": 16
+  },
+  "Naval Postgraduate School": {
+    "candidates": 1,
+    "readable": 0
+  },
+  "NEIU": {
+    "candidates": 17,
+    "readable": 14
+  },
+  "New Jersey City University": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "New Jersey Institute of Technology": {
+    "candidates": 18,
+    "readable": 16
+  },
+  "New Mexico Highlands University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "New Mexico Institute of Mining & Technology": {
+    "candidates": 13,
+    "readable": 7
+  },
+  "New Mexico State University, Las Cruces": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "New York University": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "Nicholls State University": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "North Carolina A & T State University": {
+    "candidates": 19,
+    "readable": 15
+  },
+  "North Carolina Central University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "North Carolina State University": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "North Dakota State University, Fargo": {
+    "candidates": 19,
+    "readable": 16
+  },
+  "Northeastern State University": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "Northeastern University": {
+    "candidates": 11,
+    "readable": 9
+  },
+  "Northern Arizona University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Northern Illinois University": {
+    "candidates": 13,
+    "readable": 10
+  },
+  "Northwest Missouri State University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Northwestern University": {
+    "candidates": 24,
+    "readable": 23
+  },
+  "Notre Dame of Maryland University": {
+    "candidates": 11,
+    "readable": 7
+  },
+  "Oakland University": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Ohio State University": {
+    "candidates": 26,
+    "readable": 23
+  },
+  "Ohio University": {
+    "candidates": 7,
+    "readable": 5
+  },
+  "Oklahoma State University": {
+    "candidates": 4,
+    "readable": 0
+  },
+  "Old Dominion University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Oregon State University": {
+    "candidates": 13,
+    "readable": 10
+  },
+  "Otterbein University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Penn State University, University Park": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "Pennsylvania State University, Harrisburg": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "Pennsylvania State University, Monto Alto": {
+    "candidates": 11,
+    "readable": 8
+  },
+  "Pittsburg State University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Plymouth State University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Portland State University": {
+    "candidates": 4,
+    "readable": 3
+  },
+  "Prairie View A & M University": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "Prescott College": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Princeton University": {
+    "candidates": 12,
+    "readable": 6
+  },
+  "Purdue Univ Fort Wayne": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Purdue University": {
+    "candidates": 24,
+    "readable": 23
+  },
+  "Purdue University Northwest": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "Queen's University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Rensselaer Polytechnic Institute": {
+    "candidates": 15,
+    "readable": 14
+  },
+  "Rhode Island College": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "Rice University": {
+    "candidates": 16,
+    "readable": 16
+  },
+  "Rivier University": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "Rochester Institute of Technology": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "Roosevelt University": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "Rowan University": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "Royal Military College of Canada": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "Rutgers University–New Brunswick": {
+    "candidates": 24,
+    "readable": 20
+  },
+  "Rutgers University -Camden": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Rutgers University-Newark": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "Saint Louis University": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Saint Louis University College for Public Health & Social Justice": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "Saint Mary's College": {
+    "candidates": 22,
+    "readable": 18
+  },
+  "Salem State University": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "Salisbury University": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "Salve Regina University": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "Sam Houston State University": {
+    "candidates": 3,
+    "readable": 2
+  },
+  "San Diego State University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "San Francisco State University": {
+    "candidates": 11,
+    "readable": 8
+  },
+  "San Jose State University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Santa Clara University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Seton Hill University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Shepherd University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Simon Fraser University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Slippery Rock University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Smith College": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "South Dakota School of Mines & Technology": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "South Dakota State University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Southeastern Louisiana University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Southern Arkansas University": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "Southern Connecticut State University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Southern Illinois University at Edwardsville": {
+    "candidates": 15,
+    "readable": 15
+  },
+  "Southern Illinois University Carbondale": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Southern Methodist University": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "Southern University, Baton Rouge": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "Southwestern Oklahoma State University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "St John's University": {
+    "candidates": 20,
+    "readable": 17
+  },
+  "St Joseph's University": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "Stanford University": {
+    "candidates": 21,
+    "readable": 17
+  },
+  "University at Buffalo–SUNY": {
+    "candidates": 7,
+    "readable": 0
+  },
+  "Stephen F Austin State University": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "Stevens Institute of Technology": {
+    "candidates": 13,
+    "readable": 12
+  },
+  "Stony Brook University": {
+    "candidates": 24,
+    "readable": 21
+  },
+  "SUNY at Potsdam": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "SUNY Brockport": {
+    "candidates": 13,
+    "readable": 9
+  },
+  "SUNY College at Old Westbury": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "SUNY Collegeat Old Westbury": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Syracuse University": {
+    "candidates": 10,
+    "readable": 8
+  },
+  "Tarleton State University": {
+    "candidates": 8,
+    "readable": 5
+  },
+  "Teachers College, Columbia University": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Temple University": {
+    "candidates": 5,
+    "readable": 3
+  },
+  "Tennessee State University": {
+    "candidates": 9,
+    "readable": 6
+  },
+  "Tennessee Technological University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Texas A & M University": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "Texas A & M University-Corpus Christi": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "Texas A & M University-Kingsville": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "Texas A&M International University": {
+    "candidates": 8,
+    "readable": 5
+  },
+  "Texas A&M University-Central Texas": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "Texas A&M University-Commerce": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "Texas A&M University-Texarkana": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Texas Christian University": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Texas Southern University": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Texas State University": {
+    "candidates": 4,
+    "readable": 3
+  },
+  "Texas Tech University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Texas Woman's University": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "The Citadel": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "The Medical College of Wisconsin, Inc.": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "University of Akron": {
+    "candidates": 15,
+    "readable": 10
+  },
+  "The University of Alabama in Huntsville": {
+    "candidates": 11,
+    "readable": 9
+  },
+  "University of Arizona": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "The University of Chicago": {
+    "candidates": 12,
+    "readable": 11
+  },
+  "The University of Memphis": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "The University of Texas at Arlington": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "The University of Texas at Austin": {
+    "candidates": 22,
+    "readable": 20
+  },
+  "The University of Texas Rio Grande Valley": {
+    "candidates": 17,
+    "readable": 13
+  },
+  "The University of Tulsa": {
+    "candidates": 14,
+    "readable": 13
+  },
+  "Toronto Metropolitan University": {
+    "candidates": 9,
+    "readable": 7
+  },
+  "Towson University": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "Troy University": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "Tufts University": {
+    "candidates": 6,
+    "readable": 4
+  },
+  "Tulane University": {
+    "candidates": 16,
+    "readable": 15
+  },
+  "Union College": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "Univ du Quebec, Trois-Rivieres": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "University of British Columbia": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "Univ of British Columbia Okanagan": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Calgary": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of California Santa Cruz": {
+    "candidates": 23,
+    "readable": 18
+  },
+  "University of Central Arkansas": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Kansas Medical Center": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of Manitoba": {
+    "candidates": 12,
+    "readable": 11
+  },
+  "University of Missouri": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "University of Toronto": {
+    "candidates": 5,
+    "readable": 1
+  },
+  "University of Waterloo": {
+    "candidates": 23,
+    "readable": 20
+  },
+  "University of Western Ontario": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "Université de Moncton": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "Université du Québec à Montréal": {
+    "candidates": 1,
+    "readable": 0
+  },
+  "University at Albany, State University of New York": {
+    "candidates": 15,
+    "readable": 14
+  },
+  "University du Quebec, Chicoutimi": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "University Laval": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "University of Alabama": {
+    "candidates": 7,
+    "readable": 5
+  },
+  "University of Alabama at Birmingham": {
+    "candidates": 20,
+    "readable": 19
+  },
+  "University of Alaska Fairbanks": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Alberta": {
+    "candidates": 4,
+    "readable": 1
+  },
+  "University of Arkansas at Fayetteville": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of Arkansas at Little Rock": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "University of Arkansas at Pine Bluff": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of Arkansas for Medical Science": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "University of California, Irvine": {
+    "candidates": 18,
+    "readable": 15
+  },
+  "University of California Santa Barbara": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "University of California, Berkeley": {
+    "candidates": 32,
+    "readable": 29
+  },
+  "University of California, Davis": {
+    "candidates": 7,
+    "readable": 4
+  },
+  "University of California, Los Angeles": {
+    "candidates": 10,
+    "readable": 10
+  },
+  "University of California, Merced": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "University of California, Riverside": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "University of California, San Diego": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "University of Central Florida": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Central Missouri": {
+    "candidates": 16,
+    "readable": 14
+  },
+  "University of Central Oklahoma": {
+    "candidates": 5,
+    "readable": 1
+  },
+  "University of Cincinnati": {
+    "candidates": 27,
+    "readable": 25
+  },
+  "University of Colorado Colorado Springs": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Colorado, Boulder": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Colorado, Denver": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of Connecticut": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of Dayton": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "University of Delaware": {
+    "candidates": 11,
+    "readable": 9
+  },
+  "University of Denver": {
+    "candidates": 2,
+    "readable": 1
+  },
+  "University of Florida": {
+    "candidates": 18,
+    "readable": 13
+  },
+  "University of Georgia": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "University of Guam": {
+    "candidates": 9,
+    "readable": 7
+  },
+  "University of Hawai'i at Manoa": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "University of Houston": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "University of Houston-Clear Lake": {
+    "candidates": 4,
+    "readable": 1
+  },
+  "University of Idaho": {
+    "candidates": 13,
+    "readable": 10
+  },
+  "University of Illinois at Chicago": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "University of Illinois Urbana-Champaign": {
+    "candidates": 10,
+    "readable": 10
+  },
+  "University of Indianapolis": {
+    "candidates": 14,
+    "readable": 12
+  },
+  "University of Iowa": {
+    "candidates": 14,
+    "readable": 13
+  },
+  "University of Kansas": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "University of Kentucky": {
+    "candidates": 21,
+    "readable": 17
+  },
+  "University of Lethbridge": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "University of Louisiana at Lafayette": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "University of Louisville": {
+    "candidates": 11,
+    "readable": 9
+  },
+  "University of Maine, Orono": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "University of Maryland, College Park": {
+    "candidates": 34,
+    "readable": 31
+  },
+  "University of Maryland Eastern Shore": {
+    "candidates": 15,
+    "readable": 14
+  },
+  "University of Maryland Baltimore County": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "University of Massachusetts Amherst": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Massachusetts Lowell": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Miami": {
+    "candidates": 12,
+    "readable": 7
+  },
+  "University of Michigan": {
+    "candidates": 8,
+    "readable": 0
+  },
+  "University of Michigan-Dearborn": {
+    "candidates": 13,
+    "readable": 10
+  },
+  "University of Minnesota": {
+    "candidates": 12,
+    "readable": 10
+  },
+  "University of Minnesota-Duluth": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "University of Mississippi": {
+    "candidates": 5,
+    "readable": 1
+  },
+  "University of Missouri - St. Louis": {
+    "candidates": 25,
+    "readable": 25
+  },
+  "University of Missouri-Kansas City": {
+    "candidates": 6,
+    "readable": 5
+  },
+  "University of Montana-Missoula": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "University of Montreal": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "University of Nebraska - Lincoln": {
+    "candidates": 15,
+    "readable": 12
+  },
+  "University of Nebraska at Omaha": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "University of Nebraska Medical Center": {
+    "candidates": 5,
+    "readable": 3
+  },
+  "University of Nevada, Las Vegas": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "University of Nevada, Reno": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of New Brunswick, Fredericton": {
+    "candidates": 11,
+    "readable": 10
+  },
+  "University of New Brunswick, Saint John": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of New Hampshire": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "University of New Mexico": {
+    "candidates": 13,
+    "readable": 11
+  },
+  "University of New Orleans": {
+    "candidates": 7,
+    "readable": 7
+  },
+  "University of North Alabama": {
+    "candidates": 3,
+    "readable": 0
+  },
+  "University of North Carolina at Chapel Hill": {
+    "candidates": 16,
+    "readable": 6
+  },
+  "University of North Carolina at Charlotte": {
+    "candidates": 12,
+    "readable": 10
+  },
+  "University of North Carolina at Greensboro": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "University of North Carolina at Pembroke": {
+    "candidates": 4,
+    "readable": 2
+  },
+  "University of North Carolina Wilmington": {
+    "candidates": 23,
+    "readable": 21
+  },
+  "University of North Dakota": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "University of North Florida": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "University of North Texas": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "University of North Texas School of Public Health": {
+    "candidates": 5,
+    "readable": 3
+  },
+  "University of Northern British Columbia": {
+    "candidates": 14,
+    "readable": 11
+  },
+  "University of Northern Colorado": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Northern Iowa": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "University of Notre Dame": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "University of Oklahoma": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of Oklahoma, Health Sciences Center": {
+    "candidates": 10,
+    "readable": 0
+  },
+  "University of Oregon": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "University of Ottawa": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "University of Pennsylvania": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of Pittsburgh": {
+    "candidates": 14,
+    "readable": 13
+  },
+  "University of Puerto Rico, Mayaguez": {
+    "candidates": 4,
+    "readable": 0
+  },
+  "University of Regina": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of Rhode Island": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "University of Rochester": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of Saskatchewan": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Sherbrooke": {
+    "candidates": 13,
+    "readable": 13
+  },
+  "University of South Alabama": {
+    "candidates": 10,
+    "readable": 10
+  },
+  "University of South Carolina": {
+    "candidates": 20,
+    "readable": 20
+  },
+  "University of South Dakota": {
+    "candidates": 16,
+    "readable": 10
+  },
+  "University of South Florida": {
+    "candidates": 11,
+    "readable": 8
+  },
+  "University of Southern Maine": {
+    "candidates": 4,
+    "readable": 2
+  },
+  "University of Southern Mississippi": {
+    "candidates": 13,
+    "readable": 6
+  },
+  "University of Tennessee, Knoxville": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "University of Tennessee at Chattanooga": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Tennessee Space Institute": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "University of Texas at Dallas": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Texas at El Paso": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of Texas Permian Basin": {
+    "candidates": 13,
+    "readable": 11
+  },
+  "University of Texas at San Antonio": {
+    "candidates": 3,
+    "readable": 3
+  },
+  "University of Texas at Tyler": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Texas-School of Public Health": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "University of the District of Columbia": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of the Incarnate Word": {
+    "candidates": 9,
+    "readable": 9
+  },
+  "University of the Ozarks": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of the Southwest": {
+    "candidates": 1,
+    "readable": 1
+  },
+  "University of Toledo": {
+    "candidates": 8,
+    "readable": 7
+  },
+  "University of Utah": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "University of Vermont": {
+    "candidates": 10,
+    "readable": 9
+  },
+  "University of Victoria": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Virginia": {
+    "candidates": 15,
+    "readable": 15
+  },
+  "University of Washington": {
+    "candidates": 22,
+    "readable": 20
+  },
+  "University of West Florida": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "University of West Georgia": {
+    "candidates": 2,
+    "readable": 2
+  },
+  "University of Windsor": {
+    "candidates": 9,
+    "readable": 6
+  },
+  "University of Wisconsin Milwaukee": {
+    "candidates": 9,
+    "readable": 5
+  },
+  "University of Wisconsin Oshkosh": {
+    "candidates": 16,
+    "readable": 12
+  },
+  "University of Wisconsin, Madison": {
+    "candidates": 16,
+    "readable": 14
+  },
+  "University of Wisconsin, River Falls": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "University of Wisconsin, Stout": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "University of Wisconsin-Eau Claire": {
+    "candidates": 6,
+    "readable": 4
+  },
+  "University of Wisconsin-La Crosse": {
+    "candidates": 12,
+    "readable": 8
+  },
+  "University of Wyoming": {
+    "candidates": 8,
+    "readable": 6
+  },
+  "University Puerto Rico, Rio Piedras": {
+    "candidates": 1,
+    "readable": 0
+  },
+  "Utah State University": {
+    "candidates": 5,
+    "readable": 4
+  },
+  "Valparaiso University": {
+    "candidates": 15,
+    "readable": 15
+  },
+  "Vanderbilt University": {
+    "candidates": 4,
+    "readable": 3
+  },
+  "Villanova University": {
+    "candidates": 2,
+    "readable": 0
+  },
+  "Virginia Commonwealth University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Virginia Polytechnic Institute and State University": {
+    "candidates": 16,
+    "readable": 14
+  },
+  "Virginia State University": {
+    "candidates": 9,
+    "readable": 7
+  },
+  "Wake Forest University": {
+    "candidates": 6,
+    "readable": 6
+  },
+  "Washington State University": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Washington University in St. Louis": {
+    "candidates": 4,
+    "readable": 4
+  },
+  "Wayne State University": {
+    "candidates": 8,
+    "readable": 8
+  },
+  "Webster University": {
+    "candidates": 9,
+    "readable": 8
+  },
+  "Wesleyan University": {
+    "candidates": 10,
+    "readable": 8
+  },
+  "West Chester University of Pennsylvania": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "West Texas A&M University": {
+    "candidates": 12,
+    "readable": 12
+  },
+  "West Virginia University": {
+    "candidates": 10,
+    "readable": 5
+  },
+  "Western Kentucky University": {
+    "candidates": 10,
+    "readable": 10
+  },
+  "Western Michigan University": {
+    "candidates": 11,
+    "readable": 11
+  },
+  "Western New England University": {
+    "candidates": 10,
+    "readable": 10
+  },
+  "Western Washington University": {
+    "candidates": 4,
+    "readable": 2
+  },
+  "Wichita State University": {
+    "candidates": 13,
+    "readable": 8
+  },
+  "Wilfrid Laurier University": {
+    "candidates": 7,
+    "readable": 6
+  },
+  "Wilkes University": {
+    "candidates": 3,
+    "readable": 2
+  },
+  "Worcester Polytechnic Institute": {
+    "candidates": 5,
+    "readable": 5
+  },
+  "Wright State University, Dayton": {
+    "candidates": 16,
+    "readable": 14
+  },
+  "Yale University": {
+    "candidates": 16,
+    "readable": 16
+  },
+  "Yeshiva University": {
+    "candidates": 11,
+    "readable": 9
+  },
+  "York Univ": {
+    "candidates": 14,
+    "readable": 12
+  },
+  "Youngstown State University": {
+    "candidates": 9,
+    "readable": 9
+  }
+}

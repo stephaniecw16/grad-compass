@@ -1,3 +1,5 @@
+import { admissionsCheckedOn } from './admissions-data.js';
+import { admissionsFor, calendarDates } from './admissions.js';
 import { curatedPrograms } from './data.js';
 export { amsDirectory } from './data.js';
 import { amsListings, amsCheckedOn } from './ams-data.js';
@@ -142,13 +144,20 @@ export const programs = amsListings.map((ams) => {
   const name = old?.name || ams.institution;
   const corrections = universityChecks[ams.amsId] || {};
   const correctedLocation = corrections.location?.value || ams.location;
+  const admissions = admissionsFor(ams.amsId);
+  const currentDates = calendarDates(ams.amsId, ams.tracks);
   const deadlinesByDegree = {
     ...corrections.deadline?.dates,
     ...(old?.deadline ? { Doctoral: old.deadline } : {}),
     ...(corrections.deadline?.date
       ? { [corrections.deadline.degree]: corrections.deadline.date }
       : {}),
+    ...currentDates,
   };
+  const primaryDate = currentDates.Doctoral || currentDates.Masters;
+  const primaryRecord = admissions.find(
+    (r) => r.dates && Object.values(r.dates).includes(primaryDate),
+  );
   return {
     id: old?.id || 'ams-' + (previousAmsIds[ams.amsId] || ams.amsId),
     name,
@@ -163,23 +172,28 @@ export const programs = amsListings.map((ams) => {
     region: region(correctedLocation),
     areas: [...new Set([...(old?.areas || []), ...areas].map((area) => areaLabels[area] || area))],
     deadlinesByDegree,
-    deadline: corrections.deadline?.date || old?.deadline || null,
+    deadline: primaryDate || corrections.deadline?.date || old?.deadline || null,
     reported:
+      primaryRecord?.deadline ||
       corrections.deadline?.label ||
       corrections.deadline?.value ||
       old?.reported ||
       'Deadline Not Verified',
-    verification: old?.verification || 'unverified',
-    kind: corrections.deadline?.date
-      ? 'Cycle Confirmed · ' + corrections.deadline.degree
-      : old?.kind || 'Not Verified',
+    verification: primaryRecord ? 'confirmed' : old?.verification || 'unverified',
+    kind: primaryRecord
+      ? 'Cycle Confirmed · ' + (currentDates.Doctoral ? 'Doctoral' : 'Masters')
+      : corrections.deadline?.date
+        ? 'Cycle Confirmed · ' + corrections.deadline.degree
+        : old?.kind || 'Not Verified',
     note:
+      primaryRecord?.deadline ||
       old?.note ||
       'AMS listing checked ' +
         amsCheckedOn +
         '. Degree-specific information is department-reported. Confirm current admissions policies and dates with the university.',
-    checkedOn: old?.checkedOn || amsCheckedOn,
+    checkedOn: primaryRecord ? admissionsCheckedOn : old?.checkedOn || amsCheckedOn,
     sources: [
+      ...admissions.map((r) => ['Admissions · ' + r.scope, r.source]),
       ...Object.entries(corrections).map(([key, f]) => ['University Check · ' + key, f.source]),
       ...(old?.sources || []),
       [
@@ -189,6 +203,7 @@ export const programs = amsListings.map((ams) => {
       ...(ams.website ? [['University Link Reported by AMS', ams.website]] : []),
     ],
     officialUrl:
+      primaryRecord?.source ||
       corrections.deadline?.source ||
       corrections.location?.source ||
       old?.sources[0]?.[1] ||

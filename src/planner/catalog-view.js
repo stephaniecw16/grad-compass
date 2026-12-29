@@ -1,3 +1,4 @@
+import { admissionsSummary, admissionValue } from './admissions-view.js';
 import { departmentPanel, departmentCardLinks, contactSummary } from './department-view.js';
 import { duplicateProgramIds, duplicatesByProgram } from '../catalog/directory.js';
 import { fieldEvidence, fieldLabels } from '../catalog/evidence.js';
@@ -13,6 +14,16 @@ const statusLabels = {
 export function compareCell(p, key) {
   if (key === 'departmentContacts') return contactSummary(p);
   const field = fieldEvidence(p, key);
+  if (field.records)
+    return field.records
+      .map(
+        (r) => `<section class="admission-record">
+    <strong>${html(r.scope)}</strong>
+    <div>${admissionValue(key, r[key])}</div>
+    <div class="field-source">${sourceLink(r.source, 'University Source')} · Checked ${html(field.checkedOn)}</div>
+  </section>`,
+      )
+      .join('');
   if (field.rates) return rateRows(field.rates, true);
   if (key === 'acceptanceRate') return '<span class="quiet">No published rate found</span>';
   if (!field.source && field.status === 'unverified')
@@ -48,13 +59,18 @@ export function programIsSaved(programId, shortlist) {
     (duplicatesByProgram.get(primaryId) || []).some((p) => Object.hasOwn(shortlist, p.id))
   );
 }
-function programCard({ program: p, title, degrees, rates }, school, saved, compared) {
+function programCard(
+  { program: p, title, degrees, rates, selectedDegree },
+  school,
+  saved,
+  compared,
+) {
   return `<section class="university-program" data-program="${p.id}"><h4>${html(title)}</h4><p class="location">${html(p.city)}</p><p class="quiet">${html(degrees.join(' · ') || 'Degree Not Listed')}</p>${rates.length ? `<div class="program-rates"><strong>Acceptance Rate</strong>${rateRows(rates)}</div>` : ''}<div class="tags">${p.areas
     .slice(0, 3)
     .map((area) => `<span>${html(area)}</span>`)
     .join(
       '',
-    )}</div>${p.deadline ? `<p class="deadline">Deadline · ${html(p.deadline)} · ${html(p.kind || 'Published Date')}</p>` : ''}${departmentCardLinks(p)}<div class="actions"><button class="program-details-button" type="button" data-details="${p.id}">Program Details</button><button type="button" data-save="${p.id}" ${saved ? 'disabled' : ''}>${saved ? 'Saved ✓' : 'Save Program'}</button><label class="check"><input type="checkbox" data-compare="${p.id}" ${compared ? 'checked' : ''} aria-label="Compare ${html(school + ' ' + title)}"> Compare</label></div></section>`;
+    )}</div>${admissionsSummary(p, selectedDegree)}${departmentCardLinks(p)}<div class="actions"><button class="program-details-button" type="button" data-details="${p.id}">Program Details</button><button type="button" data-save="${p.id}" ${saved ? 'disabled' : ''}>${saved ? 'Saved ✓' : 'Save Program'}</button><label class="check"><input type="checkbox" data-compare="${p.id}" ${compared ? 'checked' : ''} aria-label="Compare ${html(school + ' ' + title)}"> Compare</label></div></section>`;
 }
 export function universityCard(school, shortlist, compared) {
   return `<article class="card university-card" data-university="${html(school.key)}">
@@ -78,7 +94,7 @@ export function programDetails(p, saved = false) {
   const additionalSources = (duplicatesByProgram.get(p.id) || []).flatMap((record) =>
     record.sources.filter(([label]) => label === 'AMS Listing ' + record.ams.amsId),
   );
-  return `<p class="quiet">${html(p.city)}</p><h2 id="program-dialog-title">${html(p.name)}</h2><h3>${html(p.title)}</h3><p>${html(p.degrees.join(' · ') || 'Degree Not Listed')}</p><div class="actions"><button class="primary" type="button" data-save="${p.id}" ${saved ? 'disabled' : ''}>${saved ? 'Saved ✓' : 'Save Program'}</button>${sourceLink(p.officialUrl, 'University Website')}</div>${writingSummary(p)}${departmentPanel(p)}<details class="program-data" open><summary>Program Data</summary><div class="detail-grid">${fieldLabels
+  return `<p class="quiet">${html(p.city)}</p><h2 id="program-dialog-title">${html(p.name)}</h2><h3>${html(p.title)}</h3><p>${html(p.degrees.join(' · ') || 'Degree Not Listed')}</p><div class="actions"><button class="primary" type="button" data-save="${p.id}" ${saved ? 'disabled' : ''}>${saved ? 'Saved ✓' : 'Save Program'}</button>${sourceLink(p.officialUrl, 'University Website')}</div>${admissionsSummary(p)}${writingSummary(p)}${departmentPanel(p)}<details class="program-data" open><summary>Program Data</summary><div class="detail-grid">${fieldLabels
     .filter(([key]) => !['departmentWebsite', 'departmentContacts'].includes(key))
     .map(
       ([key, label]) =>

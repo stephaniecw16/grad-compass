@@ -343,7 +343,7 @@ p {
   padding-top: 0.8rem;
 }
 .directory-extra-filters .directory-filter-row {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: 0.9rem;
 }
 .directory-results-bar {
@@ -1020,4 +1020,44 @@ dialog::backdrop {
     padding-inline: 0.55rem;
     font-size: 0.8rem;
   }
+}
+
+/* Keep dated instructions next to their degree scope and source, even on narrow cards. */
+.admissions-summary {
+  margin: 0.8rem 0;
+  padding: 0.75rem 0.9rem;
+  background: #f3f7fa;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.admission-record {
+  display: grid;
+  gap: 0.22rem;
+}
+.admission-record + .admission-record {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+.admission-scope {
+  color: var(--green);
+  font-weight: 750;
+}
+.admission-record strong {
+  margin-right: 0.35rem;
+}
+.admission-source,
+.date-context {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.date-context {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  color: #704415;
+  background: #fff1d9;
 }

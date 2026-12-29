@@ -1,3 +1,10 @@
+import {
+  admissionsPage,
+  admissionsSummary,
+  matchesAdmissions,
+  previousAdmissionsText,
+} from './admissions-view.js';
+import { admissionsFor } from '../catalog/admissions.js';
 import { drawMathResources, handleMathResourceEvent } from './math-resources-view.js';
 import { drawOutcomes, handleOutcomesClick, stopOutcomesMotion } from './outcomes-view.js';
 import { departmentInfo } from '../catalog/department-info.js';
@@ -66,6 +73,7 @@ const filters = {
   degree: '',
   country: '',
   contact: '',
+  admissions: '',
   sort: 'name',
   page: 1,
 };
@@ -78,6 +86,7 @@ const hasDirectoryFilters = () =>
     filters.degree ||
     filters.country ||
     filters.contact ||
+    filters.admissions ||
     filters.sort !== 'name',
   );
 let toastTimer;
@@ -129,12 +138,18 @@ function drawDirectory() {
         <label>Degree Type<select id="degree" aria-label="Degree Type"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], filters.degree)}</select></label>
         <label>Country<select id="country" aria-label="Country"><option value="">All Countries</option>${options(['United States', 'Canada'], filters.country)}</select></label>
       </div>
-      <details class="directory-extra-filters" ${filters.area || filters.region || filters.contact || filters.sort !== 'name' ? 'open' : ''}>
+      <details class="directory-extra-filters" ${filters.area || filters.region || filters.contact || filters.admissions || filters.sort !== 'name' ? 'open' : ''}>
         <summary>More Filters</summary>
         <div class="directory-filter-row">
           <label>Research Area<select id="area"><option value="">All Areas</option>${options(researchAreas, filters.area)}</select></label>
           <label>Region<select id="region"><option value="">All Regions</option>${options([...new Set(programs.map((p) => p.region))].sort(), filters.region)}</select></label>
           <label>Contact Information<select id="contact"><option value="">All Programs</option><option value="university" ${filters.contact === 'university' ? 'selected' : ''}>University-Published Contact</option><option value="department" ${filters.contact === 'department' ? 'selected' : ''}>Department or Program Contact</option><option value="any" ${filters.contact === 'any' ? 'selected' : ''}>Any Email or Phone</option><option value="missing" ${filters.contact === 'missing' ? 'selected' : ''}>No Email or Phone</option></select></label>
+          <label>Admissions Details<select id="admissions">
+            <option value="">All Programs</option>
+            <option value="deadline" ${filters.admissions === 'deadline' ? 'selected' : ''}>Published Deadlines</option>
+            <option value="gre" ${filters.admissions === 'gre' ? 'selected' : ''}>University GRE Policies</option>
+            <option value="calendar" ${filters.admissions === 'calendar' ? 'selected' : ''}>Dated Calendar Entries</option>
+          </select></label>
           <label>Sort By<select id="sort" aria-label="Sort By">
             <option value="name">School Name</option>
             <option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Doctoral Deadline</option>
@@ -204,6 +219,7 @@ function drawResults() {
             (!filters.region || program.region === filters.region) &&
             (!filters.degree || degrees.includes(filters.degree)) &&
             (!filters.country || program.country === filters.country) &&
+            matchesAdmissions(program, filters.degree, filters.admissions) &&
             (!filters.contact || matchesContactFilter(program, filters.contact))
           );
         })
@@ -213,7 +229,7 @@ function drawResults() {
             rates.sort((a, b) => compareAcceptanceRates(a.percent, b.percent, descendingRate));
           }
           const sortRate = rates[0]?.percent ?? null;
-          return { ...entry, rates, sortRate };
+          return { ...entry, rates, sortRate, selectedDegree: filters.degree };
         })
         .sort((a, b) => compareEntries(a, b) || a.title.localeCompare(b.title)),
     }))
@@ -290,8 +306,11 @@ function savedCard(p) {
   const entry = plan.saved[p.id];
   const writingButton = writingFor(p, entry.degree).length
     ? `<button type="button" class="small" data-writing="${p.id}">View Statements and Questions</button>`
-    : '';
-  return `<article class="panel plan-card" id="plan-${p.id}"><div class="card-top"><div><p class="eyebrow">${html(p.city)}</p><h3>${html(p.name)} · ${html(p.title)}</h3></div><button type="button" class="small" data-remove="${p.id}">Remove Program</button></div><label>Degree or Program Track<select name="${p.id}.degree"><option value="">Choose a Degree for Planning</option>${p.degrees.map((degree) => `<option ${entry.degree === degree ? 'selected' : ''}>${html(degree)}</option>`).join('')}</select></label><div class="form-grid"><label>Planning Stage<select name="${p.id}.stage">${stages.map((stage) => `<option ${entry.stage === stage ? 'selected' : ''}>${html(stage)}</option>`).join('')}</select></label><label>My Planning Deadline<input type="date" name="${p.id}.deadline" value="${html(entry.deadline)}"><span class="quiet">School deadline: ${html(effectiveDeadline(p, { degree: entry.degree }) || 'Not available for this degree')}.</span></label></div><label>Research Notes<textarea name="${p.id}.notes" maxlength="5000" placeholder="Faculty interests, funding questions, what feels like a good fit…">${html(entry.notes)}</textarea></label><h3>My Planning Checklist</h3><div class="tasks">${checklist.map(([id, label]) => `<label class="check"><input type="checkbox" name="${p.id}.task.${id}" ${entry.tasks[id] ? 'checked' : ''}>${label}</label>`).join('')}</div><p class="quiet">${checklist.filter(([id]) => entry.tasks[id]).length} of ${checklist.length} to-dos complete</p><div class="actions"><button type="button" class="small" data-details="${p.id}">View Program Research</button>${writingButton}</div></article>`;
+    : admissionsFor(p.ams.amsId, entry.degree).length ||
+        previousAdmissionsText(p, entry.degree).length
+      ? `<button type="button" class="small" data-writing="${p.id}">View Application Requirements</button>`
+      : '';
+  return `<article class="panel plan-card" id="plan-${p.id}"><div class="card-top"><div><p class="eyebrow">${html(p.city)}</p><h3>${html(p.name)} · ${html(p.title)}</h3></div><button type="button" class="small" data-remove="${p.id}">Remove Program</button></div><label>Degree or Program Track<select name="${p.id}.degree"><option value="">Choose a Degree for Planning</option>${p.degrees.map((degree) => `<option ${entry.degree === degree ? 'selected' : ''}>${html(degree)}</option>`).join('')}</select></label><div class="form-grid"><label>Planning Stage<select name="${p.id}.stage">${stages.map((stage) => `<option ${entry.stage === stage ? 'selected' : ''}>${html(stage)}</option>`).join('')}</select></label><label>My Planning Deadline<input type="date" name="${p.id}.deadline" value="${html(entry.deadline)}"><span class="quiet">${html(effectiveDeadline(p, { degree: entry.degree }) ? 'School date · ' + effectiveDeadline(p, { degree: entry.degree }) : 'Enter your own date for this plan.')}</span></label></div>${admissionsSummary(p, entry.degree)}<label>Research Notes<textarea name="${p.id}.notes" maxlength="5000" placeholder="Faculty interests, funding questions, what feels like a good fit…">${html(entry.notes)}</textarea></label><h3>My Planning Checklist</h3><div class="tasks">${checklist.map(([id, label]) => `<label class="check"><input type="checkbox" name="${p.id}.task.${id}" ${entry.tasks[id] ? 'checked' : ''}>${label}</label>`).join('')}</div><p class="quiet">${checklist.filter(([id]) => entry.tasks[id]).length} of ${checklist.length} to-dos complete</p><div class="actions"><button type="button" class="small" data-details="${p.id}">View Program Research</button>${writingButton}</div></article>`;
 }
 function deadlineRows() {
   return savedPrograms()
@@ -315,7 +334,7 @@ function drawDeadlines() {
       : `<div class="panel">${rows
           .map(({ program: p, date }) => {
             const days = daysAway(date);
-            return `<div class="calendar-row"><div class="calendar-date ${days !== null && days <= 14 ? 'due-soon' : ''}">${html(date || 'Confirm Date')}</div><div><h3>${html(p.name)} · ${html(p.title)}</h3><p class="quiet">${html(plan.saved[p.id].deadline ? 'Your Date' : date ? 'Published Date for ' + (plan.saved[p.id].degree || 'Selected Degree') : 'No Date Listed for This Degree')} ${days === null ? '' : days < 0 ? '· Date Passed' : days === 0 ? '· Today' : `· In ${days} Days`}</p>${sourceLink(p.sources[0]?.[1], 'Verify with the University')}</div></div>`;
+            return `<div class="calendar-row"><div class="calendar-date ${days !== null && days <= 14 ? 'due-soon' : ''}">${html(date || 'Confirm Date')}</div><div><h3>${html(p.name)} · ${html(p.title)}</h3><p class="quiet">${html(plan.saved[p.id].deadline ? 'Your Date' : date ? 'Published Date for ' + (plan.saved[p.id].degree || 'Selected Degree') : 'No Date Listed for This Degree')} ${days === null ? '' : days < 0 ? '· Date Passed' : days === 0 ? '· Today' : `· In ${days} Days`}</p>${sourceLink(admissionsPage(p, plan.saved[p.id].degree) || p.sources[0]?.[1], 'Check Admission Dates')}</div></div>`;
           })
           .join(
             '',
@@ -405,7 +424,7 @@ view.addEventListener('input', (event) => {
 view.addEventListener('change', (event) => {
   handleResearchEvent(event, view, availableShortlist());
   const id = event.target.id;
-  if (['area', 'region', 'sort', 'degree', 'country', 'contact'].includes(id)) {
+  if (['area', 'region', 'sort', 'degree', 'country', 'contact', 'admissions'].includes(id)) {
     filters[id] = event.target.value;
     filters.page = 1;
     drawResults();
@@ -477,6 +496,7 @@ async function actions(event) {
       degree: '',
       country: '',
       contact: '',
+      admissions: '',
       sort: 'name',
       page: 1,
     });

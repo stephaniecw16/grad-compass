@@ -1,5 +1,13 @@
 # Daily Progress
 
+## December 28, 2026 · Admissions Deadlines and Requirements
+
+- Checked public university sources across all 477 schools and added 368 admissions records at 264 schools. The [school-by-school audit](ADMISSIONS-RESEARCH.md) links the sources and identifies gaps, including 31 schools without a readable page in this pass.
+- Brought the Application Requirements tab to 358 distinct program entries at 273 schools. It searches published dates, materials, test policies and writing guidance. Previously saved duplicate AMS IDs continue to open the correct program.
+- Added Admissions Details to More Filters and brought deadlines, GRE guidance, materials and university links onto directory cards, saved programs and comparisons. Published admission timing covers 237 schools. University GRE policies cover 170, with AMS labels available for another 165.
+- Preserved named terms, older cycles, priority dates, separate funding deadlines and different domestic and international requirements. Calendar dates require an explicit year and matching degree. Students’ own dates have priority.
+- Added tests for conflicting and historical sources, missing years, separate degree dates, calendar overrides and degree-specific filtering. All 35 planner tests, 48 Chromium and WebKit checks, linting, formatting, type checks and the static build passed.
+
 ## December 16, 2026 · Typography and Research Areas
 
 - Expanded Browse by Research Area from five links to all 20 directory areas in alphabetical order. Both lists use the same catalog, with one Mathematics Education filter covering both capitalizations. Older links still work.

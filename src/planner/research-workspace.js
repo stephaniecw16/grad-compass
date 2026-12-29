@@ -1,4 +1,6 @@
-import { programs } from '../catalog/catalog.js';
+import { admissionsFor } from '../catalog/admissions.js';
+import { admissionsSummary, previousAdmissionsText } from './admissions-view.js';
+import { directorySchools, duplicateProgramIds } from '../catalog/directory.js';
 import { departmentInfo } from '../catalog/department-info.js';
 import {
   fellowships,
@@ -22,9 +24,20 @@ const heading = (title, description) =>
   `<div class="view-heading"><div><h2>${title}</h2><p>${description}</p></div></div>`;
 const bullets = (items) => `<ul>${items.map((i) => `<li>${html(i)}</li>`).join('')}</ul>`;
 const programsWithGuidance = new Set(writingResearch.flatMap((entry) => entry.programIds));
-const researchedPrograms = programs.filter((program) => programsWithGuidance.has(program.id));
+// Use the directory's campus and program grouping. Legacy saved IDs still
+// open the current entry, without showing repeated AMS rows in the results.
+const researchedPrograms = directorySchools.flatMap((school) =>
+  school.programs.filter(
+    ({ program }) =>
+      programsWithGuidance.has(program.id) ||
+      admissionsFor(program.ams.amsId).length ||
+      previousAdmissionsText(program).length,
+  ),
+);
 const researchedDegrees = ['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'].filter(
-  (degree) => writingResearch.some((entry) => entry.degrees.includes(degree)),
+  (degree) =>
+    writingResearch.some((entry) => entry.degrees.includes(degree)) ||
+    researchedPrograms.some(({ program }) => admissionsFor(program.ams.amsId, degree).length),
 );
 
 export function fundingCard(f) {
@@ -115,13 +128,16 @@ export function drawWriting(view, saved) {
     ? `<label class="check"><input id="writing-saved" type="checkbox" ${writingFilters.saved ? 'checked' : ''}>Saved Programs Only</label>`
     : '';
   view.innerHTML =
-    heading('Application Requirements', 'See what to submit and what to write for each program.') +
+    heading(
+      'Application Requirements',
+      'Find deadlines, GRE policies, required documents and writing prompts.',
+    ) +
     `<div class="actions requirements-actions">
       <button type="button" id="writing-jump-funding">Jump to Scholarships and Fellowships</button>
       <a href="#directory">Browse the Full Program Directory</a>
     </div>
     <div class="filters research-filters">
-      <label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label>
+      <label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, GRE, deadline or prompt topic"></label>
       <label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(researchedDegrees, writingFilters.degree)}</select></label>
       ${shortlistFilter}
     </div>
@@ -134,34 +150,45 @@ export function drawWriting(view, saved) {
   drawFunding(view.querySelector('#requirements-funding'), true);
 }
 function drawWritingResults(view, saved) {
-  const term = writingFilters.query.trim().toLowerCase();
+  const terms = writingFilters.query.toLowerCase().split(/\s+/).filter(Boolean);
   const list = researchedPrograms
-    .filter(
-      (program) =>
-        (!writingFilters.programId || program.id === writingFilters.programId) &&
-        (!saved || !writingFilters.saved || Object.hasOwn(saved, program.id)),
-    )
-    .map((program) => ({ program, entries: writingFor(program, writingFilters.degree) }))
-    .filter(
-      ({ program, entries }) =>
-        entries.length &&
-        (!term ||
-          [
-            program.name,
-            program.title,
-            program.city,
-            ...entries.flatMap((entry) => [
-              ...(entry.materials || []),
-              ...[...entry.statements, ...entry.supplementals].flatMap((item) => [
-                item.title,
-                item.summary,
-              ]),
-            ]),
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(term)),
-    )
+    .filter(({ program }) => !writingFilters.programId || program.id === writingFilters.programId)
+    .map(({ program, duplicates }) => ({
+      program,
+      isSaved: [program, ...duplicates].some((p) => saved && Object.hasOwn(saved, p.id)),
+      previous: previousAdmissionsText(program, writingFilters.degree),
+      entries: writingFor(program, writingFilters.degree),
+      admissions: admissionsFor(program.ams.amsId, writingFilters.degree),
+    }))
+    .filter(({ program, entries, admissions, previous, isSaved }) => {
+      if (writingFilters.saved && !isSaved) return false;
+      if (!entries.length && !admissions.length && !previous.length) return false;
+      if (!terms.length) return true;
+      const description = [
+        program.name,
+        program.title,
+        program.city,
+        ...previous,
+        ...admissions.flatMap((record) => [
+          record.scope,
+          record.deadline && 'Deadline ' + record.deadline,
+          record.materials,
+          record.greGeneral && 'GRE General ' + record.greGeneral,
+          record.greMath && 'GRE Math Subject ' + record.greMath,
+          record.grePolicy && 'GRE ' + record.grePolicy,
+        ]),
+        ...entries.flatMap((entry) => [
+          ...(entry.materials || []),
+          ...[...entry.statements, ...entry.supplementals].flatMap((item) => [
+            item.title,
+            item.summary,
+          ]),
+        ]),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return terms.every((term) => description.includes(term));
+    })
     .sort(
       (a, b) =>
         a.program.name.localeCompare(b.program.name) ||
@@ -176,10 +203,15 @@ function drawWritingResults(view, saved) {
     ? list
         .slice(start, start + pageSize)
         .map(
-          ({ program, entries }) => `<article class="panel" data-writing-program="${program.id}">
+          ({
+            program,
+            entries,
+            isSaved,
+          }) => `<article class="panel" data-writing-program="${program.id}">
           <h3>${html(program.name)}</h3><p class="degree">${html(program.title)} · ${html(program.country)}</p>
-          ${renderWritingSummary(program, entries)}
-          <div class="actions"><button type="button" data-details="${program.id}">Program Details</button><button type="button" data-save="${program.id}" ${saved?.[program.id] ? 'disabled' : ''}>${saved?.[program.id] ? 'Saved ✓' : 'Save Program'}</button></div>
+          ${admissionsSummary(program, writingFilters.degree)}
+          ${entries.length ? renderWritingSummary(program, entries) : ''}
+          <div class="actions"><button type="button" data-details="${program.id}">Program Details</button><button type="button" data-save="${program.id}" ${isSaved ? 'disabled' : ''}>${isSaved ? 'Saved ✓' : 'Save Program'}</button></div>
         </article>`,
         )
         .join('')
@@ -189,7 +221,7 @@ function drawWritingResults(view, saved) {
 }
 export function focusWritingProgram(id, degree = '') {
   Object.assign(writingFilters, {
-    programId: id,
+    programId: duplicateProgramIds[id] || id,
     query: '',
     degree,
     saved: false,
