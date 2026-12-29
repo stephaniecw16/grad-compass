@@ -1,7 +1,6 @@
 import { mathSubnavigation } from './math-resources-view.js';
 import { html, sourceLink } from './markup.js';
 import {
-  outcomesCheckedOn,
   outcomeSources,
   phdSalary,
   doctorateCommitments,
@@ -15,20 +14,17 @@ let selectedArea = 'All Paths';
 const dollars = (amount) => '$' + amount.toLocaleString('en-US');
 const cite = (...keys) =>
   `<div class="outcome-citations">${keys.map((key) => sourceLink(outcomeSources[key].url, outcomeSources[key].label)).join('')}</div>`;
-const sectionHead = (number, title, description) =>
+const sectionHead = (title, description = '') =>
   `<div class="outcome-section-heading">
-<span class="outcome-number">${number}</span>
-<div>
-<h3>${title}</h3>
-${description ? `<p>${description}</p>` : ''}
-</div>
-</div>`;
+    <h3>${title}</h3>
+    ${description ? `<p>${description}</p>` : ''}
+  </div>`;
 
 function salaryChart() {
   return `<figure class="outcome-figure" aria-labelledby="salary-title">
     <figcaption>
       <p class="eyebrow">After the Doctorate · Mathematics and Statistics · 2024</p>
-      <h4 id="salary-title">Different Sectors. Different Starting Points.</h4>
+      <h4 id="salary-title">Expected Salaries After a Doctorate</h4>
       <p>Median expected basic annual salary, among new research doctorates reporting salary and definite U.S. commitments.</p>
     </figcaption>
     <div class="salary-chart">
@@ -60,9 +56,8 @@ function salaryChart() {
 function commitmentChart() {
   return `<figure class="outcome-figure outcome-commitments" aria-labelledby="commitment-title">
 <figcaption>
-<p class="eyebrow">A Snapshot, Not a Promise</p>
-<h4 id="commitment-title">Plans at the Time of Graduation</h4>
-<p>2024 research doctorate recipients with definite employment or postdoctoral commitments, as a share of respondents to the status question.</p>
+<h4 id="commitment-title">Employment and Postdoc Plans at Graduation</h4>
+<p>Share of 2024 mathematics and statistics doctorate recipients who reported a definite job or postdoc when surveyed near graduation.</p>
 </figcaption>${doctorateCommitments
     .map(
       (r) => `<div class="commitment-row">
@@ -78,32 +73,30 @@ function commitmentChart() {
     )
     .join(
       '',
-    )}<p class="outcome-note">The remaining respondents were not necessarily unemployed: some secured positions later. This survey-time measure is not a lifetime placement rate, and it does not isolate first-generation students. Postdoc commitments are included.</p>${cite('commitments')}<div class="outcome-takeaway">
-<strong>Ask the question behind the number.</strong>
+    )}<p class="outcome-note">The survey reports plans near graduation. Some respondents accepted positions later. This published figure covers respondents across first-generation backgrounds.</p>${cite('commitments')}<div class="outcome-takeaway">
+<strong>Ask Departments About Recent Graduates</strong>
 <p>“Where did your last five graduating cohorts go, how many were seeking work, and how many placements were temporary?”</p>
 </div>
 </figure>`;
 }
 function careerCard(path) {
   return `<article class="outcome-path">
-<span class="path-symbol" aria-hidden="true">${path.symbol}</span>
-<p class="eyebrow">${html(path.area)}</p>
 <h4>${html(path.title)}</h4>
 <p>${html(path.work)}</p>
 <p class="outcome-roles">${html(path.roles)}</p>
-<h5>Build the Bridge</h5>
+<h5>Courses and Skills</h5>
 <p>${html(path.preparation)}</p>
-<h5>Where Does a Degree Fit?</h5>
+<h5>Typical Education</h5>
 <p>${html(path.degree)}</p>
 <div class="outcome-next">
-<strong>One First Step</strong>
+<strong>Try This</strong>
 <p>${html(path.next)}</p>
 </div>${cite(...path.sources)}</article>`;
 }
 function drawPaths(view) {
   const paths = careerPaths.filter((p) => selectedArea === 'All Paths' || p.area === selectedArea);
   view.querySelector('#outcome-path-count').textContent =
-    `${paths.length} ${paths.length === 1 ? 'path' : 'paths'} to explore · Examples, not placement probabilities.`;
+    `${paths.length} ${paths.length === 1 ? 'path' : 'paths'}`;
   view.querySelector('#outcome-paths').innerHTML = paths.map(careerCard).join('');
   view
     .querySelectorAll('[data-outcome-area]')
@@ -112,9 +105,8 @@ function drawPaths(view) {
 function occupationChart() {
   return `<figure class="outcome-figure" aria-labelledby="occupation-title">
 <figcaption>
-<p class="eyebrow">The Job Market · All Career Stages</p>
-<h4 id="occupation-title">Look Beyond the Job Title “Mathematician.”</h4>
-<p>U.S. occupation-wide median annual wages, May 2025. These are different jobs with different qualifications, not salaries for new math graduates.</p>
+<h4 id="occupation-title">Wages in Selected Occupations</h4>
+<p>U.S. median annual wages for workers at all career stages, May 2025.</p>
 </figcaption>
 <div class="wage-chart">${occupationWages
     .map(
@@ -131,45 +123,26 @@ function occupationChart() {
 </div>`,
     )
     .join('')}</div>
-<p class="outcome-note">Every bar starts at $0 on the same $150,000 scale. Median means half earned more and half less. Location, experience, specialization and hiring conditions matter; no master’s or PhD is required for every path shown.</p>
+<p class="outcome-note">Wages vary by location and experience. The linked occupation profiles give typical entry requirements.</p>
 </figure>`;
 }
 
 function heroSection() {
   return `<section class="outcome-hero">
-<div>
-<p class="eyebrow">Why Mathematics? · Your Future, Made Visible</p>
-<h2>A Math Degree.<br>
-<em>More Possibilities Than You Might See.</em>
-</h2>
-<p class="outcome-lead">Discover the work mathematics can lead to, what graduate school adds, and the questions worth asking before you choose your next step.</p>
-<p>You don’t need a family connection to academia to start exploring. Your interests, practical needs, and commitments to your community belong in this decision.</p>
-<div class="actions">
-<button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths <span aria-hidden="true">↗</span>
-</button>
-<button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
-</div>
-<p class="quiet">Open to everyone · No account required · Research checked ${outcomesCheckedOn}</p>
-</div>
-<aside class="outcome-hero-card">
-<span class="outcome-hero-symbol" aria-hidden="true">∞</span>
-<p class="eyebrow">One Discipline, Many Directions</p>
-<p class="outcome-hero-question">What would you like<br>to help understand?</p>
-<div>
-<span>01</span> Patterns in data</div>
-<div>
-<span>02</span> Decisions under uncertainty</div>
-<div>
-<span>03</span> Systems, people, and ideas</div>
-<p class="quiet">Mathematics + practical skills + experience</p>
-</aside>
-</section>`;
+    <h2>Studying Mathematics and Choosing a Career</h2>
+    <p class="outcome-lead">Mathematics graduates work in fields such as public health, computing, insurance and education. The preparation varies by role. Use these examples to decide which courses and experiences to pursue and whether an advanced degree would help.</p>
+    <div class="actions">
+      <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
+      <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
+      <a href="#math-resources">Find Mentoring and Conferences</a>
+    </div>
+  </section>`;
 }
 
 function jumpNavigation() {
   return `<nav class="outcome-jump-nav" aria-label="Why Math Sections">${[
     ['pathways', 'Career Paths'],
-    ['evidence', 'Real Outcome Data'],
+    ['evidence', 'Career Outcomes'],
     ['degree', 'Choosing a Degree'],
     ['access', 'Guidance and Belonging'],
     ['sources', 'Sources'],
@@ -179,32 +152,29 @@ function jumpNavigation() {
 }
 
 function pathwaySection() {
-  return `<section id="outcome-pathways" class="outcome-section">${sectionHead('01', 'Start with the Work You Want to Do', 'A degree name rarely tells the whole career story. Explore a direction, then look at the skills and qualifications that connect it to real work.')}<div class="outcome-filters" role="group" aria-label="Career Interests">${['All Paths', ...careerPaths.map((p) => p.area)].map((area) => `<button type="button" data-outcome-area="${html(area)}" aria-pressed="${area === selectedArea}">${html(area)}</button>`).join('')}</div>
+  return `<section id="outcome-pathways" class="outcome-section">${sectionHead('Career Paths', 'Choose an area to see example jobs, useful coursework and ways to try the work.')}<div class="outcome-filters" role="group" aria-label="Career Interests">${['All Paths', ...careerPaths.map((p) => p.area)].map((area) => `<button type="button" data-outcome-area="${html(area)}" aria-pressed="${area === selectedArea}">${html(area)}</button>`).join('')}</div>
 <p id="outcome-path-count" class="quiet" role="status">
 </p>
 <div id="outcome-paths" class="outcome-path-grid">
 </div>
 <div class="outcome-profile-strip">
 <div>
-<p class="eyebrow">See People Doing the Work</p>
-<h4>Careers Have More Than One Shape.</h4>
+<h4>Career Profiles from SIAM</h4>
 </div>
-<p>SIAM’s published profiles include Sharon Arroyo at Boeing, Jieqiu Chen at Microsoft, and Rachel Crowell in math and science writing. Read their routes, not just their titles; profiles illustrate possibilities rather than typical outcomes.</p>${cite('siam')}</div>
+<p>SIAM’s published profiles include Sharon Arroyo at Boeing, Jieqiu Chen at Microsoft, and Rachel Crowell in math and science writing. Each profile describes the author’s training and work.</p>${cite('siam')}</div>
 </section>`;
 }
 
 function evidenceSection() {
-  return `<section id="outcome-evidence" class="outcome-section">${sectionHead('02', 'Real Numbers. Clear Context.', '')}<figure class="outcome-manuscript-quote"><blockquote><p>“${html(manuscriptQuote.text)}”</p></blockquote><figcaption>${html(manuscriptQuote.authors)} · <cite>${html(manuscriptQuote.title)}</cite></figcaption></figure><div id="outcome-salary">${salaryChart()}</div>
+  return `<section id="outcome-evidence" class="outcome-section">${sectionHead('Career Outcomes')}<figure class="outcome-manuscript-quote"><blockquote><p>“${html(manuscriptQuote.text)}”</p></blockquote><figcaption>${html(manuscriptQuote.authors)} · <cite>${html(manuscriptQuote.title)}</cite></figcaption></figure><div id="outcome-salary">${salaryChart()}</div>
 <div class="outcome-evidence-grid">${commitmentChart()}<article class="outcome-context-card">
-<p class="eyebrow">What the Evidence Can’t Tell You</p>
-<h4>Your Route Is More Specific Than an Average.</h4>
+<h4>How to Read These Figures</h4>
 <ul>
 <li>National math/statistics results combine different subfields and institutions.</li>
 <li>Reported salaries exclude people without a reported salary and definite relevant commitment.</li>
-<li>A postdoc is a temporary research or training position, not a permanent faculty appointment.</li>
-<li>National averages do not predict an individual student’s outcome.</li>
+<li>A postdoc is a temporary research or training position.</li>
+<li>Ask each department for completion rates and where its recent graduates work.</li>
 </ul>
-<p>Compare actual programs’ alumni destinations, completion rates, funding guarantees and support for the kind of work you want.</p>
 <a class="button" href="#compare">Compare Programs</a>
 </article>
 </div>${occupationChart()}<div class="actions">
@@ -216,31 +186,28 @@ function evidenceSection() {
 }
 
 function degreeSection() {
-  return `<section id="outcome-degree" class="outcome-section">${sectionHead('03', 'What Would Graduate School Add for You?', 'More education can open specialized work. It also takes time, resources and a program that supports your goals.')}<div class="outcome-degree-grid">
+  return `<section id="outcome-degree" class="outcome-section">${sectionHead('Work, Master’s Study or a PhD', 'Read a few job descriptions for roles that interest you. Compare their requirements with what each route would let you study or practice.')}<div class="outcome-degree-grid">
 <article>
-<p class="eyebrow">Work Now</p>
-<h4>Bachelor’s + Experience</h4>
+<h4>Work After a Bachelor’s</h4>
 <p>Software, actuarial, data and operations roles can have bachelor’s-level entry routes. Build practical skills and seek paid experience. Graduate school can remain a later choice.</p>
 </article>
 <article>
-<p class="eyebrow">Specialize</p>
 <h4>A Master’s Degree</h4>
 <p>Consider deeper training for a specific role or research preparation. Compare the curriculum with real job requirements, total net cost, internships and verified alumni destinations.</p>
 </article>
 <article>
-<p class="eyebrow">Create New Knowledge</p>
 <h4>A Research PhD</h4>
 <p>Choose this route if sustained research fits your aims. Examine advising, research fit, qualifying milestones, funding years, time to completion and routes inside and outside academia.</p>
 </article>
 </div>
 <div class="outcome-table table-wrap" tabindex="0" role="region" aria-label="Compare Related Fields">
 <table>
-<caption>Mathematics and Adjacent Fields · A Guide to Questions, Not a Ranking</caption>
+<caption>Coursework and Research in Related Fields</caption>
 <thead>
 <tr>
 <th scope="col">Field</th>
 <th scope="col">A Possible Emphasis</th>
-<th scope="col">Look for in the Actual Program</th>
+<th scope="col">What to Check</th>
 </tr>
 </thead>
 <tbody>
@@ -272,18 +239,18 @@ function degreeSection() {
 </tbody>
 </table>
 </div>
-<p class="quiet">Program boundaries overlap. These descriptions are editorial guidance; a title alone does not establish content, admissions preparation or employment eligibility.</p>
+<p class="quiet">Courses and research areas overlap across departments. Check requirements and electives for the specific program.</p>
 <div class="outcome-finance">
-<h4>Make the Financial Picture Explicit.</h4>
+<h4>Questions About Funding, Workload and Advising</h4>
 <div class="outcome-question-grid">
 <p>
 <strong>What is guaranteed?</strong>
 <br>Ask for stipend, tuition coverage, fees, health insurance, summer support, duration and renewal conditions in writing.</p>
 <p>
-<strong>What time will it cost?</strong>
+<strong>How much time should I plan for?</strong>
 <br>Ask about teaching workload, completion times, internship rules, care responsibilities and income you would forgo.</p>
 <p>
-<strong>What does support look like?</strong>
+<strong>How are students advised?</strong>
 <br>Ask how students find advisers, change groups, access accommodations and get help when funding or research plans change.</p>
 </div>
 <a class="button primary" href="#funding">Explore Scholarships and Fellowships</a>
@@ -292,26 +259,26 @@ function degreeSection() {
 }
 
 function accessSection() {
-  return `<section id="outcome-access" class="outcome-section">${sectionHead('04', 'You Deserve a Map, Not a Guessing Game.', 'For first-generation students and anyone navigating unfamiliar systems: access to information and people should not depend on already knowing the right questions.')}<div class="outcome-paper">
+  return `<section id="outcome-access" class="outcome-section">${sectionHead('Guidance and Belonging', 'Ask your department how students learn about research, get feedback on proofs and meet peers. These practices are part of learning mathematics.')}<div class="outcome-paper">
 <p class="eyebrow">Informed by Stephanie Wang, Anuraag Kumar and Robin Frye</p>
 <h4>Making Mathematics a Viable and Visible Choice</h4>
-<p>The authors’ working manuscript connects career visibility, financial feasibility, peer community and explicit guidance. Its exploratory Rochester case includes 13 survey responses and five linked student interviews. It informs this page’s design; it is not a national outcome estimate or a tested intervention.</p>
+<p>In a small study at the University of Rochester, students described different experiences with advising, peer groups and learning what work a mathematics degree could lead to. The exploratory study draws on 13 survey responses and five linked student interviews.</p>
 <p class="quiet"><cite>Making Mathematics a Viable and Visible Choice: First-Generation Students, Early Course Pathways, and Curriculum Design.</cite></p>
 </div>
 <div class="outcome-access-grid">
 <article>
-<h4>Information Is Part of Access.</h4>
-<p>Research on faculty expectations and mathematics belonging supports taking navigation and community seriously. Ask for clear explanations of office hours, research opportunities, degree routes and advising.</p>${cite('navigation', 'belonging')}</article>
+<h4>Finding Academic Help</h4>
+<p>If you have a question about a proof or a course, bring the part you are working on to office hours. You can also ask how students join reading groups or find a first research project.</p>${cite('navigation', 'belonging')}</article>
 <article>
-<h4>Your Background Is Not a Deficit.</h4>
-<p>First-generation status does not tell us your income, preparation, ambitions or family support. Family, language, work and community experience can be assets. You choose which people to include in your planning.</p>
+<h4>Planning Around Your Circumstances</h4>
+<p>Consider what you want to learn and the time you have for study alongside work, family or community commitments. Ask about paid research, flexible meeting times and access to peer mentoring.</p>
 </article>
 <article>
-<h4>Visibility Is a Starting Point.</h4>
-<p>Holmegaard and colleagues followed nine young people and their parents through computing pathways. It highlights the role of identity and access to resources, not a universal claim that CS is a safer or more visible choice for first-generation students.</p>${cite('computing')}</article>
+<h4>Learning About Career Options</h4>
+<p>Holmegaard and colleagues interviewed nine young people and their parents over time. Their study describes how family knowledge and experience outside school helped some students find their way into computing.</p>${cite('computing')}</article>
 </div>
 <div class="outcome-next-steps">
-<h4>Three Conversations to Start This Month</h4>
+<h4>Questions for Advisers, Students and Alumni</h4>
 <ol>
 <li>
 <strong>A faculty member or adviser:</strong> “I’m exploring research and careers in math. What paid opportunities and preparation would you suggest?”</li>
@@ -320,14 +287,14 @@ function accessSection() {
 <li>
 <strong>An alumnus outside academia:</strong> “What does your job involve, and which skills helped you make the transition?”</li>
 </ol>
-<div class="actions">${sourceLink(outcomeSources.alliance.url, 'Explore Math Alliance Mentoring')}${sourceLink(outcomeSources.sacnas.url, 'Explore SACNAS Mentoring')}</div>
-<p class="quiet">Check current eligibility, membership, nomination requirements and availability. These are routes to explore, not promises of access or funding.</p>
+<div class="actions"><a href="#math-resources">Browse Mathematics Mentoring Programs</a>${sourceLink(outcomeSources.sacnas.url, 'Explore SACNAS Mentoring')}</div>
+<p class="quiet">Check each program’s current eligibility and application process.</p>
 </div>
 </section>`;
 }
 
 function sourcesSection() {
-  return `<section id="outcome-sources" class="outcome-section outcome-source-list">${sectionHead('05', 'Follow the Evidence', 'Explore the government data, research and professional guidance behind this page. Sources checked December 3, 2026.')}<ol>${Object.entries(
+  return `<section id="outcome-sources" class="outcome-section outcome-source-list">${sectionHead('Sources', 'Sources reviewed December 3, 2026.')}<ol>${Object.entries(
     outcomeSources,
   )
     .map(
@@ -336,7 +303,7 @@ function sourcesSection() {
 </li>`,
     )
     .join('')}</ol>
-<p class="quiet">This page focuses on U.S. career statistics. The program directory also covers Canada; U.S. wages, funding and hiring conditions should not be transferred to Canadian or other labor markets. Research improves visibility; it does not remove structural barriers or establish that this page changes enrollment or employment outcomes.</p>
+<p class="quiet">The career figures on this page cover the United States. Check local sources for wages and hiring requirements in other countries.</p>
 <div class="actions">
 <a class="button primary" href="#directory">Find Programs That Fit You</a>
 <a class="button" href="#funding">Research Funding</a>

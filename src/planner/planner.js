@@ -258,6 +258,10 @@ function render() {
       a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  document.querySelectorAll('#profile-links a').forEach((link) => {
+    if (link.hash === '#' + key) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
   document.querySelector('#hero').hidden = key !== 'directory' || !!location.hash;
   document.querySelector('#compare-count').textContent = compared.size;
   if (!ready) return;
@@ -479,6 +483,77 @@ window.addEventListener('hashchange', () => {
   dirty = false;
   render();
 });
+function mountProfileNavigation() {
+  const accountLinks = document.querySelector('#account-links');
+  accountLinks.innerHTML = `<div class="profile-navigation">
+    <button type="button" id="profile-toggle" class="small" aria-expanded="false" aria-controls="profile-links">
+      My Profile <span class="profile-chevron" aria-hidden="true"></span>
+    </button>
+    <div id="profile-links" hidden>
+      <a href="#profile">Edit Profile</a>
+      <a href="#saved">Saved Programs</a>
+      <a href="#deadlines">Deadlines</a>
+    </div>
+  </div><button type="button" id="sign-out" class="small">Sign Out</button>`;
+
+  const navigation = accountLinks.querySelector('.profile-navigation');
+  const toggle = navigation.querySelector('#profile-toggle');
+  const links = navigation.querySelector('#profile-links');
+  let openedByClick = false;
+
+  function showLinks() {
+    links.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  function hideLinks() {
+    openedByClick = false;
+    links.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  navigation.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') showLinks();
+  });
+  navigation.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && !openedByClick && !links.contains(document.activeElement))
+      hideLinks();
+  });
+  toggle.addEventListener('click', (event) => {
+    if (openedByClick) hideLinks();
+    else {
+      openedByClick = true;
+      showLinks();
+      if (event.detail === 0) links.querySelector('a').focus();
+    }
+  });
+  navigation.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    openedByClick = true;
+    showLinks();
+    const destinations = Array.from(links.querySelectorAll('a'));
+    const index = destinations.indexOf(document.activeElement);
+    const next = event.key === 'ArrowDown' ? index + 1 : index < 0 ? -1 : index - 1;
+    destinations.at((next + destinations.length) % destinations.length).focus();
+  });
+  navigation.addEventListener('focusout', (event) => {
+    if (!navigation.contains(event.relatedTarget)) hideLinks();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || links.hidden || dialog.open) return;
+    if (links.contains(document.activeElement)) toggle.focus();
+    hideLinks();
+  });
+  // The shared navigation guard runs first so canceling a link preserves the menu.
+  document.addEventListener('click', (event) => {
+    if (!navigation.contains(event.target)) hideLinks();
+    else if (event.target.closest('#profile-links a') && !event.defaultPrevented) {
+      toggle.focus({ preventScroll: true });
+      hideLinks();
+    }
+  });
+}
+
 async function start() {
   try {
     account = await activeAccount();
@@ -494,11 +569,10 @@ async function start() {
         plan.profile.name = account.local
           ? account.user.name
           : account.user.user_metadata?.name || '';
-      document.querySelector('#account-links').innerHTML =
-        '<a href="#profile">My Profile</a><button type="button" id="sign-out" class="small">Sign Out</button>';
       document.querySelector('#account-status').textContent = account.local
         ? 'Local Preview · Saved in This Browser Only · ' + account.user.email
         : 'Your Private Planning Workspace · Saved Across Devices · ' + account.user.email;
+      mountProfileNavigation();
       document.querySelector('#sign-out').addEventListener('click', async () => {
         if (!confirmDiscard()) return;
         try {
@@ -516,6 +590,7 @@ async function start() {
       if (!account.local)
         account.client.auth.onAuthStateChange((_event, session) => {
           if ((session?.user?.id || null) === account.user.id) return;
+          document.querySelector('#account-links').replaceChildren();
           document.querySelector('#workspace').replaceChildren();
           dialog.close();
           dirty = false;

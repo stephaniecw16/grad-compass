@@ -54,21 +54,21 @@ function drawResults(view) {
 }
 export function drawMathResources(view) {
   view.innerHTML = `${mathSubnavigation('resources')}<div class="outcomes math-resources">
-    <header class="math-resources-intro"><p class="eyebrow">Find Your Mathematical Community</p>
-      <h2>Support, Connections and a Place to Grow.</h2>
+    <header class="math-resources-intro">
+      <h2>Mathematics Mentoring, Programs and Conferences</h2>
       <p>Explore mathematics programs, conferences and mentoring for first-generation students, women, gender minorities and underrepresented racial and ethnic communities.</p>
-      <p class="quiet">Open to everyone · No account required · Focus filters help you explore; each organization sets its own eligibility. Many opportunities welcome all genders.</p>
+      <p class="quiet">Check each listing for eligibility, application dates and travel support.</p>
     </header>
     <div class="math-resource-tools">
       <label>Search Math Resources<input type="search" id="math-resource-query" value="${html(filters.query)}" placeholder="EDGE, mentoring, conference, graduate preparation…"></label>
       <p class="math-filter-label" id="resource-focus-label">Explore by Focus</p>
       <div class="outcome-filters" role="group" aria-labelledby="resource-focus-label"><button type="button" data-resource-audience="" aria-pressed="${!filters.audience}">All Focus Areas</button>${resourceAudiences.map((a) => `<button type="button" data-resource-audience="${html(a)}" aria-pressed="${filters.audience === a}">${html(a)}</button>`).join('')}</div>
-      <p class="math-filter-label" id="resource-type-label">What Would Help?</p>
+      <p class="math-filter-label" id="resource-type-label">Resource Type</p>
       <div class="outcome-filters" role="group" aria-labelledby="resource-type-label">${[['', 'All Resource Types'], ...['Summer Programs', 'Conferences', 'Mentoring and Community'].map((t) => [t, t])].map(([value, label]) => `<button type="button" data-resource-type="${value}" aria-pressed="${filters.type === value}">${label}</button>`).join('')}</div>
       <div class="actions"><p id="math-resource-count" class="quiet" role="status"></p><button type="button" id="math-resource-clear" class="small">Clear Filters</button></div>
     </div>
     <div id="math-resource-results" class="math-resource-grid"></div>
-    <aside class="outcome-next-steps"><h3>Make Participation Feasible.</h3><p>Ask organizers about travel, lodging, accessibility, caregiving arrangements and whether costs are reimbursed or covered in advance. Your department may have separate conference support.</p><div class="actions"><a class="button" href="#funding">Explore Scholarships and Fellowships</a><a class="button" href="#why-math">Back to Careers and Outcomes</a></div></aside>
+    <aside class="outcome-next-steps"><h3>Planning for Conference Costs and Access</h3><p>Ask organizers about travel, lodging, accessibility, caregiving arrangements and whether costs are reimbursed or covered in advance. Your department may have separate conference support.</p><div class="actions"><a class="button" href="#funding">Explore Scholarships and Fellowships</a><a class="button" href="#why-math">Back to Careers and Outcomes</a></div></aside>
   </div>`;
   drawResults(view);
 }

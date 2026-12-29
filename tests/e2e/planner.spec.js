@@ -19,6 +19,11 @@ async function signup(page, email, name) {
   await expect(page.locator('#account-status')).toContainText(email);
 }
 
+async function openProfilePage(page, name) {
+  await page.getByRole('button', { name: 'My Profile', exact: true }).click();
+  await page.getByRole('link', { name, exact: true }).click();
+}
+
 test('visitors research all AMS programs and compare evidence without signing in', async ({
   page,
 }) => {
@@ -62,7 +67,7 @@ test('student saves research, checklist, profile and deadlines, exports calendar
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
   await page.locator('[data-save="brown-math"]').click();
   await expect(page.locator('#toast')).toContainText('Program Saved');
-  await page.getByRole('link', { name: 'Saved Programs', exact: true }).click();
+  await openProfilePage(page, 'Saved Programs');
   await page
     .getByLabel('Research Notes')
     .fill('Fictional note: interested in analysis <img src=x onerror=alert(1)>');
@@ -76,14 +81,14 @@ test('student saves research, checklist, profile and deadlines, exports calendar
   await expect(page.getByLabel('Research Notes')).toHaveValue(/Fictional note/);
   await expect(page.getByRole('checkbox', { name: 'Check Funding and Teaching' })).toBeChecked();
   await expect(page.locator('#view img')).toHaveCount(0);
-  await page.getByRole('link', { name: 'My Profile', exact: true }).first().click();
+  await openProfilePage(page, 'Edit Profile');
   await page.getByLabel('Your Name').fill('Fictional Planning Student');
   await page.getByLabel('College or University').fill('Example College');
   await page.getByLabel('Mathematical Interests').fill('Analysis and geometry');
   await page.getByRole('button', { name: 'Save My Profile' }).click();
   await page.reload();
   await expect(page.getByLabel('College or University')).toHaveValue('Example College');
-  await page.getByRole('link', { name: 'Deadlines', exact: true }).click();
+  await openProfilePage(page, 'Deadlines');
   await expect(page.locator('#view')).toContainText('2027-01-06');
   await expect(page.locator('#view')).toContainText('Your Personal Planning Date');
   const download = page.waitForEvent('download');
@@ -136,10 +141,10 @@ test('mobile planner fits and warns before leaving unsaved notes', async ({ page
     true,
   );
   await page.locator('[data-save="baylor"]').click();
-  await page.getByRole('link', { name: 'Saved Programs', exact: true }).click();
+  await openProfilePage(page, 'Saved Programs');
   await page.getByLabel('Research Notes').fill('Unsaved fictional notes');
   page.once('dialog', (dialog) => dialog.dismiss());
-  await page.getByRole('link', { name: 'Deadlines', exact: true }).click();
+  await openProfilePage(page, 'Deadlines');
   await expect(page.getByLabel('Research Notes')).toHaveValue('Unsaved fictional notes');
   await page.getByRole('button', { name: 'Save All Program Changes' }).click();
   await expect(page.locator('#save-state')).toHaveText('All Changes Saved');
@@ -205,7 +210,7 @@ test('writing requirements show scoped prompts, unknowns, and saved-program navi
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
   await page.locator('[data-save="brown-math"]').click();
   await expect(page.locator('#toast')).toContainText('Program Saved');
-  await page.getByRole('link', { name: 'Saved Programs', exact: true }).click();
+  await openProfilePage(page, 'Saved Programs');
   await page.getByRole('button', { name: 'View Statements and Questions' }).click();
   await expect(page.locator('#writing-results')).toContainText('Mathematical Idea Video');
   await expect(page.locator('[data-writing-program]')).toHaveCount(1);
@@ -299,7 +304,7 @@ test('online sign-in can retry after a temporary account configuration failure',
 
 test('failed local profile saves preserve edits and can be retried', async ({ page }) => {
   await signup(page, 'beta-profile@example.invalid', 'Fictional Beta Profile');
-  await page.getByRole('link', { name: 'My Profile', exact: true }).first().click();
+  await openProfilePage(page, 'Edit Profile');
   await page.getByLabel('Your Name').fill('Fictional Profile Recovery');
   await page.getByLabel('College or University').fill('Example Beta College');
   await page.getByLabel('Mathematical Interests').fill('Geometry and mathematical statistics');
@@ -348,12 +353,12 @@ test('empty searches, three-school comparisons and removing saved programs work'
   await signup(page, 'beta-remove@example.invalid', 'Fictional Beta Remove');
   await page.getByRole('link', { name: 'Program Directory', exact: true }).click();
   await page.locator('[data-save="auburn"]').click();
-  await page.getByRole('link', { name: 'Saved Programs', exact: true }).click();
+  await openProfilePage(page, 'Saved Programs');
   await page.locator('[data-remove="auburn"]').click();
   await expect(page.locator('#toast')).toContainText('Program Removed');
   await page.reload();
   await expect(page.locator('[data-remove]')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Deadlines', exact: true }).click();
+  await openProfilePage(page, 'Deadlines');
   await expect(page.locator('#view')).toContainText('No Deadlines Yet');
 });
 
@@ -362,7 +367,9 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
 }) => {
   await page.route('**/public-config.json', (route) => route.fulfill({ status: 503, body: '{}' }));
   await page.goto('/#why-math');
-  await expect(page.getByRole('heading', { name: /A Math Degree/ })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Studying Mathematics and Choosing a Career' }),
+  ).toBeVisible();
   await expect(page.locator('.tabs a[href="#why-math"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(6);
   await page.getByRole('button', { name: 'Data and AI', exact: true }).click();
@@ -375,7 +382,7 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await page.getByRole('button', { name: 'All Paths', exact: true }).click();
   await expect(page.locator('#outcome-paths .outcome-path')).toHaveCount(6);
   await page.getByRole('button', { name: 'See the Outcome Data', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Real Numbers. Clear Context.' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Career Outcomes' })).toBeFocused();
   await expect(page.locator('#outcome-salary')).toContainText('$150,000');
   await expect(page.locator('#outcome-evidence')).not.toContainText(
     'Computer and Information Sciences',
@@ -392,7 +399,9 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await expect(page.locator('.outcome-commitments')).not.toContainText('75.7%');
   await expect(page.locator('#outcome-access')).not.toContainText('Author-review');
   await expect(page.locator('#outcome-access')).not.toContainText('not reproduced');
-  await expect(page.locator('.outcome-commitments')).toContainText('not necessarily unemployed');
+  await expect(page.locator('.outcome-commitments')).toContainText(
+    'Some respondents accepted positions later',
+  );
   await expect(page.locator('#outcome-access')).toContainText(
     '13 survey responses and five linked student interviews',
   );
@@ -414,16 +423,16 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#why-math');
-  await expect(page.getByRole('heading', { name: /A Math Degree/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Real Outcome Data', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Studying Mathematics and Choosing a Career' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Career Outcomes', exact: true }).click();
   await expect(page.locator('#outcome-salary')).toBeVisible();
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(fits).toBe(true);
   await page.getByRole('button', { name: 'Guidance and Belonging', exact: true }).click();
-  await expect(
-    page.getByRole('heading', { name: 'You Deserve a Map, Not a Guessing Game.' }),
-  ).toBeFocused();
-  await expect(page.locator('#outcome-access')).toContainText('Your Background Is Not a Deficit.');
+  await expect(page.getByRole('heading', { name: 'Guidance and Belonging' })).toBeFocused();
+  await expect(page.locator('#outcome-access')).toContainText('Planning Around Your Circumstances');
 });
 
 test('math resources subtabs expose official eligibility, closed cycles and composable filters', async ({
@@ -459,9 +468,74 @@ test('math resources subtabs expose official eligibility, closed cycles and comp
   await page.getByRole('button', { name: 'First-Generation and Access', exact: true }).click();
   await expect(page.locator('[data-resource="math-alliance"]')).toBeVisible();
   await page.getByRole('link', { name: 'Careers and Outcomes', exact: true }).click();
-  await expect(page.getByRole('heading', { name: /A Math Degree/ })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Studying Mathematics and Choosing a Career' }),
+  ).toBeVisible();
   await page.goBack();
   await expect(page.locator('[data-resource="math-alliance"]')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('private navigation is absent for guests and works by hover or keyboard after sign-in', async ({
+  page,
+}) => {
+  await page.goto('/#saved');
+  await expect(page.getByRole('heading', { name: 'Your Own Planning Space' })).toBeVisible();
+  await expect(page.locator('#profile-toggle, a[href="#saved"], a[href="#deadlines"]')).toHaveCount(
+    0,
+  );
+  await signup(page, 'navigation@example.invalid', 'Fictional Planner');
+  const trigger = page.getByRole('button', { name: 'My Profile', exact: true });
+  const saved = page.getByRole('link', { name: 'Saved Programs', exact: true });
+  const deadlines = page.getByRole('link', { name: 'Deadlines', exact: true });
+  await expect(saved).toBeHidden();
+  await trigger.hover();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await deadlines.hover();
+  await expect(saved).toBeVisible();
+  await page.getByRole('heading', { name: 'Your Saved Programs' }).hover();
+  await expect(saved).toBeHidden();
+
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('link', { name: 'Edit Profile' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(saved).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(deadlines).toBeHidden();
+  await openProfilePage(page, 'Deadlines');
+  await expect(page).toHaveURL(/#deadlines$/);
+  await page.getByRole('button', { name: 'Sign Out', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Sign In', exact: true })).toBeVisible();
+  await expect(trigger).toHaveCount(0);
+});
+
+test('touch users can open and dismiss the profile dropdown', async ({ browser }) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 360, height: 780 },
+  });
+  try {
+    await context.route('**/*', (route) =>
+      new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort(),
+    );
+    const page = await context.newPage();
+    await signup(page, 'touch-navigation@example.invalid', 'Fictional Touch Planner');
+    const trigger = page.getByRole('button', { name: 'My Profile', exact: true });
+    const deadlines = page.getByRole('link', { name: 'Deadlines', exact: true });
+    await trigger.tap();
+    await expect(deadlines).toBeVisible();
+    await trigger.tap();
+    await expect(deadlines).toBeHidden();
+    await trigger.tap();
+    await deadlines.tap();
+    await expect(page).toHaveURL(/#deadlines$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  } finally {
+    await context.close();
+  }
 });

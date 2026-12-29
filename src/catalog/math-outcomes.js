@@ -4,7 +4,6 @@
  * (Census/BLS), and workers in an occupation (BLS) are not interchangeable.
  * No wages here are estimates of the causal return to a mathematics degree.
  */
-export const outcomesCheckedOn = '2026-12-03';
 export const outcomeSources = {
   salary: {
     label: 'NCSES · SED 2024, Table 6-7',
@@ -118,21 +117,20 @@ export const careerPaths = [
   {
     id: 'data',
     area: 'Data and AI',
-    symbol: '∇',
-    title: 'Find Patterns. Test What They Mean.',
+    title: 'Data Science and Machine Learning',
     work: 'Data science, statistical modeling and machine learning connect linear algebra, probability and optimization to decisions.',
     roles: 'Data scientist · Statistical modeler · Machine learning researcher',
     preparation:
       'Add Python or R, SQL, careful model evaluation and a project using real data. Research-heavy positions may need a research degree.',
-    degree: 'Bachelor’s entry exists; some employers prefer or require a master’s or doctorate.',
+    degree:
+      'A bachelor’s degree is a common entry point. Some employers prefer or require an advanced degree.',
     next: 'Reproduce an analysis and explain its assumptions, uncertainty and limitations.',
     sources: ['data'],
   },
   {
     id: 'health',
     area: 'Health and Society',
-    symbol: 'σ',
-    title: 'Make Evidence Useful to People.',
+    title: 'Statistics and Public Health',
     work: 'Statistical methods help researchers design studies and interpret evidence in health, science and public policy.',
     roles: 'Statistician · Biostatistics researcher · Survey methodologist',
     preparation:
@@ -145,35 +143,33 @@ export const careerPaths = [
   {
     id: 'optimization',
     area: 'Decisions and Systems',
-    symbol: '↗',
-    title: 'Make Complex Systems Work Better.',
+    title: 'Operations Research and Optimization',
     work: 'Operations research uses quantitative models to improve decisions about resources, schedules and logistics.',
     roles: 'Operations research analyst · Optimization analyst · Decision scientist',
     preparation:
       'Combine optimization, probability and programming with an understanding of the system you are modeling.',
-    degree: 'Bachelor’s entry exists; some employers prefer or require a master’s.',
+    degree:
+      'A bachelor’s degree is a common entry point. Some employers prefer or require a master’s degree.',
     next: 'Build a small scheduling model and compare its choices with a simple baseline.',
     sources: ['operations'],
   },
   {
     id: 'risk',
     area: 'Risk and Finance',
-    symbol: '∑',
-    title: 'Understand Risk Before It Arrives.',
+    title: 'Actuarial Science and Risk',
     work: 'Actuarial work combines probability, statistics and financial reasoning to study uncertainty and its costs.',
     roles: 'Actuarial analyst · Actuary · Risk analyst',
     preparation:
       'Add economics, finance and programming. Actuarial certification involves a sequence of professional exams.',
     degree:
-      'A bachelor’s is the typical entry degree; graduate school does not replace actuarial exams.',
+      'A bachelor’s degree is typical for entry. Actuarial certification requires professional exams.',
     next: 'Read an actuarial exam syllabus and ask employers about paid study time.',
     sources: ['actuarial'],
   },
   {
     id: 'computing',
     area: 'Computing',
-    symbol: '⌘',
-    title: 'Turn Mathematical Ideas into Tools.',
+    title: 'Software and Scientific Computing',
     work: 'Mathematics can connect to software development when paired with strong programming and software-building experience.',
     roles: 'Software developer · Scientific software engineer · Algorithm developer',
     preparation:
@@ -186,8 +182,7 @@ export const careerPaths = [
   {
     id: 'research',
     area: 'Research and Teaching',
-    symbol: '∞',
-    title: 'Ask Questions No One Has Answered Yet.',
+    title: 'Mathematical Research and Teaching',
     work: 'Mathematical research and teaching can take place in universities, laboratories and interdisciplinary teams.',
     roles: 'Research mathematician · Lecturer · Computational scientist',
     preparation:

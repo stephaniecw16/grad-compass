@@ -1,5 +1,12 @@
 # Daily Progress
 
+## December 7, 2026 · Why Math Copy and Profile Navigation
+
+- Rewrote Why Math and Resources and Community with headings and examples grounded in mathematics advising. Added concrete ideas about coursework, office hours and early research. Retained career data, references and the manuscript quotation.
+- Moved Saved Programs and Deadlines into the signed-in My Profile dropdown alongside Edit Profile. The menu supports hover, tap, click, keyboard navigation and Escape. Guest visits to a private route show sign-in guidance.
+- Updated the planner browser tests and the online profile check to use the new menu.
+- Passed all 36 Chromium and WebKit browser cases, 27 planner checks, lint, formatting, type checking and the build. Reviewed the local Why Math page and signed-in menu in the browser.
+
 ## December 3, 2026 — Math-Only Outcomes and Community Resources
 
 - Removed computer/information-science comparisons from Section 02, the salary table and the downloadable dataset. Retained sourced mathematics/statistics values and clearly distinguished occupation-wide wages.

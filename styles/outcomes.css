@@ -18,62 +18,18 @@
   margin: 1.25rem 0 0.35rem;
 }
 .outcome-hero {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 3.5rem;
-  padding: 2.5rem 0 3rem;
-  align-items: center;
+  max-width: 780px;
+  padding: 2.5rem 0;
 }
 .outcome-hero h2 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  font-size: clamp(2.3rem, 4.1vw, 3.65rem);
-  letter-spacing: -0.035em;
-  line-height: 1.13;
-  margin: 1rem 0 1.4rem;
-}
-.outcome-hero h2 em {
-  color: #58725e;
+  font:
+    400 clamp(2rem, 4vw, 3.2rem)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
 }
 .outcome-lead {
-  font-size: 1.12rem;
-}
-.outcome-hero-card {
-  position: relative;
-  background: var(--outcome-cream);
-  border: 1px solid #e7e1d3;
-  border-radius: 90px 18px 18px 18px;
-  padding: 2.6rem 2rem 1.5rem;
-  overflow: hidden;
-}
-.outcome-hero-symbol {
-  position: absolute;
-  font:
-    11rem Georgia,
-    serif;
-  color: #e6dfcb;
-  top: -3rem;
-  right: 0;
-  transform: rotate(-18deg);
-}
-.outcome-hero-card > p,
-.outcome-hero-card > div {
-  position: relative;
-}
-.outcome-hero-question {
-  font:
-    1.8rem/1.3 Georgia,
-    serif;
-}
-.outcome-hero-card > div {
-  padding: 0.8rem 0;
-  border-top: 1px solid #ded8c9;
-  font-size: 0.88rem;
-}
-.outcome-hero-card > div span {
-  color: var(--outcome-accent);
-  margin-right: 0.7rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 1.08rem;
 }
 .outcome-jump-nav,
 .outcome-filters {
@@ -96,16 +52,8 @@
   scroll-margin-top: 1.5rem;
 }
 .outcome-section-heading {
-  display: flex;
-  gap: 1.3rem;
   max-width: 800px;
   margin-bottom: 1.7rem;
-}
-.outcome-number {
-  padding-top: 0.4rem;
-  color: var(--outcome-accent);
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
 }
 .outcome-section-heading h3 {
   font-size: clamp(1.6rem, 2.7vw, 2.1rem);
@@ -146,18 +94,6 @@
 .outcome-degree-grid p,
 .outcome-access-grid p {
   font-size: 0.9rem;
-}
-.path-symbol {
-  display: inline-grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--soft);
-  color: var(--green);
-  font:
-    1.75rem Georgia,
-    serif;
 }
 .outcome-roles {
   color: var(--green);
@@ -201,27 +137,8 @@
   font-size: 0.9rem;
   max-width: 850px;
 }
-.outcome-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  font-size: 0.82rem;
-  margin: 1rem 0;
-}
-.outcome-legend i {
-  display: inline-block;
-  height: 10px;
-  width: 10px;
-  border-radius: 3px;
-  margin-right: 0.35rem;
-}
-.math-key,
 .math-bar {
   background: var(--green);
-}
-.outcome-toggle {
-  font-size: 0.8rem;
-  margin-bottom: 1.3rem;
 }
 .outcome-axis {
   display: flex;
@@ -395,28 +312,13 @@
   font-size: 0.8rem;
   margin-top: 0.4rem;
 }
-.outcome-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
 @media (max-width: 950px) {
   .outcome-path-grid,
   .outcome-access-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .outcome-hero {
-    gap: 1.7rem;
-  }
 }
 @media (max-width: 700px) {
-  .outcome-hero,
   .outcome-evidence-grid,
   .outcome-degree-grid,
   .outcome-path-grid,
@@ -427,19 +329,12 @@
   .outcome-hero {
     padding-top: 1.2rem;
   }
-  .outcome-hero-card {
-    padding-top: 1.3rem;
-    border-top-left-radius: 50px;
-  }
   .outcome-figure,
   .outcome-context-card {
     padding: 1.15rem;
   }
   .outcome-source-list ol {
     columns: 1;
-  }
-  .outcome-section-heading {
-    gap: 0.7rem;
   }
   .outcome-section {
     padding-top: 2.5rem;

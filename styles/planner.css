@@ -758,3 +758,46 @@ dialog::backdrop {
 .department-panel h4 {
   margin: 1rem 0 0.55rem;
 }
+
+/* Keep account navigation outside the scrolling workspace tabs. */
+.profile-navigation {
+  position: relative;
+  flex: none;
+}
+.profile-chevron {
+  width: 0.42em;
+  height: 0.42em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+}
+#profile-links {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  right: 0;
+  min-width: 10rem;
+  padding: 0.35rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px #213b351c;
+}
+#profile-links a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+#profile-links a:hover,
+#profile-links a[aria-current='page'] {
+  background: var(--soft);
+}
+@media (max-width: 400px) {
+  #profile-toggle,
+  #sign-out {
+    padding-inline: 0.55rem;
+    font-size: 0.8rem;
+  }
+}

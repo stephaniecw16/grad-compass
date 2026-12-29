@@ -67,7 +67,8 @@ async function signIn(browser, index) {
   await page.getByLabel('Password', { exact: true }).fill(credentials[index].password);
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
   await expect(page.locator('#account-status')).toContainText('Saved Across Devices');
-  await page.getByRole('link', { name: 'My Profile', exact: true }).first().click();
+  await page.getByRole('button', { name: 'My Profile', exact: true }).click();
+  await page.getByRole('link', { name: 'Edit Profile', exact: true }).click();
   return page;
 }
 async function verifyProfile(page, profile) {
