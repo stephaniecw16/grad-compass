@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Why Math Background and Analysis
+
+- Replaced the green Why Math hero with a paper-colored background and an original plot of the Joukowsky transform. The curves fade beneath the headline, and on phones the artwork sits below the main copy.
+- Added Analysis to the homepage’s research shortcuts. It opens the directory with the Analysis filter selected.
+- Verified the curve identities, reviewed the layout on desktop, tablet, and phone, and passed 44 browser tests and 29 planner tests.
+
 ## December 7, 2026 · Clearer Language and Navigation
 
 - Reworked the homepage around one main action and four research-area shortcuts. Studied how templates and usability research use plain headings, visible links, and short sections. [Squarespace Paloma](https://paloma-fluid-demo.squarespace.com/) · [Squarespace Clune](https://clune-fluid-demo.squarespace.com/) · [Nielsen Norman Group](https://www.nngroup.com/articles/how-users-read-on-the-web/)

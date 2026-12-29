@@ -118,13 +118,16 @@ function occupationChart() {
 
 function heroSection() {
   return `<section class="outcome-hero">
-    <h2>What Can You Do with <em>Mathematics?</em></h2>
-    <p class="outcome-lead">Mathematicians help navigate spacecraft, build tools for medical imaging, and study how algorithms affect people. See what these jobs involve and what you might study to get there.</p>
-    <div class="actions">
-      <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
-      <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
+    <div class="outcome-hero-copy">
+      <h2>What Can You Do <span>with <em>Mathematics?</em></span></h2>
+      <p class="outcome-lead">Mathematicians help navigate spacecraft, build tools for medical imaging, and study how algorithms affect people. See what these jobs involve and what you might study to get there.</p>
+      <div class="actions">
+        <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
+        <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
+      </div>
+      <a class="outcome-hero-resource" href="#math-resources">Find Mentoring and Conferences</a>
     </div>
-    <a class="outcome-hero-resource" href="#math-resources">Find Mentoring and Conferences</a>
+    <p class="outcome-hero-art-note">Joukowsky Transform <span><i>w</i> = <i>z</i> + 1/<i>z</i></span></p>
   </section>`;
 }
 

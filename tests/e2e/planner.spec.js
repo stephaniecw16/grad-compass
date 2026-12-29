@@ -69,8 +69,8 @@ test('the mobile homepage links to a filtered directory and makes it easy to sta
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Applied Mathematics', exact: true }).click();
-  await expect(page.getByLabel('Research Area')).toHaveValue('Applied Mathematics');
+  await page.getByRole('link', { name: 'Analysis', exact: true }).click();
+  await expect(page.getByLabel('Research Area')).toHaveValue('Analysis');
   await expect(page.locator('#result-count')).toContainText(/showing/i);
   await page.getByRole('button', { name: 'Clear Filters', exact: true }).click();
   await expect(page.getByLabel('Search Programs')).toBeFocused();
@@ -583,6 +583,9 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
   await expect(
     page.getByRole('heading', { name: 'What Can You Do with Mathematics?' }),
   ).toBeVisible();
+  await expect(page.locator('.outcome-hero')).toHaveCSS('background-image', /joukowsky-grid\.webp/);
+  await expect(page.getByText('Joukowsky Transform')).toBeVisible();
+  expect((await page.request.get('/src/planner/why-math/joukowsky-grid.webp')).ok()).toBe(true);
   await page.getByRole('button', { name: 'Career Outcomes', exact: true }).click();
   await expect(page.locator('#outcome-salary')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Career Outcomes', exact: true })).toHaveAttribute(

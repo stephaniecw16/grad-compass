@@ -22,6 +22,10 @@ The owner requested a mathematics-only Section 02. Computing salary/commitment s
 
 The new [community-resource research inventory](MATH-COMMUNITY-RESOURCES.md) covers the Resources and Community subtab.
 
+## Hero Artwork
+
+The original illustration maps circles and radial rays from the exterior of the unit disk using the Joukowsky transform, `w = z + 1/z`. For `z = r e^(iθ)`, the real and imaginary coordinates are `(r + 1/r) cos θ` and `(r − 1/r) sin θ`. Circles give confocal ellipses, and rays give hyperbolic arcs or their limiting straight lines. The marked foci are `w = ±2`. To regenerate the WebP, run `python3 scripts/render_joukowsky.py` with Pillow installed.
+
 ## Visual 1: Expected New-Doctorate Salaries
 
 | 2024 position type | Mathematics and statistics | Source |
