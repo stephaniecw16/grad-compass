@@ -6,13 +6,14 @@ import {
   writingResearch,
   writingFor,
   writingInvestigations,
+  writingCheckedOn,
 } from '../../src/catalog/application-writing.js';
 const safe = (value) => String(value).replaceAll('|', '/').replaceAll('\n', ' ');
 const covered = programs.filter((p) => writingFor(p).length);
 const lines = [
   '# Funding and Application-Writing Research',
   '',
-  `Checked November 23, 2026. ${fellowships.length} funding opportunities; ${writingResearch.length} scoped writing entries covering ${covered.length} of ${programs.length} AMS listings.`,
+  `Most recent application source check ${writingCheckedOn}. ${fellowships.length} funding opportunities and ${writingResearch.length} scoped application entries covering ${covered.length} of ${programs.length} AMS listings.`,
   '',
   '## Research Rules and Limits',
   '',
@@ -23,7 +24,7 @@ const lines = [
   '- A required essay, recommended statement, optional document and conditional supplement are distinct. Suggested lengths are not hard cutoffs. Unknown limits remain unknown, never zero or unlimited.',
   '- Supplemental prompts are paraphrases, not exact reproductions. Public checklists rarely expose the full authenticated application. Missing questions are Not Verified, not None. No university application accounts were created and no forms submitted.',
   '- Every original program remains available. Some original 25 listings still have no verified writing prompt. The table below is an exhaustive coverage inventory, not a claim that all 742 applications have been inspected.',
-  '- Raw research caches stay outside Git. Existing university-link research covered 463 deduplicated AMS-published URLs (310 retrieved). This pass examined writing-language candidates from those pages and additional primary sources; retrieval alone was not published as verification.',
+  '- The December 7 public research pass screened 1,423 deduplicated university and admissions URLs associated with 543 AMS listings. 1,278 returned public HTML and 130 pages contained possible writing guidance. Published summaries use only reviewed program- and degree-specific evidence. Raw research caches stay outside Git.',
   '',
   '## Scholarships and Fellowships',
   '',
@@ -35,14 +36,20 @@ const lines = [
     ...f.sources.map(([label, url]) => `- [${label}](${url}) — checked ${fundingCheckedOn}`),
     '',
   ]),
-  '## Published Writing Guidance',
+  '## Published Application Guidance',
   '',
-  '| AMS ID / Saved ID | Program | Degrees Covered | Statements and Limits | Official Sources |',
+  '| AMS ID / Saved ID | Program | Degrees Covered | Statements, Limits and Materials | Official Sources |',
   '| --- | --- | --- | --- | --- |',
   ...writingResearch.flatMap((e) =>
     e.programIds.map((id) => {
       const p = programs.find((p) => p.id === id);
-      return `| ${p.ams.amsId} / ${p.id} | ${safe(p.name + ' · ' + p.title)} | ${e.degrees.join(', ')} | ${e.statements.map((s) => safe(s.title + ' — ' + s.requirement + '; ' + (s.length || 'Length not verified'))).join('<br>')} | [Guidance](${e.source})${(e.additionalSources || []).map(([label, url]) => ` · [${label}](${url})`).join('')} |`;
+      const items = [
+        ...e.statements.map((s) =>
+          safe(s.title + ' — ' + s.requirement + '; ' + (s.length || 'Length not verified')),
+        ),
+        ...(e.materials || []).map(safe),
+      ];
+      return `| ${p.ams.amsId} / ${p.id} | ${safe(p.name + ' · ' + p.title)} | ${e.degrees.join(', ')} | ${items.join('<br>')} | [Guidance](${e.source})${(e.additionalSources || []).map(([label, url]) => ` · [${label}](${url})`).join('')} |`;
     }),
   ),
   '',

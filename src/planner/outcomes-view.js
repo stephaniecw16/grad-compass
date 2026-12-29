@@ -13,6 +13,7 @@ import { careerProfiles } from './why-math/career-profiles.js';
 
 let selectedArea = 'All Paths';
 let textObserver;
+let sectionTracking;
 const dollars = (amount) => '$' + amount.toLocaleString('en-US');
 const cite = (...keys) =>
   `<div class="outcome-citations">${keys.map((key) => sourceLink(outcomeSources[key].url, outcomeSources[key].label)).join('')}</div>`;
@@ -296,6 +297,55 @@ function sourcesSection() {
 export function stopOutcomesMotion() {
   textObserver?.disconnect();
   textObserver = undefined;
+  sectionTracking?.abort();
+  sectionTracking = undefined;
+}
+
+function trackVisibleSection(view) {
+  sectionTracking = new AbortController();
+  const { signal } = sectionTracking;
+  const navigation = view.querySelector('.outcome-jump-nav');
+  const buttons = Array.from(navigation.querySelectorAll('[data-outcome-jump]'));
+  const sections = buttons.map((button) =>
+    view.querySelector('#outcome-' + button.dataset.outcomeJump),
+  );
+  const tabs = document.querySelector('.tabs');
+  let framePending = false;
+  let activeIndex = -1;
+
+  function update() {
+    const readingLine = navigation.getBoundingClientRect().bottom + 88;
+    const active = sections.findLastIndex(
+      (section) => section.getBoundingClientRect().top <= readingLine,
+    );
+    if (active === activeIndex) return;
+    buttons[activeIndex]?.removeAttribute('aria-current');
+    activeIndex = active;
+    const current = buttons[activeIndex];
+    if (!current) return;
+    current.setAttribute('aria-current', 'location');
+    const strip = navigation.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    if (item.right > strip.right) navigation.scrollLeft += item.right - strip.right + 4;
+    if (item.left < strip.left) navigation.scrollLeft += item.left - strip.left - 4;
+  }
+  function scheduleUpdate() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(() => {
+      framePending = false;
+      if (!signal.aborted) update();
+    });
+  }
+  function measureNavigation() {
+    const outcomes = navigation.closest('.outcomes');
+    outcomes.style.setProperty('--outcome-tab-offset', `${tabs.offsetHeight}px`);
+    outcomes.style.setProperty('--outcome-nav-height', `${navigation.offsetHeight}px`);
+    scheduleUpdate();
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
+  window.addEventListener('resize', measureNavigation, { signal });
+  measureNavigation();
 }
 
 function observeOutcomeText(view) {
@@ -312,7 +362,7 @@ function observeOutcomeText(view) {
         observer.unobserve(entry.target);
       }
     },
-    { threshold: visibleFraction },
+    { threshold: visibleFraction, rootMargin: '0px 0px -12% 0px' },
   );
   const text = view.querySelectorAll(
     '.outcome-section-heading, .outcome-profile h4, .outcome-duration-median',
@@ -324,6 +374,7 @@ function observeOutcomeText(view) {
 export function drawOutcomes(view) {
   view.innerHTML = `${mathSubnavigation('outcomes')}<div class="outcomes">${heroSection()}${jumpNavigation()}${careerProfiles(outcomeSources.siam.url)}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
   drawPaths(view);
+  trackVisibleSection(view);
   observeOutcomeText(view);
 }
 

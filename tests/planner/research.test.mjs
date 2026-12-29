@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { programs } from '../../src/catalog/catalog.js';
 import { fellowships, filterFellowships, deadlineState } from '../../src/catalog/fellowships.js';
-import { writingResearch, writingFor, writingStatus } from '../../src/catalog/application-writing.js';
+import { writingResearch, writingFor, writingStatus, writingCheckedOn } from '../../src/catalog/application-writing.js';
 import { fundingCard, writingSummary } from '../../src/planner/research-workspace.js';
 
 const program=id=>programs.find(p=>p.id===id);
@@ -32,7 +32,8 @@ test('every reviewed writing entry maps to existing IDs and valid advertised deg
   const seen=new Set();
   for(const entry of writingResearch) {
     assert.match(entry.source,/^https?:\/\//);
-    assert.equal(entry.checkedOn,'2026-11-23');
+    assert.match(entry.checkedOn,/^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(entry.checkedOn <= writingCheckedOn);
     assert.ok(entry.scope && entry.cycle && entry.supplementalStatus);
     for(const id of entry.programIds) {
       const p=program(id);assert.ok(p,`Unknown ID ${id}`);
@@ -59,6 +60,17 @@ test('unknown supplemental questions and length limits never become none or zero
   assert.match(writingSummary(program('boise')),/Potential Faculty Advisors/);
   assert.match(writingSummary(program('ams-6270')),/1–2 paragraphs/);
   assert.match(writingSummary(program('ams-8566')),/2 and 4 pages/);
+});
+test('public application checklists preserve degree-specific limits, materials, and source links', () => {
+  const ubc = program('ams-51');
+  assert.match(writingSummary(ubc, 'Masters'), /At most 1 page/);
+  assert.doesNotMatch(writingSummary(ubc, 'Masters'), /At most 2 pages/);
+  assert.match(writingSummary(ubc, 'Doctoral'), /At most 2 pages/);
+  assert.match(writingSummary(program('ams-8494')), /textbooks used/);
+  assert.match(writingSummary(program('brown-math')), /Supplemental Essay/);
+  assert.match(writingSummary(program('brown-math')), /Brown Application Explorer/);
+  assert.match(writingSummary(program('ams-1074')), /Application Checklist/);
+  assert.match(writingSummary(program('baylor')), /Admissions Link from AMS/);
 });
 test('external research text is escaped before rendering',()=>{
   const f={...fellowships[0],name:'<img src=x onerror=alert(1)>',requirements:['<script>test</script>']};

@@ -376,8 +376,22 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await expect(page.locator('.outcomes canvas')).toHaveCount(0);
   const degreeTitle = page.locator('#outcome-degree .outcome-section-heading');
   await expect(degreeTitle).toHaveCSS('animation-name', 'none');
+  await degreeTitle.evaluate((heading) => {
+    heading.addEventListener(
+      'animationstart',
+      (event) => {
+        heading.dataset.startedAnimation = event.animationName;
+      },
+      { once: true },
+    );
+  });
   await degreeTitle.scrollIntoViewIfNeeded();
-  await expect(degreeTitle).toHaveCSS('animation-name', 'outcome-text-lift');
+  await expect(degreeTitle).toHaveAttribute('data-started-animation', 'outcome-text-lift');
+  await page.getByRole('button', { name: 'Choosing a Degree' }).click();
+  await expect(page.getByRole('button', { name: 'Choosing a Degree' })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
   await page.getByRole('button', { name: 'Career Stories' }).click();
   await expect(page.getByRole('heading', { name: 'Mathematics at Work' })).toBeFocused();
   await expect(page.locator('.outcome-profile')).toHaveCount(3);
@@ -444,6 +458,10 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
   ).toBeVisible();
   await page.getByRole('button', { name: 'Career Outcomes', exact: true }).click();
   await expect(page.locator('#outcome-salary')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Career Outcomes', exact: true })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
   await expect(page.locator('#outcome-evidence .outcome-section-heading')).toHaveCSS(
     'animation-name',
     'none',

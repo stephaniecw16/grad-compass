@@ -1,4 +1,5 @@
 import { programs } from '../catalog/catalog.js';
+import { departmentInfo } from '../catalog/department-info.js';
 import {
   fellowships,
   filterFellowships,
@@ -47,12 +48,37 @@ function drawFundingResults(view) {
 function statement(item) {
   return `<section class="writing-item"><h4>${html(item.title)}</h4><p class="quiet">${html(item.requirement)}</p><p>${html(item.summary)}</p><p><strong>Length:</strong> ${html(item.length || 'Not Published / Not Verified — check the current portal.')}</p></section>`;
 }
+function applicationLinks(program, usedSources) {
+  const info = departmentInfo(program);
+  const sources = [
+    ['Admissions Link from AMS', info.admissionsWebsite],
+    ['Program Website', program.officialUrl],
+    ['Department Website', info.departmentWebsite],
+  ];
+  const links = [];
+  for (const [label, url] of sources) {
+    if (!url || usedSources.has(url)) continue;
+    const link = sourceLink(url, label);
+    if (link) links.push(link);
+    usedSources.add(url);
+  }
+  if (!links.length && !usedSources.size)
+    links.push(sourceLink(info.source, 'AMS Program Listing'));
+  return links.length ? `<div class="actions">${links.join('')}</div>` : '';
+}
+
 export function writingSummary(program, degree = '') {
-  const entries = writingFor(program, degree),
-    investigation = writingInvestigations[program.id];
+  const entries = writingFor(program, degree);
+  const investigation = writingInvestigations[program.id];
   if (!entries.length)
-    return `<section class="writing-summary"><h3>Statements and Supplemental Questions</h3><span class="evidence-badge unverified">Not Verified${degree ? ' for ' + html(degree) : ''}</span><p>${html(investigation?.note || 'A complete public statement prompt, length limit, and supplemental-question set have not been verified for this listing. Check the selected degree in the current application portal.')}</p>${investigation ? `<p class="quiet">Research attempted ${html(investigation.checkedOn)}. ${sourceLink(investigation.source, 'Page Investigated')}</p>` : sourceLink(program.officialUrl, 'Check the Program Website')}</section>`;
-  return `<section class="writing-summary"><h3>Statements and Supplemental Questions</h3>${entries.map((e) => `<article class="writing-entry"><span class="evidence-badge university">Published Guidance · ${html(e.degrees.join(' / '))}</span><p class="quiet">${html(e.scope)} · ${html(e.cycle)} · Checked ${html(e.checkedOn)}</p><p class="quiet">Paraphrased prompt summaries; follow the official wording when applying.</p>${e.statements.map(statement).join('')}<h4>Additional Questions and Materials</h4>${e.supplementals.map(statement).join('')}<p class="notice">${html(e.supplementalStatus)}</p><div class="actions">${sourceLink(e.source, 'Official Writing Guidance')}${(e.additionalSources || []).map(([label, url]) => sourceLink(url, label)).join('')}</div></article>`).join('')}</section>`;
+    return `<section class="writing-summary"><h3>Application Materials and Questions</h3><span class="evidence-badge unverified">Not Verified${degree ? ' for ' + html(degree) : ''}</span><p>${html(investigation?.note || 'Check the program’s current application for required materials, prompts and length limits.')}</p>${investigation ? `<p class="quiet">Checked ${html(investigation.checkedOn)}. ${sourceLink(investigation.source, 'Public Page Checked')}</p>` : ''}${applicationLinks(program, new Set(investigation ? [investigation.source] : []))}</section>`;
+  const reviewedLinks = new Set(
+    entries.flatMap((entry) => [
+      entry.source,
+      ...(entry.additionalSources || []).map(([, url]) => url),
+    ]),
+  );
+  return `<section class="writing-summary"><h3>Application Materials and Questions</h3>${entries.map((entry) => `<article class="writing-entry"><span class="evidence-badge university">Published Guidance · ${html(entry.degrees.join(' / '))}</span><p class="quiet">${html(entry.scope)} · ${html(entry.cycle)} · Checked ${html(entry.checkedOn)}</p>${entry.statements.map(statement).join('')}${entry.materials?.length ? `<h4>Other Published Materials</h4>${bullets(entry.materials)}` : ''}${entry.supplementals.length ? `<h4>Additional Questions and Materials</h4>${entry.supplementals.map(statement).join('')}` : ''}<p class="notice">${html(entry.supplementalStatus)}</p><div class="actions">${sourceLink(entry.source, 'Official Application Guidance')}${(entry.additionalSources || []).map(([label, url]) => sourceLink(url, label)).join('')}</div></article>`).join('')}${applicationLinks(program, reviewedLinks)}</section>`;
 }
 export function drawWriting(view, saved) {
   if (saved === null) writingFilters.saved = false;
@@ -62,9 +88,9 @@ export function drawWriting(view, saved) {
   view.innerHTML =
     heading(
       'Application Requirements',
-      'Research statements and supplemental questions before applying directly to a university.',
+      'Find required materials, statement guidance and published supplemental questions.',
     ) +
-    `<p class="notice">All ${programs.length} AMS listings are searchable here. Published writing guidance currently covers ${writingCoverage} listings, sometimes only one degree. Other requirements remain Not Verified. A public checklist is not proof that the application has no other questions. Check your exact degree, concentration and entry year.</p><div class="filters research-filters"><label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label><label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], writingFilters.degree)}</select></label><label>Research Coverage<select id="writing-status"><option value="">All Listings</option>${options(['Published Guidance', 'Not Verified'], writingFilters.status)}</select></label>${shortlistFilter}</div>${writingFilters.programId ? '<p><button type="button" id="writing-clear">Show All Programs</button></p>' : ''}<p id="writing-count" class="quiet" role="status"></p><div id="writing-results" class="research-list"></div><nav id="writing-pagination" class="pagination" aria-label="Application Requirement Pages"></nav><p class="quiet">Sources checked ${writingCheckedOn}. No essays, applications or recommendation requests are submitted by this research website.</p>`;
+    `<p class="notice">Browse all ${programs.length} AMS listings. ${writingCoverage} have verified public guidance for at least one degree. Check the university’s application for questions it only shows after sign-in, and confirm the requirements for your degree and entry year.</p><div class="filters research-filters"><label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label><label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], writingFilters.degree)}</select></label><label>Research Coverage<select id="writing-status"><option value="">All Listings</option>${options(['Published Guidance', 'Not Verified'], writingFilters.status)}</select></label>${shortlistFilter}</div>${writingFilters.programId ? '<p><button type="button" id="writing-clear">Show All Programs</button></p>' : ''}<p id="writing-count" class="quiet" role="status"></p><div id="writing-results" class="research-list"></div><nav id="writing-pagination" class="pagination" aria-label="Application Requirement Pages"></nav><p class="quiet">Most recent source check ${writingCheckedOn}.</p>`;
   drawWritingResults(view, saved);
 }
 function drawWritingResults(view, saved) {
@@ -83,7 +109,7 @@ function drawWritingResults(view, saved) {
             p.title,
             p.city,
             ...writingFor(p, writingFilters.degree).flatMap((e) =>
-              e.statements.flatMap((s) => [s.title, s.summary]),
+              [...e.statements, ...e.supplementals].flatMap((item) => [item.title, item.summary]),
             ),
           ]
             .join(' ')

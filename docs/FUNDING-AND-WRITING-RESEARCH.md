@@ -1,6 +1,6 @@
 # Funding and Application-Writing Research
 
-Checked November 23, 2026. 8 funding opportunities; 44 scoped writing entries covering 49 of 742 AMS listings.
+Most recent application source check 2026-12-07. 8 funding opportunities and 72 scoped application entries covering 78 of 742 AMS listings.
 
 ## Research Rules and Limits
 
@@ -11,7 +11,7 @@ Checked November 23, 2026. 8 funding opportunities; 44 scoped writing entries co
 - A required essay, recommended statement, optional document and conditional supplement are distinct. Suggested lengths are not hard cutoffs. Unknown limits remain unknown, never zero or unlimited.
 - Supplemental prompts are paraphrases, not exact reproductions. Public checklists rarely expose the full authenticated application. Missing questions are Not Verified, not None. No university application accounts were created and no forms submitted.
 - Every original program remains available. Some original 25 listings still have no verified writing prompt. The table below is an exhaustive coverage inventory, not a claim that all 742 applications have been inspected.
-- Raw research caches stay outside Git. Existing university-link research covered 463 deduplicated AMS-published URLs (310 retrieved). This pass examined writing-language candidates from those pages and additional primary sources; retrieval alone was not published as verification.
+- The December 7 public research pass screened 1,423 deduplicated university and admissions URLs associated with 543 AMS listings. 1,278 returned public HTML and 130 pages contained possible writing guidance. Published summaries use only reviewed program- and degree-specific evidence. Raw research caches stay outside Git.
 
 ## Scholarships and Fellowships
 
@@ -72,10 +72,41 @@ Scope: Mathematics, Applied Mathematics, Data Science, Statistics, Computer Scie
 
 - [Eligibility, Routing, and Deadlines](https://nserc.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program) — checked 2026-11-23
 
-## Published Writing Guidance
+## Published Application Guidance
 
-| AMS ID / Saved ID | Program | Degrees Covered | Statements and Limits | Official Sources |
+| AMS ID / Saved ID | Program | Degrees Covered | Statements, Limits and Materials | Official Sources |
 | --- | --- | --- | --- | --- |
+| 8494 / ams-8494 | University of California, San Diego · Dept of Mathematics | Masters, Doctoral | Statement of Purpose — Required; Length not verified<br>Upload unofficial transcripts. The university requests official records after admission.<br>List completed and planned mathematics courses and the textbooks used.<br>Provide at least three letters of recommendation. | [Guidance](https://math.ucsd.edu/students/graduate/how-to-apply) |
+| 8592 / ams-8592 | University of Virginia · Department of Mathematics | Doctoral | Statement of Purpose — Required; Length not verified<br>Provide an unofficial transcript and two or three letters of recommendation. | [Guidance](https://math.virginia.edu/graduate/admission/) |
+| 6206 / ams-6206 | University of Florida College of Public Health · Dept of Biostatistics | Doctoral | Statement of Purpose — Required; 1–2 pages. The program says applicants may exceed the generic 500-word limit shown in the portal.<br>Provide three references, a current résumé and transcripts from previous institutions as directed. | [Guidance](https://phhp.ufl.edu/academics/phd-and-professional-programs/phd-biostatistics/how-to-apply/) |
+| 8519 / ams-8519 | University of Florida · Department of Mathematics | Masters, Doctoral | Statement of Purpose — Required; Length not verified<br>Provide transcripts and degree records for postsecondary study.<br>Provide three letters. The department asks for at least two instructors who can discuss your work in proof-based mathematics. | [Guidance](https://math.ufl.edu/grad/admission/) |
+| 871 / ams-871 | Iowa State University · Department of Mathematics | Masters, Doctoral | Statement of Purpose — Required; About 500 words recommended.<br>Upload transcripts and a résumé or CV. Arrange official transcripts as directed.<br>Provide three letters from people who can assess your potential for graduate study in mathematics. | [Guidance](https://math.iastate.edu/academics/graduate/gradapply/) |
+| 245 / ams-245 | Indiana University Bloomington · Dept of Math | Masters, Doctoral | Personal Statement — Required; Length not verified<br>Provide three letters of recommendation, a résumé or CV and academic records following the department’s transcript instructions. | [Guidance](https://math.indiana.edu/graduate/how-to-apply/index.html) |
+| 2518 / ams-2518 | University of Arkansas at Fayetteville · Dept of Math Sciences | Masters, Doctoral | Statement of Goals — Required; Length not verified<br>Provide transcripts and three recommendation letters. At least two letters should come from faculty familiar with your academic work. | [Guidance](https://math.uark.edu/academics/graduate/prospective-students/application.php) |
+| 403 / ams-403 | North Carolina State University · Deptartment of Statistics | Masters, Doctoral | Personal Statement — Required; At most 2 pages.<br>Upload an unofficial transcript from each postsecondary institution and arrange three letters of recommendation. A résumé or CV is recommended. | [Guidance](https://statistics.sciences.ncsu.edu/graduate/application-process/) |
+| 96 / ams-96 | University of California, Los Angeles · Department of Mathematics | Doctoral | Statement of Purpose — Required; Length not verified<br>Prepare transcripts, a list of mathematics courses, and three recommendation letters. At least two letters should come from mathematicians familiar with your work. | [Guidance](https://ww3.math.ucla.edu/admissions/) |
+| 926 / ams-926 | University of Hawai'i at Manoa · Department of Mathematics | Masters, Doctoral | Personal Statement — Required; Length not verified<br>Provide a CV, transcripts from prior institutions and three recommendation letters.<br>The department expects undergraduate preparation in linear algebra, abstract algebra and elementary real analysis. | [Guidance](http://math.hawaii.edu/wordpress/graduate-application/) |
+| 925 / ams-925 | The University of Texas at Austin · Oden Institute for Computational Engineering and Sciences | Masters, Doctoral | Statement of Purpose — Required; Length not verified<br>Prepare transcripts, three recommendation letters and a résumé or CV. Check the separate internal route if already enrolled at UT Austin. | [Guidance](https://www.oden.utexas.edu/academics/prospective-students/how-to-apply/) |
+| 1066 / ams-1066 | University of Texas at Austin · Computational Science, Engineering, and Mathematics | Masters, Doctoral | Statement of Purpose — Required; Length not verified<br>Prepare transcripts, three recommendation letters and a résumé or CV. Check the separate internal route if already enrolled at UT Austin. | [Guidance](https://www.oden.utexas.edu/academics/prospective-students/how-to-apply/) |
+| 8764 / ams-8764 | George Washington University · Department of Mathematics | Certificate | Statement of Purpose — Not Required for the Certificate; Not applicable. | [Guidance](https://math.columbian.gwu.edu/graduate-admissions) |
+| 6257 / ams-6257 | North Dakota State University, Fargo · Department of Mathematics | Masters, Doctoral | Statement of Purpose — Required; Length not verified | [Guidance](https://www.ndsu.edu/graduate-school/apply) |
+| 28 / auburn | Auburn University · Mathematics | Masters, Doctoral | The department lists official transcripts from all colleges and universities attended and recommendations from former instructors or advisers. Check the Graduate School application for additional materials. | [Guidance](https://cosam.auburn.edu/math/students/grad/how-to-apply.php) |
+| 8851 / ams-8851 | University of Maryland, College Park · Quantitative Methodology: Measurement and Statistics | Masters, Doctoral | Statement of Interest — Listed in the Department’s Review Criteria; Length not verified<br>The FAQ also lists undergraduate transcripts and letters of recommendation as review materials. | [Guidance](https://education.umd.edu/quantitative-methodology-measurement-and-statistics-program) |
+| 5501 / ams-5501 | Rice University · Computational Applied Mathematics and Operations Research | Doctoral | Statement of Purpose — Required; Length not verified<br>Provide unofficial university transcripts and three to four recommendation letters. | [Guidance](https://cmor.rice.edu/academics/graduate-programs/graduate-admissions-faqs) |
+| 1026 / ams-1026 | Temple University · Mathematics | Doctoral | Statement of Goals — Required; Length not verified | [Guidance](https://cst.temple.edu/department-mathematics/graduate/prospective-students/phd-admissions) |
+| 3191 / ams-3191 | Temple University · Department of Mathematics | Doctoral | Statement of Goals — Required; Length not verified | [Guidance](https://cst.temple.edu/department-mathematics/graduate/prospective-students/phd-admissions) |
+| 959 / ams-959 | Temple University · Department of Mathematics | Doctoral | Statement of Goals — Required; Length not verified | [Guidance](https://cst.temple.edu/department-mathematics/graduate/prospective-students/phd-admissions) |
+| 316 / ams-316 | McMaster University · Dept of Math & Stat | Masters, Doctoral | Statement of Interest — Required; 1 page.<br>Upload transcripts with the application. Applicants who accept an offer must arrange for official transcripts. | [Guidance](https://math.mcmaster.ca/graduate/application-procedure/) |
+| 6419 / ams-6419 | Wake Forest University · Department of Mathematics | Masters | Personal Statement — Required; Length not verified<br>Upload unofficial transcripts and arrange three recommendation letters, ideally from mathematics professors. A résumé or CV is optional. | [Guidance](https://math.wfu.edu/graduate/prospective-grad-students/) |
+| 508 / ams-508 | University of South Carolina · Department of Mathematics | Masters, Doctoral | Statement of Purpose — Required; Length not verified<br>Provide at least two letters of recommendation. The department lists a CV or résumé, papers and preprints as examples of applicable supporting material. | [Guidance](https://sc.edu/study/colleges_schools/artsandsciences/mathematics/apply/graduate_applicants/index.php) |
+| 511 / ams-511 | University of South Carolina, Columbia · Dept of Statistics | Masters, Doctoral | Personal Statement — Required; Length not verified<br>Submit a résumé or CV. The department accepts unofficial transcripts for review and requests the official records before enrollment. | [Guidance](https://sc.edu/study/colleges_schools/artsandsciences/statistics/my_stat/grad_resources/index.php) |
+| 105 / ams-105 | Carnegie Mellon University · Department of Statistics and Data Science | Doctoral | Statement of Purpose — Required; At most 2 pages.<br>Arrange three letters of recommendation. Unofficial transcripts can be used at the application stage. | [Guidance](https://www.cmu.edu/dietrich/statistics-datascience/graduate/phd/application-process.html) |
+| 51 / ams-51 | Univ of British Columbia · Department of Statistics | Masters | Research Proposal or Personal Statement — Required; At most 1 page, with a minimum 9-point font.<br>Upload a CV alongside the statement. | [Guidance](https://www.stat.ubc.ca/graduate-admissions) |
+| 51 / ams-51 | Univ of British Columbia · Department of Statistics | Doctoral | Research Proposal or Personal Statement — Required; At most 2 pages, with a minimum 9-point font.<br>Upload a CV alongside the statement. | [Guidance](https://www.stat.ubc.ca/graduate-admissions) |
+| 648 / ams-648 | University of Wisconsin, Madison · Statistics Dept | Masters | Statement of Purpose — Required; Length not verified<br>Prepare transcripts and a résumé or CV. The program requests official transcripts after recommending admission. | [Guidance](https://stat.wisc.edu/graduate-admissions/applied-statistics-option/) |
+| 8459 / ams-8459 | Marquette University · Mathematical and Statistical Sciences | Masters | Statement of Purpose — Required; Length not verified<br>Include a résumé or CV and three letters that address your academic preparation for graduate study. | [Guidance](https://www.marquette.edu/grad/programs-computational-mathematical-statistical-sciences.php) |
+| 2550 / ams-2550 | Ohio State University, Columbus · Dept of Statistics | Masters, Doctoral | Personal Statement — Required; Length not verified<br>Upload a résumé or CV. | [Guidance](https://stat.osu.edu/graduates/prospective-students/admission) |
+| 208 / ams-208 | University of Georgia · Dept of Stat | Masters, Doctoral | Statement of Purpose — Required; Length not verified<br>Submit a résumé. | [Guidance](https://www.stat.uga.edu/prospective-graduate-students-0) |
 | 21 / ams-21 | University of Arizona · Program in Applied Mathematics GIDP | Doctoral | Statement of Purpose — Required; Length not verified | [Guidance](https://appliedmath.arizona.edu/admissions/information-applicants) |
 | 446 / ams-446 | University of Pennsylvania · Applied Math and Computational Science | Doctoral | Personal Statement — Required; Length not verified | [Guidance](https://amcs.upenn.edu/admission/) |
 | 585 / ams-585 | Utah State University · Dept of Mathematics & Statistics | Masters, Doctoral | Statement of Purpose — Required; Length not verified | [Guidance](https://artsci.usu.edu/math-stats/graduates/apply) |
@@ -118,7 +149,7 @@ Scope: Mathematics, Applied Mathematics, Data Science, Statistics, Computer Scie
 | 132 / claremont | Claremont Graduate University · Mathematics | Doctoral | Statement of Purpose — Required; 2–3 pages. | [Guidance](https://www.cgu.edu/academics/program/phd-mathematics/) |
 | 721 / clarkson | Clarkson University · Mathematics | Doctoral | Statement of Purpose — Required; Length not verified | [Guidance](https://www.clarkson.edu/academics/majors-minors/mathematics-phd) |
 | 135 / clemson | Clemson University · Mathematical Sciences | Masters, Doctoral | Academic Interests Statement — Recommended — Can Strengthen Admission Chances; 1 page. | [Guidance](https://www.clemson.edu/science/academics/departments/mathstat/academics/grad-apply.html) |
-| 6210 / brown-math | Brown University · Mathematics | Doctoral | Personal Statement — Graduate School Requirement; Length not verified | [Guidance](https://mathematics.brown.edu/graduate/graduate-program-admission) · [Brown Graduate Application](https://graduateschool.brown.edu/apply-mfa-or-doctoral-study-brown) |
+| 6210 / brown-math | Brown University · Mathematics | Doctoral | Personal Statement — Required; Length not verified<br>Brown’s public checklist lists three recommendation letters and a résumé or CV. | [Guidance](https://mathematics.brown.edu/graduate/graduate-program-admission) · [Brown Application Explorer · Select Mathematics](https://apply.graduateschool.brown.edu/portal/program_explorer) · [Brown Graduate Application](https://graduateschool.brown.edu/apply-mfa-or-doctoral-study-brown) |
 | 2686 / brown-applied | Brown University · Applied Mathematics | Doctoral | Personal Statement — Required; Length not verified | [Guidance](https://appliedmath.brown.edu/academics/graduate-program/prospective-phd-students) |
 | 8569 / ams-8569 | University of Washington · Department of Applied Mathematics | Doctoral | Statement of Purpose — Required; Length not verified | [Guidance](https://amath.washington.edu/graduate-admissions) |
 | 813 / boston-university | Boston University · Mathematics | Doctoral | Personal Statement — Required; At least 200 words; typical approximately 750 words / 2 pages; uploaded document at most 5 pages. | [Guidance](https://www.bu.edu/cas/admissions/phd-mfa/apply/frequently-asked-questions/personal-statement/) · [Mathematics PhD Checklist](https://www.bu.edu/cas/admissions/phd-mfa/apply/) |
@@ -144,7 +175,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 2499 | Appalachian State University · Department of Mathematical Sciences | Not Verified |
 | 20 | Arizona State University at West Campus · School of Mathematical and Natural Sciences | Not Verified |
 | 24 | Arkansas State University-Jonesboro · Department of Mathematics and Statistics | Not Verified |
-| 28 | Auburn University · Mathematics | Investigated; Prompt Not Verified |
+| 28 | Auburn University · Mathematics | Published Guidance: Masters, Doctoral |
 | 864 | Augusta University · Department of Mathematics | Not Verified |
 | 216 | Augusta University · Dept of Population Health Sciences | Not Verified |
 | 31 | Aurora Univ · College of Arts and Science | Not Verified |
@@ -207,7 +238,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 74 | California University of Pennsylvania · Math, Comp Sci & Info Sys Dept | Not Verified |
 | 108 | Carleton University · School of Mathematics Statistics | Not Verified |
 | 982 | Carnegie Mellon University · Mathematical Sciences | Published Guidance: Doctoral |
-| 105 | Carnegie Mellon University · Department of Statistics and Data Science | Not Verified |
+| 105 | Carnegie Mellon University · Department of Statistics and Data Science | Published Guidance: Doctoral |
 | 7830 | Carnegie Mellon University · Master of Science in Computational Finance | Not Verified |
 | 161 | Case Western Reserve University · Dept of Operations | Not Verified |
 | 8584 | Case Western Reserve University · Mathematics | Published Guidance: Doctoral |
@@ -282,7 +313,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 201 | Fresno Pacific University · Dept of Math | Not Verified |
 | 204 | George Mason University · Department of Statistics | Not Verified |
 | 8845 | George Mason University · Mathematical Sciences | Not Verified |
-| 8764 | George Washington University · Department of Mathematics | Not Verified |
+| 8764 | George Washington University · Department of Mathematics | Published Guidance: Certificate |
 | 214 | George Washington University · Dept of Eng Mgmnt & Sys Eng | Not Verified |
 | 215 | George Washington University · Dept of Stat | Not Verified |
 | 6264 | Georgetown University · Department of Mathematics and Statistics | Not Verified |
@@ -310,13 +341,13 @@ Published means at least one degree has public guidance; it does not certify a c
 | 246 | Indiana State University · Math & Comp Sci Dept | Not Verified |
 | 247 | Indiana University · Department of Statistics | Not Verified |
 | 8570 | Indiana University Bloomington · Department of Statistics | Not Verified |
-| 245 | Indiana University Bloomington · Dept of Math | Not Verified |
+| 245 | Indiana University Bloomington · Dept of Math | Published Guidance: Masters, Doctoral |
 | 5503 | Indiana University Indianapolis · Department of Mathematical Sciences | Not Verified |
 | 8546 | Indiana University of Pennsylvania · Department of Mathematical and Computer Sciences | Not Verified |
 | 8640 | Indiana University South Bend · Department of Mathematical Sciences | Not Verified |
 | 249 | Indiana University-Purdue University Indianapolis · Dept of Mathematical Sciences | Not Verified |
 | 661 | Inter American Univ, Hato Rey · Dept of Math & Comp Sci | Not Verified |
-| 871 | Iowa State University · Department of Mathematics | Not Verified |
+| 871 | Iowa State University · Department of Mathematics | Published Guidance: Masters, Doctoral |
 | 1100 | Iowa State University · Department of Statistics | Not Verified |
 | 707 | Jackson State University · Dept of Mathematics and Statistical Sciences | Not Verified |
 | 257 | Jacksonville State University · Dept of Math, Comp & Info Sci | Not Verified |
@@ -352,14 +383,14 @@ Published means at least one degree has public guidance; it does not certify a c
 | 8663 | Loyola University Chicago · Department of Mathematics and Statistics | Not Verified |
 | 287 | LSU Health Sciences Center, New Orleans · Dept of Biostats | Not Verified |
 | 296 | Manhattan College · Math Dept | Not Verified |
-| 8459 | Marquette University · Mathematical and Statistical Sciences | Published Guidance: Doctoral |
+| 8459 | Marquette University · Mathematical and Statistical Sciences | Published Guidance: Masters, Doctoral |
 | 305 | Marshall University · Department of Mathematics | Not Verified |
 | 308 | Maryville University · Math and Computing Sciences | Not Verified |
 | 8540 | Massachusetts Institute of Technology · Center for Computational Science and Engineering | Not Verified |
 | 2799 | Massachusetts Institute of Technology · Department of Mathematics | Published Guidance: Doctoral |
 | 313 | Massachusetts Institute of Technology · Oper Res Ctr | Not Verified |
 | 314 | Massachusetts Institute of Technology · OR/Stat Grp, Mgmt Sci | Not Verified |
-| 316 | McMaster University · Dept of Math & Stat | Not Verified |
+| 316 | McMaster University · Dept of Math & Stat | Published Guidance: Masters, Doctoral |
 | 880 | McNeese State University · Department of Mathematical Sciences | Not Verified |
 | 358 | Medical University of South Carolina · Dept of Public Health Sciences | Not Verified |
 | 321 | Memorial Univ of Newfoundland · Math & Stat Dept | Not Verified |
@@ -376,7 +407,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 937 | Missouri State University · Department of Mathematics | Not Verified |
 | 351 | Missouri Western State University · Dept of Comp Sci, Math & Phys | Not Verified |
 | 6220 | Montana State University · Department of Mathematical Sciences | Not Verified |
-| 1074 | Montclair State University · Department of Mathematics | Not Verified |
+| 1074 | Montclair State University · Department of Mathematics | Investigated; Prompt Not Verified |
 | 357 | Morgan State University · Dept of Math | Not Verified |
 | 6213 | Murray State University · Department of Mathematics and Statistics | Not Verified |
 | 360 | Murray State University · Dept of Math & Stat | Not Verified |
@@ -397,8 +428,8 @@ Published means at least one degree has public guidance; it does not certify a c
 | 8987 | North Carolina A and T State University · Department of Mathematics and Statistics | Not Verified |
 | 364 | North Carolina Central University · Dept of Math & Comp Sci | Not Verified |
 | 397 | North Carolina State University · Department of Mathematics | Not Verified |
-| 403 | North Carolina State University · Deptartment of Statistics | Not Verified |
-| 6257 | North Dakota State University, Fargo · Department of Mathematics | Not Verified |
+| 403 | North Carolina State University · Deptartment of Statistics | Published Guidance: Masters, Doctoral |
+| 6257 | North Dakota State University, Fargo · Department of Mathematics | Published Guidance: Masters, Doctoral |
 | 409 | North Dakota State University, Fargo · Department of Statistics | Not Verified |
 | 796 | Northeastern State University · Department of Mathematics and Computer Science | Not Verified |
 | 418 | Northeastern State University · Dept of Math and Comp Sci | Not Verified |
@@ -411,7 +442,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 2565 | Northwestern University · Industrial Engineering and Management Sciences | Not Verified |
 | 406 | Notre Dame of Maryland University · Math, Phys & Comp Studies Dept | Not Verified |
 | 424 | Oakland University · Dept of Mathematics and Statistics | Not Verified |
-| 2550 | Ohio State University, Columbus · Dept of Statistics | Not Verified |
+| 2550 | Ohio State University, Columbus · Dept of Statistics | Published Guidance: Masters, Doctoral |
 | 427 | Ohio State University, Columbus · Integrated Systems Engineering | Not Verified |
 | 2974 | Ohio University · Department of Mathematics | Published Guidance: Masters, Doctoral |
 | 900 | Oklahoma State University · Department of Mathematics | Not Verified |
@@ -441,7 +472,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 6265 | Queen's University · Dept of Mathematics and Statistics | Not Verified |
 | 469 | Rensselaer Polytechnic Institute · Dept of Math Sci | Not Verified |
 | 471 | Rhode Island College · Dept of Math & Comp Sci | Not Verified |
-| 5501 | Rice University · Computational Applied Mathematics and Operations Research | Not Verified |
+| 5501 | Rice University · Computational Applied Mathematics and Operations Research | Published Guidance: Doctoral |
 | 8566 | Rice University · Mathematics | Published Guidance: Doctoral |
 | 475 | Rivier University · Math & Comp Sci Dept | Not Verified |
 | 480 | Rochester Institute of Technology · School of Mathematics and Statistics | Not Verified |
@@ -505,9 +536,9 @@ Published means at least one degree has public guidance; it does not certify a c
 | 726 | Syracuse University · Department of Mathematics | Not Verified |
 | 811 | Tarleton State University · Deptartment of Mathematics | Not Verified |
 | 143 | Teachers College, Columbia University · Program in Mathematics | Not Verified |
-| 959 | Temple University · Department of Mathematics | Not Verified |
-| 3191 | Temple University · Department of Mathematics | Not Verified |
-| 1026 | Temple University · Mathematics | Not Verified |
+| 959 | Temple University · Department of Mathematics | Published Guidance: Doctoral |
+| 3191 | Temple University · Department of Mathematics | Published Guidance: Doctoral |
+| 1026 | Temple University · Mathematics | Published Guidance: Doctoral |
 | 560 | Tennessee State University · Math Dept | Not Verified |
 | 5442 | Tennessee Technological University · Department of Mathematics | Not Verified |
 | 545 | Texas A & M University · Dept of Math | Not Verified |
@@ -533,7 +564,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 8504 | The University of Chicago · PhD Program in Mathematics | Not Verified |
 | 320 | The University of Memphis · Department of Mathematical Sciences | Not Verified |
 | 6585 | The University of Texas at Arlington · Department of Mathematics | Not Verified |
-| 925 | The University of Texas at Austin · Oden Institute for Computational Engineering and Sciences | Not Verified |
+| 925 | The University of Texas at Austin · Oden Institute for Computational Engineering and Sciences | Published Guidance: Masters, Doctoral |
 | 8538 | The University of Texas Rio Grande Valley · School of Mathematical and Statistical Sciences | Not Verified |
 | 8509 | The University of Tulsa · Department of Mathematics | Not Verified |
 | 6384 | Toronto Metropolitan University · Department of Mathematics | Not Verified |
@@ -545,7 +576,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 581 | Tulane University · Department of Mathematics | Not Verified |
 | 672 | Union College · Graduate Management Inst | Not Verified |
 | 463 | Univ du Quebec, Trois-Rivieres · Dept of Math & Comp Sci | Not Verified |
-| 51 | Univ of British Columbia · Department of Statistics | Not Verified |
+| 51 | Univ of British Columbia · Department of Statistics | Published Guidance: Masters, Doctoral |
 | 50 | Univ of British Columbia Okanagan · Math & Stat Dept | Not Verified |
 | 73 | Univ of Calgary · Dept of Math & Stats | Not Verified |
 | 70 | Univ of Calgary · Div of Appl Math | Not Verified |
@@ -580,7 +611,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 19 | University of Arizona · Department of Mathematics | Not Verified |
 | 21 | University of Arizona · Program in Applied Mathematics GIDP | Published Guidance: Doctoral |
 | 696 | University of Arizona, Mel & Enid Zuckerman College of Public Health · Dept of Biostats, Coll of Public Health | Not Verified |
-| 2518 | University of Arkansas at Fayetteville · Dept of Math Sciences | Not Verified |
+| 2518 | University of Arkansas at Fayetteville · Dept of Math Sciences | Published Guidance: Masters, Doctoral |
 | 8510 | University of Arkansas at Little Rock · Department of Mathematics and Statistics | Not Verified |
 | 698 | University of Arkansas at Pine Bluff · Dept of Math | Not Verified |
 | 26 | University of Arkansas for Medical Science · Dept of Biostatistics | Not Verified |
@@ -601,7 +632,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 103 | University of California, Irvine · Department of Statistics | Not Verified |
 | 8492 | University of California, Irvine · Mathematics | Not Verified |
 | 101 | University of California, Los Angeles · Biomathematics Dept | Not Verified |
-| 96 | University of California, Los Angeles · Department of Mathematics | Not Verified |
+| 96 | University of California, Los Angeles · Department of Mathematics | Published Guidance: Doctoral |
 | 2685 | University of California, Los Angeles · Department of Statistics and Data Science | Not Verified |
 | 100 | University of California, Los Angeles · Dept of Biostatistics | Not Verified |
 | 8571 | University of California, Merced · Applied Mathematics | Not Verified |
@@ -609,7 +640,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 79 | University of California, Riverside · Department of Mathematics | Not Verified |
 | 90 | University of California, Riverside · Dept of Statistics | Not Verified |
 | 6449 | University of California, San Diego · Biostatistics, Herbert Wertheim School of Public Health and Human Longevity Science | Not Verified |
-| 8494 | University of California, San Diego · Dept of Mathematics | Not Verified |
+| 8494 | University of California, San Diego · Dept of Mathematics | Published Guidance: Masters, Doctoral |
 | 81 | University of California, Santa Barbara · Dept of Mathematics | Not Verified |
 | 94 | University of California, Santa Barbara · Statistics and Applied Probability | Published Guidance: Masters, Doctoral |
 | 6266 | University of California, Santa Cruz · Mathematics | Published Guidance: Masters, Doctoral |
@@ -637,13 +668,13 @@ Published means at least one degree has public guidance; it does not certify a c
 | 166 | University of Delaware · Dept of Mathematical Sciences | Not Verified |
 | 168 | University of Denver · Department of Mathematics | Not Verified |
 | 703 | University of Denver · Dept of Business Information and Analytics | Not Verified |
-| 8519 | University of Florida · Department of Mathematics | Not Verified |
+| 8519 | University of Florida · Department of Mathematics | Published Guidance: Masters, Doctoral |
 | 8588 | University of Florida · Department of Statistics | Not Verified |
-| 6206 | University of Florida College of Public Health · Dept of Biostatistics | Not Verified |
-| 208 | University of Georgia · Dept of Stat | Not Verified |
+| 6206 | University of Florida College of Public Health · Dept of Biostatistics | Published Guidance: Doctoral |
+| 208 | University of Georgia · Dept of Stat | Published Guidance: Masters, Doctoral |
 | 7296 | University of Georgia · Mathematics Department | Not Verified |
 | 7996 | University of Guam · Division of Mathematics and Computer Science | Not Verified |
-| 926 | University of Hawai'i at Manoa · Department of Mathematics | Not Verified |
+| 926 | University of Hawai'i at Manoa · Department of Mathematics | Published Guidance: Masters, Doctoral |
 | 229 | University of Houston · Dept of Math | Not Verified |
 | 228 | University of Houston-Clear Lake · Department of Mathematics and Statistics | Not Verified |
 | 235 | University of Idaho · Department of Mathematics and Statistical Science | Not Verified |
@@ -677,7 +708,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 6502 | University of Maryland College Park · Applied Mathematics and Statistics, & Scientific Computation Program | Not Verified |
 | 8612 | University of Maryland College Park · Department of Mathematics | Not Verified |
 | 6255 | University of Maryland, College Park · Department of Mathematics | Not Verified |
-| 8851 | University of Maryland, College Park · Quantitative Methodology: Measurement and Statistics | Not Verified |
+| 8851 | University of Maryland, College Park · Quantitative Methodology: Measurement and Statistics | Published Guidance: Masters, Doctoral |
 | 8778 | University of Massachusetts Amherst · Dept of Mathematics and Statistics | Not Verified |
 | 814 | University of Massachusetts Lowell · Mathematical Sciences | Not Verified |
 | 752 | University of Massachusetts, Amherst · Biostatistics & Epidemiology Department | Not Verified |
@@ -761,9 +792,9 @@ Published means at least one degree has public guidance; it does not certify a c
 | 725 | University of South Alabama · Department of Mathematics and Statistics | Not Verified |
 | 506 | University of South Alabama · Math & Stat Dept | Not Verified |
 | 2920 | University of South Alabama · Mathematics and Statistics | Not Verified |
-| 508 | University of South Carolina · Department of Mathematics | Not Verified |
+| 508 | University of South Carolina · Department of Mathematics | Published Guidance: Masters, Doctoral |
 | 510 | University of South Carolina, Columbia · Dept of Epidemiology & Biostatistics | Not Verified |
-| 511 | University of South Carolina, Columbia · Dept of Statistics | Not Verified |
+| 511 | University of South Carolina, Columbia · Dept of Statistics | Published Guidance: Masters, Doctoral |
 | 4555 | University of South Dakota · Department of Mathematical Sciences | Not Verified |
 | 6236 | University of South Dakota · Dept of Mathematical Sciences | Not Verified |
 | 711 | University of South Florida · Dept of Epidem & Biostats | Not Verified |
@@ -777,7 +808,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 555 | University of Tennessee Space Institute · Dept of Math | Not Verified |
 | 2522 | University of Tennessee, Knoxville · Department of Mathematics | Not Verified |
 | 565 | University of Texas at Arlington · Dept of Math | Not Verified |
-| 1066 | University of Texas at Austin · Computational Science, Engineering, and Mathematics | Not Verified |
+| 1066 | University of Texas at Austin · Computational Science, Engineering, and Mathematics | Published Guidance: Masters, Doctoral |
 | 569 | University of Texas at Austin · Dept of Math | Not Verified |
 | 564 | University of Texas at Dallas · Department of Mathematical Sciences | Not Verified |
 | 5527 | University of Texas at El Paso · Department of Mathematical Sciences | Not Verified |
@@ -801,7 +832,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 589 | University of Vermont · Math & Stat Dept | Not Verified |
 | 590 | University of Vermont · Stat Program | Not Verified |
 | 910 | University of Victoria · Dept of Mathematics & Statistics | Not Verified |
-| 8592 | University of Virginia · Department of Mathematics | Not Verified |
+| 8592 | University of Virginia · Department of Mathematics | Published Guidance: Doctoral |
 | 6205 | University of Virginia · Department of Statistics | Not Verified |
 | 8461 | University of Washington · Biostatistics Dept | Not Verified |
 | 8569 | University of Washington · Department of Applied Mathematics | Published Guidance: Doctoral |
@@ -823,7 +854,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 8565 | University of Wisconsin, Madison · Department of Mathematics | Not Verified |
 | 645 | University of Wisconsin, Madison · Dept of Biostat & Med Infor | Not Verified |
 | 6203 | University of Wisconsin, Madison · Dept of Industrial & Systems Engineering | Not Verified |
-| 648 | University of Wisconsin, Madison · Statistics Dept | Not Verified |
+| 648 | University of Wisconsin, Madison · Statistics Dept | Published Guidance: Masters |
 | 853 | University of Wisconsin, Milwaukee · Mathematical Sciences | Not Verified |
 | 641 | University of Wisconsin, River Falls · Mathematics | Not Verified |
 | 647 | University of Wisconsin, Stout · Dept of Math, Stat & Comp Sci | Not Verified |
@@ -846,7 +877,7 @@ Published means at least one degree has public guidance; it does not certify a c
 | 8505 | Virginia Polytechnic Institute and State University · Dept of Statistics | Not Verified |
 | 8560 | Virginia State University · Department of Mathematics and Economics | Not Verified |
 | 599 | Virginia State University · Dept of Mathematics & Economics | Not Verified |
-| 6419 | Wake Forest University · Department of Mathematics | Not Verified |
+| 6419 | Wake Forest University · Department of Mathematics | Published Guidance: Masters |
 | 604 | Washington State University · Dept of Math & Statistics | Not Verified |
 | 922 | Washington State University · Dept of Mathematics and Statistics | Not Verified |
 | 607 | Washington University · Dept of Elect & Sys Engr | Not Verified |

@@ -1,7 +1,10 @@
 // Human-reviewed, paraphrased public requirements. Missing prompts/limits stay unknown.
 // Entries attach to explicit AMS-backed IDs and degrees; no institution-wide propagation.
-export const writingCheckedOn = '2026-11-23';
+import { decemberApplicationRequirements } from './application-requirements-december.js';
+
+export const writingCheckedOn = '2026-12-07';
 export const writingResearch = [
+  ...decemberApplicationRequirements,
   {
     programIds: ['ams-21'],
     degrees: ['Doctoral'],
@@ -801,20 +804,27 @@ export const writingResearch = [
   {
     programIds: ['brown-math'],
     degrees: ['Doctoral'],
-    scope: 'Department/program admissions guidance',
+    scope: 'Mathematics department and Brown’s public application explorer',
     cycle: 'Fall 2027',
-    checkedOn: '2026-11-23',
+    checkedOn: '2026-12-07',
     source: 'https://mathematics.brown.edu/graduate/graduate-program-admission',
     statements: [
       {
         title: 'Personal Statement',
-        requirement: 'Graduate School Requirement',
+        requirement: 'Required',
         summary:
-          'Brown’s graduate-school application includes a personal statement; the mathematics department page does not publish a statement prompt or limit.',
+          'Brown’s public application explorer lists a personal statement for the Mathematics PhD. The public checklist does not give its prompt or limit.',
         length: null,
       },
     ],
     supplementals: [
+      {
+        title: 'Supplemental Essay',
+        requirement: 'Listed in the Public Application Checklist',
+        summary:
+          'Brown’s application explorer lists a supplemental essay. The public checklist does not show the question.',
+        length: null,
+      },
       {
         title: 'Mathematical Idea Video',
         requirement: 'Fall 2027 Application Feature',
@@ -823,9 +833,14 @@ export const writingResearch = [
         length: null,
       },
     ],
+    materials: ['Brown’s public checklist lists three recommendation letters and a résumé or CV.'],
     supplementalStatus:
       'Not Verified — portal-only questions may exist; absence on a public page does not mean none.',
     additionalSources: [
+      [
+        'Brown Application Explorer · Select Mathematics',
+        'https://apply.graduateschool.brown.edu/portal/program_explorer',
+      ],
       [
         'Brown Graduate Application',
         'https://graduateschool.brown.edu/apply-mfa-or-doctoral-study-brown',
@@ -1056,6 +1071,12 @@ export const writingResearch = [
   },
 ];
 export const writingInvestigations = {
+  'ams-1074': {
+    checkedOn: '2026-12-07',
+    source:
+      'https://www.montclair.edu/admissions-aid/how-apply-montclair-state-university/graduate-application-process',
+    note: 'Montclair directs applicants to the Application Checklist for any program-specific prompt. The public graduate application page does not confirm the mathematics prompt or length.',
+  },
   auburn: {
     source: 'https://cosam.auburn.edu/math/students/grad/how-to-apply.php',
     note: 'Public application page checked; no department essay prompt or limit published.',

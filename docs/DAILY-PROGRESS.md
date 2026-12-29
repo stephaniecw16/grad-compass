@@ -1,5 +1,12 @@
 # Daily Progress
 
+## December 7, 2026 · Application Research and Why Math Navigation
+
+- Screened 1,423 public admissions and university URLs associated with 543 AMS listings. Added verified guidance for 29 more listings, bringing public coverage to 78 of 742. Recorded degree-specific requirements, materials, statement limits and published supplemental questions.
+- Added direct admissions, program and department links to the requirements view where available. Brown’s public explorer confirmed its Fall 2027 Mathematics PhD checklist. The text of its supplemental essay remains unverified. No applicant records were created.
+- Made Why Math text motion more visible and added a sticky section bar that highlights the part of the page in view. The section indicator works with reduced motion enabled.
+- Passed all 38 browser cases and 28 planner checks. Browser checks observed the animation start and the active section indicator, and the local preview showed separate UBC Statistics MSc and PhD limits.
+
 ## December 7, 2026 · Why Math Color and Motion
 
 - Removed the polar rose and restored the green and cream palette across the Why Math page. Kept the photographed career stories and sourced outcome figures.
