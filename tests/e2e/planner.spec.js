@@ -221,7 +221,19 @@ test('writing requirements show only researched degrees and support saved-progra
   await expect(page.locator('#plan-ams-33')).toBeVisible();
   await expect(page.locator('#plan-ams-33 [data-writing]')).toHaveCount(0);
   await page.getByRole('button', { name: 'View Statements and Questions' }).click();
-  await expect(page.locator('#writing-results')).toContainText('Mathematical Idea Video');
+  const brown = page.locator('[data-writing-program="brown-math"]');
+  await expect(brown.getByRole('heading', { name: 'Doctoral · Fall 2027' })).toBeVisible();
+  await expect(brown.getByRole('heading', { name: 'Application Checklist' })).toBeVisible();
+  await expect(
+    brown.getByRole('listitem').filter({ hasText: 'three recommendation letters' }),
+  ).toBeVisible();
+  await expect(
+    brown.getByRole('listitem').filter({ hasText: 'Mathematical Idea Video' }),
+  ).toBeVisible();
+  await expect(
+    brown.getByRole('link', { name: 'Official Application Instructions' }),
+  ).toBeVisible();
+  await expect(brown).not.toContainText(/not verified|checked 2026/i);
   await expect(page.locator('[data-writing-program]')).toHaveCount(1);
   await page.getByRole('button', { name: 'Show All Programs' }).click();
   await page.getByLabel('Saved Programs Only').check();
@@ -234,6 +246,31 @@ test('writing requirements show only researched degrees and support saved-progra
   await page.getByRole('link', { name: 'Program Directory', exact: true }).last().click();
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Baker College of Muskegon');
   await expect(page.locator('[data-details="ams-33"]')).toBeVisible();
+});
+
+test('application requirements includes a searchable funding section with sponsor links', async ({
+  page,
+}) => {
+  await page.goto('/#requirements');
+  await page.getByRole('searchbox', { name: 'Search Application Requirements' }).fill('Brown');
+  const funding = page.getByRole('region', { name: 'Scholarships and Fellowships' });
+  const heading = funding.getByRole('heading', {
+    name: 'Scholarships and Fellowships',
+    exact: true,
+  });
+  await page.getByRole('button', { name: 'Jump to Scholarships and Fellowships' }).click();
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+  const search = funding.getByRole('searchbox', { name: 'Search Funding' });
+  await search.fill('NSF');
+  const results = funding.locator('#funding-results');
+  await expect(results.getByRole('heading', { name: 'Who Can Apply' }).first()).toBeVisible();
+  await expect(results.getByRole('heading', { name: 'What to Prepare' }).first()).toBeVisible();
+  await expect(results.getByRole('link').first()).toHaveAttribute('href', /nsf26-526/);
+  await expect(page.locator('#writing-results')).toContainText('Brown University');
+  await search.fill('No such award');
+  await expect(funding.getByRole('heading', { name: 'No Matching Funding' })).toBeVisible();
+  await expect(page).toHaveURL(/#requirements$/);
 });
 
 test('account entry offers guest comparison even when online account access is unavailable', async ({

@@ -245,7 +245,7 @@ export const decemberApplicationRequirements = [
     supplementals: [
       required(
         'Short-Answer Items',
-        'Complete the Statistics short-answer items. The public instructions give the limit without disclosing their wording.',
+        'Complete the Statistics short-answer items in the application.',
         'Fewer than 200 words per answer.',
       ),
     ],
@@ -394,7 +394,7 @@ export const decemberApplicationRequirements = [
         title: 'Statement of Interest',
         requirement: 'Listed in the Applicant Portal',
         summary:
-          'The department FAQ lists this statement alongside references, résumé and program-specific questions in the Applicant Portal.',
+          'Complete this statement and the program questions in the Applicant Portal after the application fee is paid. The portal also collects references and a résumé.',
         length: null,
       },
     ],
@@ -665,7 +665,7 @@ export const decemberApplicationRequirements = [
     supplementals: [
       required(
         'Short Essay Responses',
-        'The PhD application uses short essays to assess academic preparation, research experience and service. The public admissions page does not reproduce the questions.',
+        'Write short essays on academic preparation, research experience, and service.',
       ),
     ],
     materials: [
@@ -797,7 +797,7 @@ export const decemberApplicationRequirements = [
     statements: [
       required(
         'Essay on Statement of Goals',
-        'The School of Public Health PhD checklist requires a statement-of-goals essay. The public checklist does not state a prompt or length.',
+        'Submit an essay on your goals with the School of Public Health PhD application.',
       ),
     ],
     materials: ['Arrange three recommendation letters.'],
@@ -808,10 +808,7 @@ export const decemberApplicationRequirements = [
     scope: 'SMU Computational and Applied Mathematics MS and PhD checklists',
     source: 'https://grad.smu.edu/graduate-studies-in-computational-and-applied-mathematics',
     statements: [
-      required(
-        'Statement of Purpose',
-        'Submit a statement of purpose. The published materials list does not give a prompt or length limit.',
-      ),
+      required('Statement of Purpose', 'Submit a statement of purpose with the application.'),
     ],
     materials: [
       'Upload transcripts for postsecondary study and a résumé. Arrange three recommendation letters.',
@@ -873,7 +870,7 @@ export const decemberApplicationRequirements = [
         requirement: 'Before Applying',
         summary:
           'The department asks prospective students to send a short statement of interests, CV and transcript to potential supervisors before applying through Graduate Admissions.',
-        length: 'Brief; the department does not specify a number of words or pages.',
+        length: 'Brief.',
       },
     ],
   }),
@@ -891,12 +888,7 @@ export const decemberApplicationRequirements = [
     degrees: ['Masters', 'Doctoral'],
     cycle: 'Fall 2027',
     source: 'https://math.ucsd.edu/students/graduate/how-to-apply',
-    statements: [
-      required(
-        'Statement of Purpose',
-        'Submit a statement in the online application. The department checklist does not give a prompt or length cap.',
-      ),
-    ],
+    statements: [required('Statement of Purpose', 'Submit a statement in the online application.')],
     materials: [
       'Upload unofficial transcripts. The university requests official records after admission.',
       'List completed and planned mathematics courses and the textbooks used.',
@@ -1163,10 +1155,7 @@ export const decemberApplicationRequirements = [
     scope: 'Wake Forest Mathematics MS checklist',
     source: 'https://math.wfu.edu/graduate/prospective-grad-students/',
     statements: [
-      required(
-        'Personal Statement',
-        'Include a personal statement with the application. The department checklist does not give a prompt or length.',
-      ),
+      required('Personal Statement', 'Include a personal statement with the application.'),
     ],
     materials: [
       'Upload unofficial transcripts and arrange three recommendation letters, ideally from mathematics professors. A résumé or CV is optional.',
@@ -1292,10 +1281,7 @@ export const decemberApplicationRequirements = [
     scope: 'Ohio State Department of Statistics graduate admissions',
     source: 'https://stat.osu.edu/graduates/prospective-students/admission',
     statements: [
-      required(
-        'Personal Statement',
-        'Upload a personal statement to the graduate application. The department checklist does not specify a prompt or length.',
-      ),
+      required('Personal Statement', 'Upload a personal statement to the graduate application.'),
     ],
     materials: ['Upload a résumé or CV.'],
   }),

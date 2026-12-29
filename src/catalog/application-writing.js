@@ -63,8 +63,7 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'A statement of purpose is listed with the résumé. The public page does not specify a writing prompt or length.',
+        summary: 'Include a statement of purpose and a résumé.',
         length: null,
       },
     ],
@@ -223,8 +222,7 @@ export const writingResearch = [
       {
         title: 'Statement of Interest',
         requirement: 'Required',
-        summary:
-          'A statement of interest is listed. The public page also advises addressing pandemic effects on your academic record if applicable. Other prompt wording and limits are not verified.',
+        summary: 'Address any effects the pandemic had on your academic record, if applicable.',
         length: null,
       },
     ],
@@ -338,8 +336,7 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'The Mathematics page lists a statement of purpose but does not publish a detailed prompt or length.',
+        summary: 'Submit with the Mathematics graduate application.',
         length: null,
       },
     ],
@@ -386,8 +383,7 @@ export const writingResearch = [
       {
         title: 'Personal Statement',
         requirement: 'Required',
-        summary:
-          'A personal statement is listed with the application documents. A detailed public prompt and length were not found.',
+        summary: 'Submit with the application documents.',
         length: null,
       },
     ],
@@ -406,8 +402,7 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'A statement of purpose is listed; the department page does not publish specific questions or a length limit.',
+        summary: 'Submit with the Mathematics PhD application.',
         length: null,
       },
     ],
@@ -426,10 +421,10 @@ export const writingResearch = [
     statements: [
       {
         title: 'Statement of Purpose',
-        requirement: 'Department Advice — Confirm Submission Requirement',
+        requirement: 'Department Advice',
         summary:
           'Discuss interests consistent with the department’s research in number theory/representation theory, geometry/topology/dynamics, or algebraic geometry. The department also recommends identifying advanced algebra/analysis preparation and textbooks.',
-        length: 'Length not verified.',
+        length: null,
       },
     ],
     supplementals: [],
@@ -448,8 +443,7 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'Upload a statement of purpose. Detailed content and length are not published on the department application page.',
+        summary: 'Upload a statement of purpose with the application.',
         length: null,
       },
     ],
@@ -597,8 +591,7 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'A statement of purpose is referenced; detailed prompt and length were not found on this admissions page.',
+        summary: 'The admissions instructions reference a statement of purpose.',
         length: null,
       },
     ],
@@ -645,15 +638,13 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'The Statistics and Applied Probability page lists this document; detailed questions and limits are not published there.',
+        summary: 'Submit with the Statistics and Applied Probability application.',
         length: null,
       },
       {
         title: 'Personal History Statement',
         requirement: 'Required',
-        summary:
-          'Also listed as required; a detailed public prompt and length were not found on this department page.',
+        summary: 'Submit separately from the statement of purpose.',
         length: null,
       },
     ],
@@ -692,8 +683,7 @@ export const writingResearch = [
       {
         title: 'Statement of Purpose',
         requirement: 'Required',
-        summary:
-          'Listed among required documents; the public page does not specify questions or a length.',
+        summary: 'Include with the required application documents.',
         length: null,
       },
     ],
@@ -812,8 +802,7 @@ export const writingResearch = [
       {
         title: 'Personal Statement',
         requirement: 'Required',
-        summary:
-          'Brown’s public application explorer lists a personal statement for the Mathematics PhD. The public checklist does not give its prompt or limit.',
+        summary: 'Include with the Mathematics PhD application.',
         length: null,
       },
     ],
@@ -821,15 +810,13 @@ export const writingResearch = [
       {
         title: 'Supplemental Essay',
         requirement: 'Listed in the Public Application Checklist',
-        summary:
-          'Brown’s application explorer lists a supplemental essay. The public checklist does not show the question.',
+        summary: 'Find the supplemental essay in the Mathematics application.',
         length: null,
       },
       {
         title: 'Mathematical Idea Video',
         requirement: 'Fall 2027 Application Feature',
-        summary:
-          'Upload a short video discussing a favorite mathematical theorem or idea. Duration and format limits are not published on this page.',
+        summary: 'Upload a short video discussing a favorite mathematical theorem or idea.',
         length: null,
       },
     ],
@@ -858,8 +845,7 @@ export const writingResearch = [
       {
         title: 'Personal Statement',
         requirement: 'Required',
-        summary:
-          'A personal statement is considered in the application review; exact department questions and length are not published on this page.',
+        summary: 'The admissions committee considers a personal statement during review.',
         length: null,
       },
     ],
@@ -983,8 +969,7 @@ export const writingResearch = [
       {
         title: 'Statement of Objectives',
         requirement: 'Required',
-        summary:
-          'Listed in the Mathematics PhD application. Exact essay questions and length limits are not published on this page; confirm in the online form.',
+        summary: 'Complete this in the Mathematics PhD application.',
         length: null,
       },
     ],
@@ -1053,9 +1038,9 @@ export const writingResearch = [
       },
       {
         title: 'Personal Statement',
-        requirement: 'Conditional — Mathematics Requirement Not Verified',
+        requirement: 'If Requested',
         summary:
-          'Graduate School prompt: explain experiences leading to graduate study and contributions to the academic community. Whether Mathematics requires this separate document must be confirmed on its current degree page.',
+          'Graduate School prompt for programs that request this statement: explain what led you to graduate study and how you would contribute to the academic community.',
         length: 'Maximum 500 words if requested.',
       },
     ],

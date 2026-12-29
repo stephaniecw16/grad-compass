@@ -54,8 +54,10 @@ test('separate departments and degree tracks do not inherit each other’s state
 });
 test('unknown supplemental questions and length limits never become none or zero',()=>{
   assert.equal(writingStatus(program('baylor')),'Not Verified');
-  assert.match(writingSummary(program('baylor')),/Not Verified/);
-  assert.match(writingSummary(program('ams-6202')),/Not Published \/ Not Verified/);
+  assert.match(writingSummary(program('baylor')), /Application Links/);
+  assert.doesNotMatch(writingSummary(program('baylor')), /Application Checklist|Not Verified/);
+  assert.match(writingSummary(program('ams-6202')), /Statement of Purpose/);
+  assert.doesNotMatch(writingSummary(program('ams-6202')), /writing-length|Supplemental Questions|Not Verified/);
   assert.match(writingSummary(program('brown-math')),/video/i);
   assert.match(writingSummary(program('boise')),/Potential Faculty Advisors/);
   assert.match(writingSummary(program('ams-6270')),/1–2 paragraphs/);
@@ -69,7 +71,7 @@ test('public application checklists preserve degree-specific limits, materials, 
   assert.match(writingSummary(program('ams-8494')), /textbooks used/);
   assert.match(writingSummary(program('brown-math')), /Supplemental Essay/);
   assert.match(writingSummary(program('brown-math')), /Brown Application Explorer/);
-  assert.match(writingSummary(program('ams-1074')), /Application Checklist/);
+  assert.match(writingSummary(program('ams-1074')), /montclair\.edu\/graduate\/how-to-apply/);
   assert.match(writingSummary(program('baylor')), /Admissions Link from AMS/);
   assert.match(writingSummary(program('ams-1065'), 'Doctoral'), /Fewer than 200 words per answer/);
   assert.equal(writingFor(program('ams-1065'), 'Certificate').length, 0);

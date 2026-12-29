@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Application Checklists and Funding
+
+- Reorganized application requirements into degree-specific lists for materials, statements, and supplemental questions. Known limits and official instructions appear beside the requirements. Research status notes stay in the research inventory.
+- Added a searchable Scholarships and Fellowships section and a jump button to the Application Requirements tab. The same opportunities remain available in the standalone funding tab.
+- Passed all 40 Chromium and WebKit browser cases and 28 planner checks, along with lint, formatting, type checks, and the build.
+
 ## December 7, 2026 · Reviewed Application Listings and Chart Motion
 
 - Added a short fill effect to the Why Math salary and wage bars. The bars reach their published values when scrolled into view, with full-length bars shown immediately when reduced motion is enabled.
