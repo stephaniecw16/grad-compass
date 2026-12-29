@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Guest Navigation Cleanup
+
+- Hid the saved-program filter on Application Requirements for guests. Added coverage for private links on the public homepage, after sign-out and when visitors follow old bookmarks.
+- Removed the About page and its navigation, footer and account-page links. An old About bookmark opens the program directory.
+- Passed 38 Chromium and WebKit browser cases and all 27 planner checks, plus source checks, lint, formatting, type checking and build.
+
 ## December 7, 2026 · Why Math Copy and Profile Navigation
 
 - Rewrote Why Math and Resources and Community with headings and examples grounded in mathematics advising. Added concrete ideas about coursework, office hours and early research. Retained career data, references and the manuscript quotation.

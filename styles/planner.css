@@ -471,15 +471,6 @@ footer {
   margin: 4rem auto 0;
   padding: 2rem;
   border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-footer p {
-  max-width: 400px;
 }
 dialog {
   border: 1px solid var(--line);
@@ -564,9 +555,6 @@ dialog::backdrop {
   .filters {
     grid-template-columns: 1fr 1fr;
   }
-  footer {
-    flex-wrap: wrap;
-  }
 }
 @media (max-width: 650px) {
   main {
@@ -640,7 +628,6 @@ dialog::backdrop {
     padding: 1rem 0 0.3rem;
   }
   footer {
-    gap: 1rem;
     margin-top: 2rem;
   }
   .card-top {

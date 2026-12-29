@@ -79,7 +79,6 @@ function route() {
     'saved',
     'deadlines',
     'profile',
-    'about',
   ].includes(key)
     ? key
     : 'directory';
@@ -242,15 +241,7 @@ function drawProfile() {
     ) +
     `<form id="profile-form" class="panel"><p class="notice">${account.local ? 'Local Preview · This profile stays in this browser. It will not appear on another device. Choose Online Account when signing in or creating an account for private storage across devices.' : 'Online Profile · Press Save My Profile to store your name, college and interests privately in your account. Sign in to the same online account on another browser or device to retrieve them.'}</p><label>Your Name<input name="name" value="${html(p.name)}" maxlength="120" autocomplete="name"></label><label>College or University<input name="college" value="${html(p.college)}" maxlength="200" autocomplete="organization"></label><label>Mathematical Interests<textarea name="interests" maxlength="1000" placeholder="Areas you want to explore, questions you want to ask…">${html(p.interests)}</textarea></label><p class="quiet">Signed in as ${html(account.user.email)}. This profile is for planning; application files and academic records are outside this website’s scope.</p><div class="save-bar"><span id="save-state">All Changes Saved</span><button class="primary" type="submit">Save My Profile</button></div></form>`;
 }
-function drawAbout() {
-  view.innerHTML =
-    title(
-      'Two Projects, Clear Purposes',
-      'Grad Compass helps students plan. AppHelper supports admissions review.',
-    ) +
-    '<div class="form-grid"><section class="panel"><h3>Grad Compass · Free for Students</h3><p>Research graduate study across mathematics and related subjects, compare evidence, save notes, and track deadlines. Apply directly through each university.</p></section><section class="panel"><h3>AppHelper · Separate Review Workspace</h3><p>Application importing, faculty collaboration and admissions review belong to the separate AppHelper project. This student site grants no staff access.</p></section></div>' +
-    `<section class="panel"><h3>Directory Coverage</h3><p>All ${catalogCount} entries in the ${sourceLink(amsDirectory, 'AMS Graduate Program Directory')} were captured on ${amsCheckedOn}. They advertise ${degreeTrackCount} degree options across master's, doctoral, bridge/postbaccalaureate and certificate study in the United States and Canada. Separate AMS IDs are retained, including duplicate and incomplete listings. Inclusion does not certify that a program is currently admitting students.</p><h3>What Verification Means</h3><p><strong>University Source</strong> identifies a fact checked against a university page, with its date and program scope. <strong>AMS Reported</strong> identifies department-reported directory information, with the listing update time where available. <strong>Not Verified</strong> means there is no independently verified value; it never means zero, no fee waiver, or no GRE requirement.</p><p>The original 25 doctoral programs retain their earlier November 6–13 research; individual fresh checks show November 23. A listing update timestamp is not an enrollment census year. Funding duration is not average time to degree. Tuition is not an application fee. Raw AMS GRE labels can conflict and are not turned into test-specific university requirements.</p><h3>Deadlines and Your Data</h3><p>Only cycle-confirmed dates for the selected degree become automatic calendar events. Annual dates stay undated. Your personal overrides are labeled. Online planning records are private to your account; local preview records stay in this browser. No applications or reminder emails are sent by this site.</p></section>`;
-}
+const availableShortlist = () => (account && !storageError ? plan.saved : null);
 function render() {
   const key = route();
   document.querySelectorAll('.tabs a').forEach((a) => {
@@ -277,12 +268,11 @@ function render() {
     'why-math': () => drawOutcomes(view),
     'math-resources': () => drawMathResources(view),
     funding: () => drawFunding(view),
-    requirements: () => drawWriting(view, plan.saved),
+    requirements: () => drawWriting(view, availableShortlist()),
     compare: drawComparison,
     saved: drawSaved,
     deadlines: drawDeadlines,
     profile: drawProfile,
-    about: drawAbout,
   })[key]();
 }
 async function persist(next) {
@@ -307,7 +297,7 @@ function confirmDiscard() {
 }
 view.addEventListener('input', (event) => {
   if (handleMathResourceEvent(event, view)) return;
-  handleResearchEvent(event, view, plan.saved);
+  handleResearchEvent(event, view, availableShortlist());
   const id = event.target.id;
   if (id === 'search') {
     filters.query = event.target.value;
@@ -322,7 +312,7 @@ view.addEventListener('input', (event) => {
   }
 });
 view.addEventListener('change', (event) => {
-  handleResearchEvent(event, view, plan.saved);
+  handleResearchEvent(event, view, availableShortlist());
   const id = event.target.id;
   if (['area', 'region', 'sort', 'degree', 'country', 'contact'].includes(id)) {
     filters[id] = event.target.value;
@@ -376,7 +366,7 @@ async function actions(event) {
   if (!button || saving) return;
   if (handleMathResourceEvent(event, view)) return;
   if (handleOutcomesClick(event, view)) return;
-  handleResearchEvent(event, view, plan.saved);
+  handleResearchEvent(event, view, availableShortlist());
   if (button.dataset.writing) {
     if (!confirmDiscard()) return;
     dirty = false;

@@ -200,6 +200,7 @@ test('writing requirements show scoped prompts, unknowns, and saved-program navi
 }) => {
   await page.goto('/#requirements');
   await expect(page.locator('#writing-count')).toContainText('742 matching');
+  await expect(page.getByLabel('Saved Programs Only')).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search Application Requirements' }).fill('Stanford');
   await page.getByLabel('Research Coverage').selectOption('Published Guidance');
   await expect(page.locator('#writing-results')).toContainText('1–2 paragraphs');
@@ -480,11 +481,15 @@ test('math resources subtabs expose official eligibility, closed cycles and comp
 test('private navigation is absent for guests and works by hover or keyboard after sign-in', async ({
   page,
 }) => {
-  await page.goto('/#saved');
-  await expect(page.getByRole('heading', { name: 'Your Own Planning Space' })).toBeVisible();
-  await expect(page.locator('#profile-toggle, a[href="#saved"], a[href="#deadlines"]')).toHaveCount(
-    0,
-  );
+  const privateNavigation = page.locator('#profile-toggle, a[href="#saved"], a[href="#deadlines"]');
+  await page.goto('/');
+  await expect(page.locator('#results .card').first()).toBeVisible();
+  await expect(privateNavigation).toHaveCount(0);
+  for (const route of ['saved', 'deadlines']) {
+    await page.goto(`/#${route}`);
+    await expect(page.getByRole('heading', { name: 'Your Own Planning Space' })).toBeVisible();
+    await expect(privateNavigation).toHaveCount(0);
+  }
   await signup(page, 'navigation@example.invalid', 'Fictional Planner');
   const trigger = page.getByRole('button', { name: 'My Profile', exact: true });
   const saved = page.getByRole('link', { name: 'Saved Programs', exact: true });
@@ -509,7 +514,18 @@ test('private navigation is absent for guests and works by hover or keyboard aft
   await expect(page).toHaveURL(/#deadlines$/);
   await page.getByRole('button', { name: 'Sign Out', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Sign In', exact: true })).toBeVisible();
-  await expect(trigger).toHaveCount(0);
+  await expect(privateNavigation).toHaveCount(0);
+});
+
+test('the retired About page and links are absent from the planner and account pages', async ({
+  page,
+}) => {
+  await page.goto('/#about');
+  await expect(page.getByRole('searchbox', { name: 'Search Programs' })).toBeVisible();
+  await expect(page.locator('a[href$="#about"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Sign In', exact: true }).click();
+  await expect(page.getByLabel('Account Action')).toBeVisible();
+  await expect(page.locator('a[href$="#about"]')).toHaveCount(0);
 });
 
 test('touch users can open and dismiss the profile dropdown', async ({ browser }) => {

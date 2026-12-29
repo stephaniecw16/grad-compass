@@ -54,13 +54,17 @@ export function writingSummary(program, degree = '') {
     return `<section class="writing-summary"><h3>Statements and Supplemental Questions</h3><span class="evidence-badge unverified">Not Verified${degree ? ' for ' + html(degree) : ''}</span><p>${html(investigation?.note || 'A complete public statement prompt, length limit, and supplemental-question set have not been verified for this listing. Check the selected degree in the current application portal.')}</p>${investigation ? `<p class="quiet">Research attempted ${html(investigation.checkedOn)}. ${sourceLink(investigation.source, 'Page Investigated')}</p>` : sourceLink(program.officialUrl, 'Check the Program Website')}</section>`;
   return `<section class="writing-summary"><h3>Statements and Supplemental Questions</h3>${entries.map((e) => `<article class="writing-entry"><span class="evidence-badge university">Published Guidance · ${html(e.degrees.join(' / '))}</span><p class="quiet">${html(e.scope)} · ${html(e.cycle)} · Checked ${html(e.checkedOn)}</p><p class="quiet">Paraphrased prompt summaries; follow the official wording when applying.</p>${e.statements.map(statement).join('')}<h4>Additional Questions and Materials</h4>${e.supplementals.map(statement).join('')}<p class="notice">${html(e.supplementalStatus)}</p><div class="actions">${sourceLink(e.source, 'Official Writing Guidance')}${(e.additionalSources || []).map(([label, url]) => sourceLink(url, label)).join('')}</div></article>`).join('')}</section>`;
 }
-export function drawWriting(view, saved = {}) {
+export function drawWriting(view, saved) {
+  if (saved === null) writingFilters.saved = false;
+  const shortlistFilter = saved
+    ? `<label class="check"><input id="writing-saved" type="checkbox" ${writingFilters.saved ? 'checked' : ''}>Saved Programs Only</label>`
+    : '';
   view.innerHTML =
     heading(
       'Application Requirements',
       'Research statements and supplemental questions before applying directly to a university.',
     ) +
-    `<p class="notice">All ${programs.length} AMS listings are searchable here. Published writing guidance currently covers ${writingCoverage} listings, sometimes only one degree. Other requirements remain Not Verified. A public checklist is not proof that the application has no other questions. Check your exact degree, concentration and entry year.</p><div class="filters research-filters"><label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label><label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], writingFilters.degree)}</select></label><label>Research Coverage<select id="writing-status"><option value="">All Listings</option>${options(['Published Guidance', 'Not Verified'], writingFilters.status)}</select></label><label class="check"><input id="writing-saved" type="checkbox" ${writingFilters.saved ? 'checked' : ''}>Saved Programs Only</label></div>${writingFilters.programId ? '<p><button type="button" id="writing-clear">Show All Programs</button></p>' : ''}<p id="writing-count" class="quiet" role="status"></p><div id="writing-results" class="research-list"></div><nav id="writing-pagination" class="pagination" aria-label="Application Requirement Pages"></nav><p class="quiet">Sources checked ${writingCheckedOn}. No essays, applications or recommendation requests are submitted by this research website.</p>`;
+    `<p class="notice">All ${programs.length} AMS listings are searchable here. Published writing guidance currently covers ${writingCoverage} listings, sometimes only one degree. Other requirements remain Not Verified. A public checklist is not proof that the application has no other questions. Check your exact degree, concentration and entry year.</p><div class="filters research-filters"><label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label><label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], writingFilters.degree)}</select></label><label>Research Coverage<select id="writing-status"><option value="">All Listings</option>${options(['Published Guidance', 'Not Verified'], writingFilters.status)}</select></label>${shortlistFilter}</div>${writingFilters.programId ? '<p><button type="button" id="writing-clear">Show All Programs</button></p>' : ''}<p id="writing-count" class="quiet" role="status"></p><div id="writing-results" class="research-list"></div><nav id="writing-pagination" class="pagination" aria-label="Application Requirement Pages"></nav><p class="quiet">Sources checked ${writingCheckedOn}. No essays, applications or recommendation requests are submitted by this research website.</p>`;
   drawWritingResults(view, saved);
 }
 function drawWritingResults(view, saved) {
@@ -69,7 +73,7 @@ function drawWritingResults(view, saved) {
     .filter(
       (p) =>
         (!writingFilters.programId || p.id === writingFilters.programId) &&
-        (!writingFilters.saved || Object.hasOwn(saved, p.id)) &&
+        (!saved || !writingFilters.saved || Object.hasOwn(saved, p.id)) &&
         (!writingFilters.degree || p.degrees.includes(writingFilters.degree)) &&
         (!writingFilters.status ||
           writingStatus(p, writingFilters.degree) === writingFilters.status) &&
@@ -91,16 +95,16 @@ function drawWritingResults(view, saved) {
   writingFilters.page = Math.min(writingFilters.page, pages);
   const start = (writingFilters.page - 1) * pageSize;
   view.querySelector('#writing-count').textContent =
-    `${list.length} matching AMS listings · Showing ${list.length ? start + 1 : 0}–${Math.min(start + pageSize, list.length)}. ${writingFilters.saved && !Object.keys(saved).length ? 'Sign in and save programs to use your shortlist.' : ''}`;
+    `${list.length} matching AMS listings · Showing ${list.length ? start + 1 : 0}–${Math.min(start + pageSize, list.length)}.`;
   view.querySelector('#writing-results').innerHTML = list.length
     ? list
         .slice(start, start + pageSize)
         .map(
           (p) =>
-            `<article class="panel" data-writing-program="${p.id}"><p class="eyebrow">AMS #${p.ams.amsId} · ${html(p.country)}</p><h3>${html(p.name)}</h3><p class="degree">${html(p.title)}</p><p class="quiet">Listed degrees: ${html(p.degrees.join(' / ') || 'Not Supplied')}</p>${writingSummary(p, writingFilters.degree)}<div class="actions"><button type="button" data-details="${p.id}">Program Details</button><button type="button" data-save="${p.id}" ${saved[p.id] ? 'disabled' : ''}>${saved[p.id] ? 'Saved ✓' : 'Save Program'}</button></div></article>`,
+            `<article class="panel" data-writing-program="${p.id}"><p class="eyebrow">AMS #${p.ams.amsId} · ${html(p.country)}</p><h3>${html(p.name)}</h3><p class="degree">${html(p.title)}</p><p class="quiet">Listed degrees: ${html(p.degrees.join(' / ') || 'Not Supplied')}</p>${writingSummary(p, writingFilters.degree)}<div class="actions"><button type="button" data-details="${p.id}">Program Details</button><button type="button" data-save="${p.id}" ${saved?.[p.id] ? 'disabled' : ''}>${saved?.[p.id] ? 'Saved ✓' : 'Save Program'}</button></div></article>`,
         )
         .join('')
-    : '<div class="empty"><h3>No Matching Programs</h3><p>Try broader filters or turn off Saved Programs Only.</p></div>';
+    : '<div class="empty"><h3>No Matching Programs</h3><p>Clear a filter or try a different search term.</p></div>';
   view.querySelector('#writing-pagination').innerHTML =
     `<button type="button" data-writing-page="${writingFilters.page - 1}" ${writingFilters.page === 1 ? 'disabled' : ''}>Previous Page</button><span>Page ${writingFilters.page} of ${pages}</span><button type="button" data-writing-page="${writingFilters.page + 1}" ${writingFilters.page === pages ? 'disabled' : ''}>Next Page</button>`;
 }
@@ -115,7 +119,7 @@ export function focusWritingProgram(id, degree = '') {
   });
 }
 // Event delegation survives pane redraws and retains search input focus while typing.
-export function handleResearchEvent(event, view, saved = {}) {
+export function handleResearchEvent(event, view, saved) {
   const id = event.target.id;
   if (id.startsWith('funding-')) {
     const key = id.slice(8);
