@@ -2,8 +2,7 @@
 
 ## December 16, 2026 · Typography and Research Areas
 
-- Alphabetized the five homepage research areas and added a browser check for their order and directory filters.
-
+- Expanded Browse by Research Area from five links to all 20 directory areas in alphabetical order. Both lists use the same catalog, with one Mathematics Education filter covering both capitalizations. Older links still work.
 - Matched Kate Stone Prep’s type pairing with Aspekta for headings and Figtree for body text, navigation, and forms. Kept the Greek gamma and Why Math formula in their original typeface.
 - Added both fonts and their licenses to the build so readers don’t need to connect to an external font service.
 - Balanced the home page heading and stacked directory filters on small phones. Checked font loading and layout at 320, 390, and 1440 pixels in Chromium and WebKit. All 46 browser tests and 31 planner tests passed.

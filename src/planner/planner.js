@@ -42,11 +42,26 @@ let account = null,
   dirty = false,
   saving = false;
 const compared = new Set(); // Public comparison choices do not expose any student's saved list.
-const researchAreas = [...new Set(programs.flatMap((program) => program.areas))].sort();
-const initialArea = new URLSearchParams(location.search).get('area');
+// The homepage and the directory share the same set of program areas.
+const researchAreas = [...new Set(programs.flatMap((program) => program.areas))].sort((a, b) =>
+  a.localeCompare(b, 'en'),
+);
+document.querySelector('#research-areas')?.replaceChildren(
+  ...researchAreas.map((area) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `?${new URLSearchParams({ area })}#directory`;
+    link.textContent = area;
+    item.append(link);
+    return item;
+  }),
+);
+
+// Keep older links working when a label changes capitalization.
+const initialArea = new URLSearchParams(location.search).get('area')?.toLowerCase();
 const filters = {
   query: '',
-  area: researchAreas.includes(initialArea) ? initialArea : '',
+  area: researchAreas.find((area) => area.toLowerCase() === initialArea) || '',
   region: '',
   degree: '',
   country: '',

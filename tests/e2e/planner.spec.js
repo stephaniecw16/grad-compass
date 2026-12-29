@@ -69,8 +69,14 @@ test('the mobile homepage links to a filtered directory and makes it easy to sta
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const areas = await page.locator('.hero-research a').allInnerTexts();
-  expect(areas).toContain('Analysis');
+  const directoryAreas = page.locator('#area option:not([value=""])');
+  await expect(directoryAreas.first()).toBeAttached();
+  const areas = await page.locator('.hero-research a').allTextContents();
+  expect(areas).toEqual(await directoryAreas.allTextContents());
+  expect(areas).toEqual(
+    expect.arrayContaining(['Analysis', 'Mathematics Education', 'Probability']),
+  );
+  expect(new Set(areas.map((area) => area.toLowerCase())).size).toBe(areas.length);
   expect(areas).toEqual([...areas].sort((a, b) => a.localeCompare(b, 'en')));
   for (const area of areas) {
     await page.getByRole('link', { name: area, exact: true }).click();

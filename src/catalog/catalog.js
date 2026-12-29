@@ -131,6 +131,7 @@ const areaLabels = {
   'Discrete Math/Combinatorics/Logic/Computer Science': 'Discrete Math, Logic and Computer Science',
   'Biostatistics/Statistics': 'Statistics and Biostatistics',
   'Applied mathematics': 'Applied Mathematics',
+  'Mathematics education': 'Mathematics Education',
   'Numerical Analysis/Approximations': 'Numerical Analysis',
   'Linear, Non-linear Optimization/Control': 'Optimization and Control',
   'Differential, Integral, Difference Equations': 'Differential Equations',
