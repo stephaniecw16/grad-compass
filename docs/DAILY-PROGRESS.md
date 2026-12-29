@@ -1,5 +1,12 @@
 # Daily Progress
 
+## December 7, 2026 · Reviewed Application Listings and Chart Motion
+
+- Added a short fill effect to the Why Math salary and wage bars. The bars reach their published values when scrolled into view, with full-length bars shown immediately when reduced motion is enabled.
+- Added public requirements for 55 more AMS listings after checking follow-up university sources. Application Requirements now shows 133 listings with public guidance. The complete catalog and Program Directory retain all 742 records.
+- No applicant accounts were created. Questions behind applicant login or payment remain unverified. The research inventory records verified degree-by-degree sources and outstanding listings.
+- Passed 38 Chromium and WebKit browser cases and 28 planner checks, plus the source, format, lint, type and build checks.
+
 ## December 7, 2026 · Application Research and Why Math Navigation
 
 - Screened 1,423 public admissions and university URLs associated with 543 AMS listings. Added verified guidance for 29 more listings, bringing public coverage to 78 of 742. Recorded degree-specific requirements, materials, statement limits and published supplemental questions.

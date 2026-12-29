@@ -8,7 +8,6 @@ import {
 } from '../catalog/fellowships.js';
 import {
   writingFor,
-  writingStatus,
   writingResearch,
   writingInvestigations,
   writingCheckedOn,
@@ -16,14 +15,18 @@ import {
 import { html, sourceLink } from './markup.js';
 
 const fundingFilters = { query: '', field: '', stage: '', location: '' };
-const writingFilters = { query: '', degree: '', status: '', saved: false, page: 1, programId: '' };
+const writingFilters = { query: '', degree: '', saved: false, page: 1, programId: '' };
 const pageSize = 12;
 const options = (values, selected) =>
   values.map((v) => `<option ${v === selected ? 'selected' : ''}>${html(v)}</option>`).join('');
 const heading = (title, description) =>
   `<div class="view-heading"><div><h2>${title}</h2><p>${description}</p></div></div>`;
 const bullets = (items) => `<ul>${items.map((i) => `<li>${html(i)}</li>`).join('')}</ul>`;
-export const writingCoverage = new Set(writingResearch.flatMap((r) => r.programIds)).size;
+const programsWithGuidance = new Set(writingResearch.flatMap((entry) => entry.programIds));
+const researchedPrograms = programs.filter((program) => programsWithGuidance.has(program.id));
+const researchedDegrees = ['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'].filter(
+  (degree) => writingResearch.some((entry) => entry.degrees.includes(degree)),
+);
 
 export function fundingCard(f) {
   return `<article class="panel funding-card" data-fellowship="${f.id}"><p class="eyebrow">${html(f.sponsor)}</p><h3>${html(f.name)}</h3><div class="tags">${f.fields.map((field) => `<span>${html(field)}</span>`).join('')}</div><p class="quiet">${html(f.location)} · ${html(f.cycle)}</p><div class="research-columns"><section><h4>Who Can Apply</h4>${bullets(f.eligibility)}<p><strong>Support:</strong> ${html(f.award)}</p></section><section><h4>What to Prepare</h4>${bullets(f.requirements)}</section></div><section class="research-dates"><h4>Dates and Application Route</h4>${f.deadlines.map((d) => `<p><span class="evidence-badge ${deadlineState(d.date) === 'Deadline Passed' ? 'unverified' : 'university'}">${deadlineState(d.date)}</span> <strong>${html(d.date)}</strong> · ${html(d.label)}</p>`).join('')}<p>${html(f.timing)}</p></section><p class="quiet">Official sources checked ${fundingCheckedOn}. Summaries are not an eligibility determination.</p><div class="actions">${f.sources.map(([label, url]) => sourceLink(url, label)).join('')}</div></article>`;
@@ -90,47 +93,59 @@ export function drawWriting(view, saved) {
       'Application Requirements',
       'Find required materials, statement guidance and published supplemental questions.',
     ) +
-    `<p class="notice">Browse all ${programs.length} AMS listings. ${writingCoverage} have verified public guidance for at least one degree. Check the university’s application for questions it only shows after sign-in, and confirm the requirements for your degree and entry year.</p><div class="filters research-filters"><label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label><label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], writingFilters.degree)}</select></label><label>Research Coverage<select id="writing-status"><option value="">All Listings</option>${options(['Published Guidance', 'Not Verified'], writingFilters.status)}</select></label>${shortlistFilter}</div>${writingFilters.programId ? '<p><button type="button" id="writing-clear">Show All Programs</button></p>' : ''}<p id="writing-count" class="quiet" role="status"></p><div id="writing-results" class="research-list"></div><nav id="writing-pagination" class="pagination" aria-label="Application Requirement Pages"></nav><p class="quiet">Most recent source check ${writingCheckedOn}.</p>`;
+    `<p class="notice">${researchedPrograms.length} of ${programs.length} AMS listings have verified public guidance for at least one degree. Confirm your degree and entry year in the university’s application. <a href="#directory">Browse the full Program Directory</a>.</p><div class="filters research-filters"><label>Search Application Requirements<input id="writing-query" type="search" value="${html(writingFilters.query)}" placeholder="School, department, or prompt topic"></label><label>Degree to Research<select id="writing-degree"><option value="">All Degree Types</option>${options(researchedDegrees, writingFilters.degree)}</select></label>${shortlistFilter}</div>${writingFilters.programId ? '<p><button type="button" id="writing-clear">Show All Programs</button></p>' : ''}<p id="writing-count" class="quiet" role="status"></p><div id="writing-results" class="research-list"></div><nav id="writing-pagination" class="pagination" aria-label="Application Requirement Pages"></nav><p class="quiet">Most recent source check ${writingCheckedOn}.</p>`;
   drawWritingResults(view, saved);
 }
 function drawWritingResults(view, saved) {
   const term = writingFilters.query.trim().toLowerCase();
-  const list = programs
+  const list = researchedPrograms
     .filter(
-      (p) =>
-        (!writingFilters.programId || p.id === writingFilters.programId) &&
-        (!saved || !writingFilters.saved || Object.hasOwn(saved, p.id)) &&
-        (!writingFilters.degree || p.degrees.includes(writingFilters.degree)) &&
-        (!writingFilters.status ||
-          writingStatus(p, writingFilters.degree) === writingFilters.status) &&
+      (program) =>
+        (!writingFilters.programId || program.id === writingFilters.programId) &&
+        (!saved || !writingFilters.saved || Object.hasOwn(saved, program.id)),
+    )
+    .map((program) => ({ program, entries: writingFor(program, writingFilters.degree) }))
+    .filter(
+      ({ program, entries }) =>
+        entries.length &&
         (!term ||
           [
-            p.name,
-            p.title,
-            p.city,
-            ...writingFor(p, writingFilters.degree).flatMap((e) =>
-              [...e.statements, ...e.supplementals].flatMap((item) => [item.title, item.summary]),
-            ),
+            program.name,
+            program.title,
+            program.city,
+            ...entries.flatMap((entry) => [
+              ...(entry.materials || []),
+              ...[...entry.statements, ...entry.supplementals].flatMap((item) => [
+                item.title,
+                item.summary,
+              ]),
+            ]),
           ]
             .join(' ')
             .toLowerCase()
             .includes(term)),
     )
-    .sort((a, b) => a.name.localeCompare(b.name) || a.title.localeCompare(b.title));
+    .sort(
+      (a, b) =>
+        a.program.name.localeCompare(b.program.name) ||
+        a.program.title.localeCompare(b.program.title),
+    );
   const pages = Math.max(1, Math.ceil(list.length / pageSize));
   writingFilters.page = Math.min(writingFilters.page, pages);
   const start = (writingFilters.page - 1) * pageSize;
   view.querySelector('#writing-count').textContent =
-    `${list.length} matching AMS listings · Showing ${list.length ? start + 1 : 0}–${Math.min(start + pageSize, list.length)}.`;
+    `${list.length} matching listings with verified guidance · Showing ${list.length ? start + 1 : 0}–${Math.min(start + pageSize, list.length)}.`;
   view.querySelector('#writing-results').innerHTML = list.length
     ? list
         .slice(start, start + pageSize)
-        .map(
-          (p) =>
-            `<article class="panel" data-writing-program="${p.id}"><p class="eyebrow">AMS #${p.ams.amsId} · ${html(p.country)}</p><h3>${html(p.name)}</h3><p class="degree">${html(p.title)}</p><p class="quiet">Listed degrees: ${html(p.degrees.join(' / ') || 'Not Supplied')}</p>${writingSummary(p, writingFilters.degree)}<div class="actions"><button type="button" data-details="${p.id}">Program Details</button><button type="button" data-save="${p.id}" ${saved?.[p.id] ? 'disabled' : ''}>${saved?.[p.id] ? 'Saved ✓' : 'Save Program'}</button></div></article>`,
-        )
+        .map(({ program, entries }) => {
+          const degrees =
+            writingFilters.degree ||
+            [...new Set(entries.flatMap((entry) => entry.degrees))].join(' / ');
+          return `<article class="panel" data-writing-program="${program.id}"><p class="eyebrow">AMS #${program.ams.amsId} · ${html(program.country)}</p><h3>${html(program.name)}</h3><p class="degree">${html(program.title)}</p><p class="quiet">Degrees with public guidance: ${html(degrees)}</p>${writingSummary(program, writingFilters.degree)}<div class="actions"><button type="button" data-details="${program.id}">Program Details</button><button type="button" data-save="${program.id}" ${saved?.[program.id] ? 'disabled' : ''}>${saved?.[program.id] ? 'Saved ✓' : 'Save Program'}</button></div></article>`;
+        })
         .join('')
-    : '<div class="empty"><h3>No Matching Programs</h3><p>Clear a filter or try a different search term.</p></div>';
+    : '<div class="empty"><h3>No Matching Programs</h3><p>Try a different search or find the program in the <a href="#directory">Program Directory</a>.</p></div>';
   view.querySelector('#writing-pagination').innerHTML =
     `<button type="button" data-writing-page="${writingFilters.page - 1}" ${writingFilters.page === 1 ? 'disabled' : ''}>Previous Page</button><span>Page ${writingFilters.page} of ${pages}</span><button type="button" data-writing-page="${writingFilters.page + 1}" ${writingFilters.page === pages ? 'disabled' : ''}>Next Page</button>`;
 }
@@ -139,7 +154,6 @@ export function focusWritingProgram(id, degree = '') {
     programId: id,
     query: '',
     degree,
-    status: '',
     saved: false,
     page: 1,
   });

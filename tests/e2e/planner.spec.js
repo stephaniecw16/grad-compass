@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { writingResearch } from '../../src/catalog/application-writing.js';
 
 test.beforeEach(async ({ context, page }) => {
   await context.route('**/*', async (route) => {
@@ -195,14 +196,16 @@ test('funding tab exposes official eligibility, checklists, and closed-cycle dat
   await expect(page.getByRole('heading', { name: 'No Matching Funding' })).toBeVisible();
 });
 
-test('writing requirements show scoped prompts, unknowns, and saved-program navigation', async ({
+test('writing requirements show only researched degrees and support saved-program navigation', async ({
   page,
 }) => {
   await page.goto('/#requirements');
-  await expect(page.locator('#writing-count')).toContainText('742 matching');
+  const researchedCount = new Set(writingResearch.flatMap((entry) => entry.programIds)).size;
+  await expect(page.locator('#writing-count')).toContainText(
+    `${researchedCount} matching listings`,
+  );
   await expect(page.getByLabel('Saved Programs Only')).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search Application Requirements' }).fill('Stanford');
-  await page.getByLabel('Research Coverage').selectOption('Published Guidance');
   await expect(page.locator('#writing-results')).toContainText('1–2 paragraphs');
   await page.getByLabel('Degree to Research').selectOption('Masters');
   await expect(page.getByRole('heading', { name: 'No Matching Programs' })).toBeVisible();
@@ -211,7 +214,12 @@ test('writing requirements show scoped prompts, unknowns, and saved-program navi
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
   await page.locator('[data-save="brown-math"]').click();
   await expect(page.locator('#toast')).toContainText('Program Saved');
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Baker College of Muskegon');
+  await page.locator('[data-save="ams-33"]').click();
+  await expect(page.locator('[data-save="ams-33"]')).toBeDisabled();
   await openProfilePage(page, 'Saved Programs');
+  await expect(page.locator('#plan-ams-33')).toBeVisible();
+  await expect(page.locator('#plan-ams-33 [data-writing]')).toHaveCount(0);
   await page.getByRole('button', { name: 'View Statements and Questions' }).click();
   await expect(page.locator('#writing-results')).toContainText('Mathematical Idea Video');
   await expect(page.locator('[data-writing-program]')).toHaveCount(1);
@@ -219,8 +227,13 @@ test('writing requirements show scoped prompts, unknowns, and saved-program navi
   await page.getByLabel('Saved Programs Only').check();
   await expect(page.locator('[data-writing-program]')).toHaveCount(1);
   await page.reload();
-  await page.getByRole('searchbox', { name: 'Search Application Requirements' }).fill('Baylor');
-  await expect(page.locator('#writing-results')).toContainText('Not Verified');
+  await page
+    .getByRole('searchbox', { name: 'Search Application Requirements' })
+    .fill('Baker College of Muskegon');
+  await expect(page.locator('[data-writing-program]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Program Directory', exact: true }).last().click();
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Baker College of Muskegon');
+  await expect(page.locator('[data-details="ams-33"]')).toBeVisible();
 });
 
 test('account entry offers guest comparison even when online account access is unavailable', async ({
@@ -374,6 +387,21 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   ).toBeVisible();
   await expect(page.locator('.tabs a[href="#why-math"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.outcomes canvas')).toHaveCount(0);
+  for (const selector of ['.salary-track .outcome-chart-bar', '.wage-track .outcome-chart-bar']) {
+    const bar = page.locator(selector).first();
+    await bar.evaluate((element) => {
+      element.addEventListener(
+        'animationstart',
+        (event) => {
+          element.dataset.startedAnimation = event.animationName;
+        },
+        { once: true },
+      );
+    });
+    await bar.scrollIntoViewIfNeeded();
+    await expect(bar).toHaveAttribute('data-started-animation', 'outcome-bar-fill');
+    await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  }
   const degreeTitle = page.locator('#outcome-degree .outcome-section-heading');
   await expect(degreeTitle).toHaveCSS('animation-name', 'none');
   await degreeTitle.evaluate((heading) => {
@@ -464,6 +492,10 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
   );
   await expect(page.locator('#outcome-evidence .outcome-section-heading')).toHaveCSS(
     'animation-name',
+    'none',
+  );
+  await expect(page.locator('.salary-track .outcome-chart-bar').first()).toHaveCSS(
+    'transform',
     'none',
   );
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);

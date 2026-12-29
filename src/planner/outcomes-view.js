@@ -12,7 +12,7 @@ import {
 import { careerProfiles } from './why-math/career-profiles.js';
 
 let selectedArea = 'All Paths';
-let textObserver;
+let motionObserver;
 let sectionTracking;
 const dollars = (amount) => '$' + amount.toLocaleString('en-US');
 const cite = (...keys) =>
@@ -37,7 +37,7 @@ function salaryChart() {
           (row) => `<div class="salary-group">
         <h5>${html(row.sector)}</h5>
         <div class="salary-track">
-          <div class="salary-bar math-bar" style="width:${row.math / 2000}%" aria-hidden="true"></div>
+          <div class="salary-bar math-bar outcome-chart-bar" style="width:${row.math / 2000}%" aria-hidden="true"></div>
           <span>${dollars(row.math)}</span>
         </div>
       </div>`,
@@ -105,7 +105,7 @@ function occupationChart() {
 <strong>${dollars(r.median)}</strong>
 </div>
 <div class="wage-track">
-<span style="width:${r.median / 1500}%" aria-hidden="true">
+<span class="outcome-chart-bar" style="width:${r.median / 1500}%" aria-hidden="true">
 </span>
 </div>
 <p>${sourceLink(outcomeSources[r.source].url, 'BLS Source and Entry Requirements')}</p>
@@ -295,8 +295,8 @@ function sourcesSection() {
 }
 
 export function stopOutcomesMotion() {
-  textObserver?.disconnect();
-  textObserver = undefined;
+  motionObserver?.disconnect();
+  motionObserver = undefined;
   sectionTracking?.abort();
   sectionTracking = undefined;
 }
@@ -348,26 +348,30 @@ function trackVisibleSection(view) {
   measureNavigation();
 }
 
-function observeOutcomeText(view) {
+function observeOutcomeMotion(view) {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches)
     return;
+  view.querySelector('.outcomes').classList.add('outcome-motion');
 
-  // Text stays readable before the animation and each heading moves only once per visit.
+  // Keep text and values visible. Each effect runs only once per page visit.
   const visibleFraction = 0.35;
-  textObserver = new IntersectionObserver(
+  motionObserver = new IntersectionObserver(
     (entries, observer) => {
       for (const entry of entries) {
         if (entry.intersectionRatio < visibleFraction) continue;
-        entry.target.classList.add('outcome-text-lift');
+        const effect = entry.target.classList.contains('outcome-chart-bar')
+          ? 'outcome-bar-fill'
+          : 'outcome-text-lift';
+        entry.target.classList.add(effect);
         observer.unobserve(entry.target);
       }
     },
     { threshold: visibleFraction, rootMargin: '0px 0px -12% 0px' },
   );
-  const text = view.querySelectorAll(
-    '.outcome-section-heading, .outcome-profile h4, .outcome-duration-median',
+  const animatedElements = view.querySelectorAll(
+    '.outcome-section-heading, .outcome-profile h4, .outcome-duration-median, .outcome-chart-bar',
   );
-  text.forEach((element) => textObserver.observe(element));
+  animatedElements.forEach((element) => motionObserver.observe(element));
 }
 
 /** A public learning pane. It never reads or writes a student's planning record. */
@@ -375,7 +379,7 @@ export function drawOutcomes(view) {
   view.innerHTML = `${mathSubnavigation('outcomes')}<div class="outcomes">${heroSection()}${jumpNavigation()}${careerProfiles(outcomeSources.siam.url)}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
   drawPaths(view);
   trackVisibleSection(view);
-  observeOutcomeText(view);
+  observeOutcomeMotion(view);
 }
 
 // Delegated controls preserve the current page, keyboard focus and account data.

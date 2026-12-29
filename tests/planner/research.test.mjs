@@ -71,6 +71,10 @@ test('public application checklists preserve degree-specific limits, materials, 
   assert.match(writingSummary(program('brown-math')), /Brown Application Explorer/);
   assert.match(writingSummary(program('ams-1074')), /Application Checklist/);
   assert.match(writingSummary(program('baylor')), /Admissions Link from AMS/);
+  assert.match(writingSummary(program('ams-1065'), 'Doctoral'), /Fewer than 200 words per answer/);
+  assert.equal(writingFor(program('ams-1065'), 'Certificate').length, 0);
+  assert.match(writingSummary(program('ams-613')), /after the application fee is paid/);
+  assert.match(writingFor(program('ams-421'), 'Masters')[0].source, /^https:\/\/statistics\.northwestern\.edu\//);
 });
 test('external research text is escaped before rendering',()=>{
   const f={...fellowships[0],name:'<img src=x onerror=alert(1)>',requirements:['<script>test</script>']};
