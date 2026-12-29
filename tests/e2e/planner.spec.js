@@ -69,9 +69,15 @@ test('the mobile homepage links to a filtered directory and makes it easy to sta
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Analysis', exact: true }).click();
-  await expect(page.getByLabel('Research Area')).toHaveValue('Analysis');
-  await expect(page.locator('#result-count')).toContainText(/showing/i);
+  const areas = await page.locator('.hero-research a').allInnerTexts();
+  expect(areas).toContain('Analysis');
+  expect(areas).toEqual([...areas].sort((a, b) => a.localeCompare(b, 'en')));
+  for (const area of areas) {
+    await page.getByRole('link', { name: area, exact: true }).click();
+    await expect(page.getByLabel('Research Area')).toHaveValue(area);
+    await expect(page.locator('#result-count')).toContainText(/showing/i);
+    if (area !== areas.at(-1)) await page.goBack();
+  }
   await page.getByRole('button', { name: 'Clear Filters', exact: true }).click();
   await expect(page.getByLabel('Search Programs')).toBeFocused();
   await expect(page.getByLabel('Research Area')).toBeHidden();

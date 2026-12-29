@@ -1,6 +1,8 @@
 # Daily Progress
 
-## December 16, 2026 · Typography
+## December 16, 2026 · Typography and Research Areas
+
+- Alphabetized the five homepage research areas and added a browser check for their order and directory filters.
 
 - Matched Kate Stone Prep’s type pairing with Aspekta for headings and Figtree for body text, navigation, and forms. Kept the Greek gamma and Why Math formula in their original typeface.
 - Added both fonts and their licenses to the build so readers don’t need to connect to an external font service.
