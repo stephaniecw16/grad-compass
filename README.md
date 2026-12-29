@@ -2,7 +2,7 @@
 
 **[Open Grad Compass — Full AMS Directory Preview](https://grad-compass.vercel.app/)**
 
-742 AMS Listings · 1,295 Advertised Degree Options
+477 Universities and Colleges · 703 Program Entries
 
 Grad Compass is the student research and planning offshoot of GradApp.
 
@@ -14,11 +14,11 @@ The preview is protected and may require Vercel sign-in. Choose **Try the Studen
 
 ## What It Includes
 
-- All 742 AMS listings in the US and Canada: mathematics and related subjects, including master’s, doctoral, bridge/postbaccalaureate and certificate routes. Citations and field-level source dates remain visible.
+- One card per university or college campus, with separate options to save and compare each program. The directory includes mathematics and related subjects across master’s, doctoral, bridge/postbaccalaureate, and certificate routes.
 - Search, pagination, research-area/region, country, degree and contact-coverage filters; 30 source-scoped comparison fields, including fees, fee waivers, GRE policies, funding, teaching, program size, first-year enrollment and reported tuition/stipends.
 - Department website links for **556 listings**, separate admissions URLs for 455, and usable email/phone contacts for 475. University-published professional emails were independently reviewed for **242 listings**, including **171 with department/program contacts**. Central graduate-school and college offices are labeled separately. Program Details and comparison cells link directly to each source.
 - A separate **Scholarships and Fellowships** tab with eight officially sourced opportunities relevant to math, applied math, statistics, data science and CS: NSF GRFP, DOE CSGF, Hertz, NDSEG, PD Soros, Google PhD, CGRS M and CGRS D. Includes eligibility, materials, nomination routes, deadlines and source dates.
-- The **Application Requirements** tab shows 133 listings with degree-specific checklists, statements, published limits, and supplemental questions. It also includes a **Scholarships and Fellowships** section with eligibility, deadlines, and sponsor links. All 742 AMS listings remain available in the Program Directory.
+- The **Application Requirements** tab shows 133 listings with degree-specific checklists, statements, published limits, and supplemental questions. It also includes a **Scholarships and Fellowships** section with eligibility, deadlines, and sponsor links.
 - A public **Why Math?** tab with three photographed career stories, six career paths and guidance on choosing a degree. It shows median PhD duration and salary data, with NCSES and BLS sources, population and year labels, and a downloadable CSV. The manuscript quotation and **Resources and Community** subtab introduce first-generation navigation, mentoring and conferences. [Research and methods](docs/MATH-OUTCOMES-RESEARCH.md).
 - Student account creation and sign-in. After signing in, open **My Profile** to edit your profile, view **Saved Programs**, or check **Deadlines**. Hover, click, tap, or press Enter to open the menu. The **Saved Programs Only** filter in Application Requirements also requires sign-in.
 - Degree-specific confirmed deadlines, labeled personal planning dates, a sorted timeline, and calendar downloads. A doctoral deadline never silently becomes a master’s deadline.
@@ -26,7 +26,7 @@ The preview is protected and may require Vercel sign-in. Choose **Try the Studen
 
 Students apply through each university's official website. This repository contains no application submission, faculty review, department administration, private transcript uploads, or recommendation-letter collection.
 
-All AMS listing tables were checked **November 23, 2026**. They include department-reported counts, subjects, degree options and raw GRE policies. These are labeled **AMS Reported**, not independently university-verified. Separate AMS IDs are retained even when labels duplicate; incomplete entries are not silently dropped.
+All 742 AMS source records were checked **November 23, 2026**. They include department-reported counts, subjects, degree options, and raw GRE policies. The catalog retains the source IDs, field evidence, and saved plans for the 39 repeat entries removed from the directory.
 
 **Individual university-source fields now exist for 308 listings; complete independent verification of every field is not finished.** Retained academic/admissions research covers 90 listings, including the original 25; newly reviewed contacts and department links expand individual-field coverage without verifying all other admissions facts. The other fields are explicitly labeled **Not Verified**. Fresh primary-source checks cover additional fees, waivers, GRE statements and confirmed cycle dates. Original research retains its November 6–13 dates. [The complete field inventory](docs/AMS-VERIFICATION.md) shows coverage for every listing and field.
 

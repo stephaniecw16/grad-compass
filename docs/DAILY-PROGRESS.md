@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Program Directory Deduplication
+
+- Grouped 703 program entries under 477 university and college cards. Removed 39 repeat directory entries and kept all 742 AMS records for citations, research, and saved plans.
+- Reviewed ambiguous names against official department pages. Kept separate programs for Boise State Computing and Mathematics and for Youngstown State Data Science and Mathematics. Kept College Park, Baltimore County, and Eastern Shore as separate University of Maryland campuses.
+- Passed 42 Chromium and WebKit browser cases and 29 planner checks. The browser checks include a saved plan created under a removed directory entry.
+
 ## December 7, 2026 · Application Checklists and Funding
 
 - Reorganized application requirements into degree-specific lists for materials, statements, and supplemental questions. Known limits and official instructions appear beside the requirements. Research status notes stay in the research inventory.

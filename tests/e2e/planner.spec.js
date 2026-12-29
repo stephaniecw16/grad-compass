@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { writingResearch } from '../../src/catalog/application-writing.js';
+import { directorySchools } from '../../src/catalog/directory.js';
 
 test.beforeEach(async ({ context, page }) => {
   await context.route('**/*', async (route) => {
@@ -33,7 +34,8 @@ test('visitors research all AMS programs and compare evidence without signing in
   await expect(page.getByRole('heading', { name: /Find the Math Program/ })).toBeVisible();
   await expect(page.locator('#results')).not.toContainText('Example Test University');
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
-  await expect(page.locator('#results .card')).toHaveCount(4);
+  await expect(page.locator('#results .card')).toHaveCount(1);
+  await expect(page.locator('#results')).toContainText('Applied Mathematics ScM');
   await page.locator('[data-compare="brown-math"]').check();
   await page.locator('[data-compare="brown-applied"]').check();
   await page.getByRole('link', { name: /Compare Schools/ }).click();
@@ -155,9 +157,10 @@ test('the complete AMS catalog supports pagination, Canadian and degree filters,
   page,
 }) => {
   await page.goto('/#directory');
-  await expect(page.locator('#result-count')).toContainText('742 of 742');
+  const total = directorySchools.length;
+  await expect(page.locator('#result-count')).toContainText(`${total} of ${total} schools`);
   await page.getByRole('button', { name: 'Next Page', exact: true }).click();
-  await expect(page.locator('#pagination')).toContainText('Page 2 of 31');
+  await expect(page.locator('#pagination')).toContainText(`Page 2 of ${Math.ceil(total / 24)}`);
   await page.getByLabel('Country', { exact: true }).selectOption('Canada');
   await page.getByLabel('Degree Type', { exact: true }).selectOption('Masters');
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Acadia');
@@ -171,7 +174,40 @@ test('the complete AMS catalog supports pagination, Canadian and degree filters,
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Youngstown');
   await page.getByLabel('Country', { exact: true }).selectOption('');
   await page.getByLabel('Degree Type', { exact: true }).selectOption('');
-  await expect(page.locator('#results .card')).toHaveCount(2);
+  await expect(page.locator('#results .card')).toHaveCount(1);
+  await expect(page.locator('#results [data-program]')).toHaveCount(2);
+  await expect(page.locator('#results')).toContainText('Data Science and Statistics');
+});
+
+test('a removed directory duplicate keeps its saved plan and source link', async ({ page }) => {
+  await signup(page, 'older-shortlist@example.invalid', 'Fictional Returning Student');
+  await page.getByRole('link', { name: 'Program Directory', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('CUNY Queens College');
+  await expect(page.locator('#results [data-program]')).toHaveCount(1);
+  await page.locator('[data-save="ams-8580"]').click();
+  await expect(page.locator('[data-save="ams-8580"]')).toBeDisabled();
+  // Represent a plan made before the duplicate was removed from the directory.
+  await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((id) =>
+      id.startsWith('gradapp.student-planner.v1.'),
+    );
+    const plan = JSON.parse(localStorage.getItem(key));
+    plan.saved['ams-8582'] = { ...plan.saved['ams-8580'], notes: 'Older Queens College notes' };
+    delete plan.saved['ams-8580'];
+    localStorage.setItem(key, JSON.stringify(plan));
+  });
+  await page.reload();
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('CUNY Queens College');
+  await expect(page.locator('[data-save="ams-8580"]')).toBeDisabled();
+  await page.locator('[data-details="ams-8580"]').click();
+  await expect(
+    page.getByRole('dialog').getByRole('link', { name: 'AMS Listing 8582' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Close Details' }).click();
+  await openProfilePage(page, 'Saved Programs');
+  await expect(page.locator('#plan-ams-8582').getByLabel('Research Notes')).toHaveValue(
+    'Older Queens College notes',
+  );
 });
 
 test('funding tab exposes official eligibility, checklists, and closed-cycle dates', async ({
@@ -390,13 +426,16 @@ test('empty searches, three-school comparisons and removing saved programs work'
   await page
     .getByRole('searchbox', { name: 'Search Programs' })
     .fill('No matching fictional program 123456');
-  await expect(page.locator('#result-count')).toContainText('0 of 742');
+  await expect(page.locator('#result-count')).toContainText(
+    `0 of ${directorySchools.length} schools`,
+  );
   await expect(page.locator('#results .card')).toHaveCount(0);
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
-  for (const id of ['brown-math', 'brown-applied']) {
-    await page.locator('[data-compare="' + id + '"]').check();
-  }
-  await page.locator('[data-compare]').nth(2).check();
+  await page.locator('[data-compare="brown-math"]').check();
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Cornell');
+  await page.locator('[data-compare="cornell-math"]').check();
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Harvard');
+  await page.locator('[data-compare="ams-8646"]').check();
   await page.getByRole('link', { name: /Compare Schools/ }).click();
   await expect(page.getByRole('table').locator('thead th')).toHaveCount(4);
   await page.getByRole('button', { name: 'Remove from Comparison' }).first().click();

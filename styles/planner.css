@@ -306,26 +306,31 @@ input[type='checkbox'] {
   justify-content: space-between;
   align-items: center;
 }
-.monogram {
-  height: 42px;
-  min-width: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--soft);
-  border-radius: 11px;
-  font:
-    1rem Georgia,
-    serif;
+.university-card h3 {
+  margin: 0 0 0.35rem;
+}
+.university-program {
+  border-top: 1px solid var(--line);
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+}
+.university-program h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+.university-program p {
+  margin: 0.4rem 0;
+}
+.university-program .tags {
+  margin: 0.65rem 0;
+}
+.university-program .check {
+  margin: 0;
 }
 .card .location {
   font-size: 0.85rem;
   color: var(--muted);
   margin: 0.4rem 0;
-}
-.card .degree {
-  font-size: 0.85rem;
-  margin: 0;
 }
 .tags {
   display: flex;
@@ -340,9 +345,6 @@ input[type='checkbox'] {
   font-size: 0.73rem;
 }
 .card .deadline {
-  border-top: 1px solid var(--line);
-  padding-top: 1rem;
-  margin-top: auto;
   font-size: 0.86rem;
 }
 .card .actions {
@@ -352,9 +354,6 @@ input[type='checkbox'] {
 .card .actions button {
   font-size: 0.82rem;
   padding: 0.55rem 0.65rem;
-}
-.card.saved {
-  border-left: 3px solid #78917a;
 }
 .notice {
   background: #f0f3e9;

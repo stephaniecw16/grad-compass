@@ -17,6 +17,7 @@
   "src/catalog/department-link-checks.js",
   "src/catalog/department-research.js",
   "src/catalog/department-websites.js",
+  "src/catalog/directory.js",
   "src/catalog/evidence.js",
   "src/catalog/fellowships.js",
   "src/catalog/gre-policies.js",

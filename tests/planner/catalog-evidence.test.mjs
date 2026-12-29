@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { programs, degreeTrackCount, curatedAmsIds } from '../../src/catalog/catalog.js';
+import { directorySchools, duplicateProgramIds } from '../../src/catalog/directory.js';
 import { amsListings } from '../../src/catalog/ams-data.js';
 import { fieldEvidence, fieldLabels } from '../../src/catalog/evidence.js';
 import { effectiveDeadline, normalizePlan } from '../../src/planner/plan-model.js';
@@ -18,6 +19,30 @@ test('all 742 AMS IDs and all 1295 degree tracks are preserved, including duplic
   for (const id of Object.keys(curatedAmsIds))
     assert.equal(programs.filter((p) => p.id === id).length, 1);
   assert.equal(programs.filter((p) => p.name === 'Brown University').length, 4);
+});
+test('directory groups universities and hides repeat program records without dropping distinct degrees', () => {
+  const directoryPrograms = directorySchools.flatMap((school) => school.programs);
+  const allSources = directoryPrograms.flatMap(({ program, duplicates }) => [program, ...duplicates]);
+  assert.equal(allSources.length, programs.length);
+  assert.equal(new Set(allSources.map((p) => p.id)).size, programs.length);
+  assert.equal(directoryPrograms.length + Object.keys(duplicateProgramIds).length, programs.length);
+  for (const { program, duplicates } of directoryPrograms) {
+    for (const duplicate of duplicates) {
+      assert.equal(duplicateProgramIds[duplicate.id], program.id);
+      assert.ok(duplicate.degrees.every((degree) => program.degrees.includes(degree)));
+    }
+  }
+  const findSchool = (name) => directorySchools.find((school) => school.name === name);
+  assert.deepEqual(findSchool('Stanford University').programs.map(({ program }) => program.id).sort(),
+    ['ams-529', 'ams-6270', 'ams-8485']);
+  assert.equal(findSchool('CUNY Queens College').programs.length, 1);
+  assert.equal(findSchool('Youngstown State University').programs.length, 2);
+  assert.equal(findSchool('Johns Hopkins University').programs.length, 4);
+  assert.equal(findSchool('Johns Hopkins University, Baltimore'), undefined);
+  assert.deepEqual(findSchool('Boise State University').programs.map(({ program }) => program.id).sort(),
+    ['ams-8554', 'boise']);
+  assert.ok(findSchool('University of Maryland, College Park'));
+  assert.ok(findSchool('University of Maryland Eastern Shore'));
 });
 test('every comparison field has source-scoped evidence or an explicit unknown', () => {
   for (const p of programs)

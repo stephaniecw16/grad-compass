@@ -4,7 +4,7 @@ import { amsListings, amsCheckedOn } from './ams-data.js';
 import { universityChecks } from './university-checks.js';
 
 // Explicit reviewed links preserve saved IDs for the original 25 doctoral programs.
-// Other AMS IDs remain separate, even when institution/department labels duplicate.
+// Keep all source records available for existing plans and research.
 export const curatedAmsIds = {
   auburn: '28',
   baylor: '2648',
@@ -127,12 +127,7 @@ const areaLabels = {
   'Linear, Non-linear Optimization/Control': 'Optimization and Control',
   'Differential, Integral, Difference Equations': 'Differential Equations',
 };
-const duplicateCounts = new Map();
-for (const p of amsListings) {
-  const key = (p.institution + '|' + p.department).toLowerCase();
-  duplicateCounts.set(key, (duplicateCounts.get(key) || 0) + 1);
-}
-export const programs = amsListings.map((ams, index) => {
+export const programs = amsListings.map((ams) => {
   const old = curated.get(ams.amsId);
   const areas = [...new Set(ams.tracks.flatMap((track) => track.areas))];
   const name = old?.name || ams.institution;
@@ -187,22 +182,12 @@ export const programs = amsListings.map((ams, index) => {
       old?.sources[0]?.[1] ||
       ams.website ||
       null,
-    initials: name
-      .split(/\s+/)
-      .filter((w) => !['of', 'University', 'College', 'the'].includes(w))
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join(''),
-    color: ['sage', 'blue', 'rose', 'sand', 'lavender', 'mint'][index % 6],
     curatedPhD: !!old,
     ams: {
       ...ams,
       previousAmsId: previousAmsIds[ams.amsId] || null,
-      duplicateGroup:
-        duplicateCounts.get((ams.institution + '|' + ams.department).toLowerCase()) > 1,
     },
   };
 });
 export { amsCheckedOn };
-export const catalogCount = programs.length;
 export const degreeTrackCount = amsListings.reduce((sum, p) => sum + p.tracks.length, 0);

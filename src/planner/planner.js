@@ -8,18 +8,14 @@ import {
   handleResearchEvent,
   focusWritingProgram,
 } from './research-workspace.js';
-import {
-  programs,
-  amsCheckedOn,
-  amsDirectory,
-  catalogCount,
-  degreeTrackCount,
-} from '../catalog/catalog.js';
+import { programs, amsCheckedOn, amsDirectory } from '../catalog/catalog.js';
+import { directorySchools } from '../catalog/directory.js';
 import {
   html,
   sourceLink,
   deadlineText,
-  programCard,
+  universityCard,
+  programIsSaved,
   comparisonTable,
   programDetails,
 } from './catalog-view.js';
@@ -98,9 +94,9 @@ function drawDirectory() {
   view.innerHTML =
     title(
       'A Program for Your Next Chapter',
-      `Explore all ${catalogCount} AMS listings in the United States and Canada, covering ${degreeTrackCount} listed degree options.`,
+      `Explore graduate programs at ${directorySchools.length} universities and colleges in the United States and Canada.`,
     ) +
-    `<div class="filters"><label>Search Programs<input id="search" type="search" value="${html(filters.query)}" placeholder="School, department, city, or research area"></label><label>Degree Type<select id="degree" aria-label="Degree Type"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], filters.degree)}</select></label><label>Country<select id="country" aria-label="Country"><option value="">All Countries</option>${options(['United States', 'Canada'], filters.country)}</select></label><label>Research Area<select id="area"><option value="">All Areas</option>${options([...new Set(programs.flatMap((p) => p.areas))].sort(), filters.area)}</select></label><label>Region<select id="region"><option value="">All Regions</option>${options([...new Set(programs.map((p) => p.region))].sort(), filters.region)}</select></label><label>Contact Information<select id="contact"><option value="">All Programs</option><option value="university" ${filters.contact === 'university' ? 'selected' : ''}>University-Published Contact</option><option value="department" ${filters.contact === 'department' ? 'selected' : ''}>Department / Program Contact</option><option value="any" ${filters.contact === 'any' ? 'selected' : ''}>Any Listed Email or Phone</option><option value="missing" ${filters.contact === 'missing' ? 'selected' : ''}>No Listed Email or Phone</option></select></label><label>Sort By<select id="sort"><option value="name">School Name</option><option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Published Doctoral Deadline</option></select></label></div><p class="notice">AMS-reported data is separate from university-verified policies. Some listings are incomplete, duplicated or outdated. Open Program Details for department websites, professional contacts, field sources, scope and dates. University-published contacts are distinguished from AMS-only reports.</p><p class="quiet" id="result-count"></p><div id="results" class="grid"></div><nav id="pagination" class="pagination" aria-label="Directory Pages"></nav><p class="quiet">All AMS listing tables checked ${amsCheckedOn}. The original 25 doctoral programs retain their earlier university research dates. Only independently confirmed cycle dates appear automatically in your calendar. ${sourceLink(amsDirectory, 'Browse the AMS Directory')}</p>`;
+    `<div class="filters"><label>Search Programs<input id="search" type="search" value="${html(filters.query)}" placeholder="School, department, city, or research area"></label><label>Degree Type<select id="degree" aria-label="Degree Type"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], filters.degree)}</select></label><label>Country<select id="country" aria-label="Country"><option value="">All Countries</option>${options(['United States', 'Canada'], filters.country)}</select></label><label>Research Area<select id="area"><option value="">All Areas</option>${options([...new Set(programs.flatMap((p) => p.areas))].sort(), filters.area)}</select></label><label>Region<select id="region"><option value="">All Regions</option>${options([...new Set(programs.map((p) => p.region))].sort(), filters.region)}</select></label><label>Contact Information<select id="contact"><option value="">All Programs</option><option value="university" ${filters.contact === 'university' ? 'selected' : ''}>University-Published Contact</option><option value="department" ${filters.contact === 'department' ? 'selected' : ''}>Department / Program Contact</option><option value="any" ${filters.contact === 'any' ? 'selected' : ''}>Any Listed Email or Phone</option><option value="missing" ${filters.contact === 'missing' ? 'selected' : ''}>No Listed Email or Phone</option></select></label><label>Sort By<select id="sort"><option value="name">School Name</option><option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Published Doctoral Deadline</option></select></label></div><p class="quiet" id="result-count" role="status"></p><div id="results" class="grid"></div><nav id="pagination" class="pagination" aria-label="Directory Pages"></nav><p class="quiet">AMS listings checked ${amsCheckedOn}. ${sourceLink(amsDirectory, 'Browse the AMS Directory')}</p>`;
   drawResults();
 }
 function matchesContactFilter(program, selection) {
@@ -115,36 +111,61 @@ function matchesContactFilter(program, selection) {
 }
 function drawResults() {
   const query = filters.query.trim().toLowerCase();
-  const results = programs
-    .filter(
-      (p) =>
-        (!query ||
-          [p.name, p.title, p.city, p.country, p.ams.department, ...p.areas]
-            .join(' ')
-            .toLowerCase()
-            .includes(query)) &&
-        (!filters.area || p.areas.includes(filters.area)) &&
-        (!filters.region || p.region === filters.region) &&
-        (!filters.degree || p.degrees.includes(filters.degree)) &&
-        (!filters.country || p.country === filters.country) &&
-        (!filters.contact || matchesContactFilter(p, filters.contact)),
-    )
-    .sort((a, b) =>
-      filters.sort === 'deadline'
-        ? (a.deadline || '9999').localeCompare(b.deadline || '9999')
-        : a.name.localeCompare(b.name) ||
-          a.title.localeCompare(b.title) ||
-          Number(a.ams.amsId) - Number(b.ams.amsId),
+  const byDeadline = filters.sort === 'deadline';
+  const doctoralDeadline = ({ program }) => program.deadlinesByDegree.Doctoral || '9999';
+  const results = directorySchools
+    .map((school) => ({
+      ...school,
+      programs: school.programs
+        .filter(({ program, title, degrees, duplicates }) => {
+          const records = [program, ...duplicates];
+          return (
+            (!query ||
+              [
+                school.name,
+                title,
+                ...records.flatMap((p) => [
+                  p.name,
+                  p.ams.institution,
+                  p.title,
+                  p.city,
+                  p.country,
+                  p.ams.department,
+                  ...p.areas,
+                ]),
+              ]
+                .join(' ')
+                .toLowerCase()
+                .includes(query)) &&
+            (!filters.area || records.some((p) => p.areas.includes(filters.area))) &&
+            (!filters.region || program.region === filters.region) &&
+            (!filters.degree || degrees.includes(filters.degree)) &&
+            (!filters.country || program.country === filters.country) &&
+            (!filters.contact || matchesContactFilter(program, filters.contact))
+          );
+        })
+        .sort(
+          (a, b) =>
+            (byDeadline ? doctoralDeadline(a).localeCompare(doctoralDeadline(b)) : 0) ||
+            a.title.localeCompare(b.title),
+        ),
+    }))
+    .filter((school) => school.programs.length)
+    .sort(
+      (a, b) =>
+        (byDeadline
+          ? doctoralDeadline(a.programs[0]).localeCompare(doctoralDeadline(b.programs[0]))
+          : 0) || a.name.localeCompare(b.name),
     );
   const pages = Math.max(1, Math.ceil(results.length / pageSize));
   filters.page = Math.min(filters.page, pages);
   const start = (filters.page - 1) * pageSize;
   document.querySelector('#result-count').textContent =
-    `${results.length} of ${catalogCount} AMS listings · Showing ${results.length ? start + 1 : 0}–${Math.min(start + pageSize, results.length)} · ${compared.size} selected for comparison.`;
+    `${results.length} of ${directorySchools.length} schools · Showing ${results.length ? start + 1 : 0}–${Math.min(start + pageSize, results.length)} · ${compared.size} programs selected for comparison.`;
   document.querySelector('#results').innerHTML = results.length
     ? results
         .slice(start, start + pageSize)
-        .map((p) => programCard(p, !!plan.saved[p.id], compared.has(p.id)))
+        .map((school) => universityCard(school, plan.saved, compared))
         .join('')
     : '<p>No matching programs. Try a broader search or another degree type.</p>';
   document.querySelector('#pagination').innerHTML =
@@ -392,6 +413,7 @@ async function actions(event) {
     if (details) {
       document.querySelector('#program-details').innerHTML = programDetails(
         programs.find((p) => p.id === details),
+        programIsSaved(details, plan.saved),
       );
       dialog.showModal();
     }
@@ -401,7 +423,7 @@ async function actions(event) {
         location.assign('account.html');
         return;
       }
-      if (plan.saved[save]) {
+      if (programIsSaved(save, plan.saved)) {
         notify('This Program Is Already Saved');
         return;
       }
@@ -592,12 +614,15 @@ async function start() {
           setTimeout(() => location.reload(), 0);
         });
       const pending = sessionStorage.getItem('gradapp.planner.pending');
-      if (programs.some((p) => p.id === pending) && !plan.saved[pending]) {
-        const next = structuredClone(plan);
-        next.saved[pending] = newSaved(programs.find((p) => p.id === pending));
-        await persist(next);
+      const pendingProgram = programs.find((p) => p.id === pending);
+      if (pendingProgram) {
+        if (!programIsSaved(pending, plan.saved)) {
+          const next = structuredClone(plan);
+          next.saved[pending] = newSaved(pendingProgram);
+          await persist(next);
+          notify('Your Selected Program Was Saved');
+        }
         sessionStorage.removeItem('gradapp.planner.pending');
-        notify('Your Selected Program Was Saved');
       }
     }
   } catch (error) {
