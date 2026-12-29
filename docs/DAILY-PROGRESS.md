@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 14, 2026 · Acceptance Rates and Interface
+
+- Verified 12 additional rates from Stanford, UW–Madison, and UC Santa Barbara. The directory now has 35 rates across 26 AMS listings at ten universities. Separate figures identify master’s tracks when the data applies to a named program. [Research notes](ACCEPTANCE-RATES.md)
+- Brought Grad Compass closer to AppHelper with a navy header, teal buttons, compact navigation tabs, and white panels. Retained the distinct mathematical artwork and typography on Why Math.
+- Passed 46 Chromium and WebKit browser checks, including the 320-pixel touch layout and both acceptance-rate sort directions. All 31 planner checks, lint, formatting, type checks, and the build passed.
+
 ## December 13, 2026 · Locations and Acceptance Rates
 
 - Standardized locations with a comma between the state or province and country, including school cards, saved programs, program details, and comparisons.

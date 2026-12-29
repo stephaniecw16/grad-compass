@@ -2,7 +2,6 @@ import { departmentEvidence } from './department-info.js';
 import { formatLocation } from './catalog.js';
 import {
   acceptanceRateLabel,
-  acceptanceRatesCheckedOn,
   acceptanceRatesFor,
   formatAcceptanceRate,
 } from './acceptance-rates.js';
@@ -91,7 +90,7 @@ export function fieldEvidence(program, key) {
       ...university(
         value,
         rates[0].source,
-        acceptanceRatesCheckedOn,
+        rates[0].checkedOn,
         'Offers of admission divided by applications.',
       ),
       rates,

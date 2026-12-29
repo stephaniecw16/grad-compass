@@ -744,7 +744,7 @@ test('the retired About page and links are absent from the planner and account p
 test('touch users can open and dismiss the profile dropdown', async ({ browser }) => {
   const context = await browser.newContext({
     hasTouch: true,
-    viewport: { width: 360, height: 780 },
+    viewport: { width: 320, height: 780 },
   });
   try {
     await context.route('**/*', (route) =>
@@ -756,6 +756,7 @@ test('touch users can open and dismiss the profile dropdown', async ({ browser }
     const deadlines = page.getByRole('link', { name: 'Deadlines', exact: true });
     await trigger.tap();
     await expect(deadlines).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await trigger.tap();
     await expect(deadlines).toBeHidden();
     await trigger.tap();

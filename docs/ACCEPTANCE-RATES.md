@@ -1,6 +1,6 @@
 # Graduate Program Acceptance Rates
 
-Sources checked December 13, 2026. The first pass covers 23 rates across 18 AMS listings at seven universities.
+Sources checked December 13–14, 2026. The directory covers 35 rates across 26 AMS listings at ten universities.
 
 Rates represent offers of admission divided by applications for the reported program, degree, and cohort. Where a report gives a percentage from rounded averages, Grad Compass displays the published percentage. The directory keeps older figures labeled with their original years. Combined figures appear in the all-degrees view. Degree filters use only figures for the selected degree.
 
@@ -13,5 +13,8 @@ Rates represent offers of admission divided by applications for the reported pro
 | Yale University | The 2025 counts from the Mathematics and Statistics and Data Science PhD views. [Graduate School Facts and Figures](https://gsas.yale.edu/admissions/yale-gsas-facts-figures) |
 | University of California, San Diego | Fall 2025 Mathematics and Biostatistics in the historical admissions dashboard. Its scope excludes joint doctoral programs. [Graduate Admissions Data](https://grad.ucsd.edu/about/grad-data/admissions.html) |
 | University of Chicago | Mathematics and Statistics PhD application and admission counts for 2025–26. [PhD Program Data](https://provost.uchicago.edu/initiatives/phd-program-data) |
+| Stanford University | Mathematics, Statistics, and Management Science and Engineering PhD counts for 2025–26. For each program, use the “Applied” and “Admitted” counts at the top of its dashboard. [Doctoral Admissions](https://irds.stanford.edu/data-findings/doctoral-admissions) |
+| University of Wisconsin–Madison | Graduate Admissions dashboard, academic year 2025–26. Select Mathematics PhD, Mathematics MA with the Foundations of Advanced Studies option, Statistics PhD, Statistics MS with all options, or Biomedical Data Science MS. Use “Total Applicants” and “Total Admits” in the Admissions Summary. [Graduate School Data](https://grad.wisc.edu/data/) · [Foundations of Advanced Studies](https://guide.wisc.edu/graduate/mathematics/mathematics-ma/mathematics-foundations-advanced-studies-ma/) · [Biomedical Data Science](https://guide.wisc.edu/graduate/biostatistics-medical-informatics/biomedical-data-science-ms/) |
+| University of California, Santa Barbara | Mathematics and Statistics and Applied Probability, application year 2026. In the graduate admissions chart, open Math & Science under Academic Program, select the department, and select Doctoral or Masters under Objective Group. The chart reports admissions and application counts. [Graduate Statistics](https://www.graddiv.ucsb.edu/ucsb-graduate-statistics) |
 
 When a school has more than one rate for the programs in a search, the low-to-high sort uses its lowest rate and the high-to-low sort uses its highest. Schools with no matching rate come last in both directions. A reported zero counts as a published rate. The catalog leaves unpublished figures blank and keeps the underlying AMS listings intact.

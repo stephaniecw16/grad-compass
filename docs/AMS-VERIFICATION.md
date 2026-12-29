@@ -26,7 +26,7 @@ This is an evidence inventory, **not a claim that all fields are independently v
 | Funding and Support Conditions | 28 | 428 | 286 |
 | Degree Requirements / Milestones | 26 | 0 | 716 |
 | Preparation / Admissions Notes | 18 | 0 | 724 |
-| Acceptance Rate | 18 | 0 | 724 |
+| Acceptance Rate | 26 | 0 | 716 |
 | Application Deadline | 37 | 0 | 705 |
 | Published Base Application Fee | 31 | 0 | 711 |
 | Application Fee · Domestic | 33 | 0 | 709 |
@@ -400,10 +400,10 @@ Counts below refer to 31 comparison fields, not entire programs certified as cur
 | St John's University — Dept of Math & Comp Sci | [535](https://www.ams.org/find-graduate-programs?search=1#school_535) | 0 | 16 | 15 | Sep 23 2020 11:54AM |
 | St Joseph's University — Math Dept | [537](https://www.ams.org/find-graduate-programs?search=1#school_537) | 1 | 4 | 26 | Not supplied |
 | St. John's University — Mathematics and Computer Science | [2497](https://www.ams.org/find-graduate-programs?search=1#school_2497) | 0 | 14 | 17 | Oct 22 2025 03:39PM |
-| Stanford University — Department of Mathematics | [6270](https://www.ams.org/find-graduate-programs?search=1#school_6270) | 8 | 7 | 16 | Sep 17 2025 08:39AM |
-| Stanford University — Dept of Management Sci & Engr | [529](https://www.ams.org/find-graduate-programs?search=1#school_529) | 1 | 4 | 26 | Not supplied |
+| Stanford University — Department of Mathematics | [6270](https://www.ams.org/find-graduate-programs?search=1#school_6270) | 9 | 7 | 15 | Sep 17 2025 08:39AM |
+| Stanford University — Dept of Management Sci & Engr | [529](https://www.ams.org/find-graduate-programs?search=1#school_529) | 2 | 4 | 25 | Not supplied |
 | Stanford University — Mathematics | [2528](https://www.ams.org/find-graduate-programs?search=1#school_2528) | 8 | 7 | 16 | Jun 6 2025 02:35PM |
-| Stanford University — Statistics | [8485](https://www.ams.org/find-graduate-programs?search=1#school_8485) | 0 | 6 | 25 | Sep 17 2026 01:31PM |
+| Stanford University — Statistics | [8485](https://www.ams.org/find-graduate-programs?search=1#school_8485) | 1 | 6 | 24 | Sep 17 2026 01:31PM |
 | State University of New York at Buffalo-SUNY — Department of Biostatistics | [8520](https://www.ams.org/find-graduate-programs?search=1#school_8520) | 1 | 15 | 15 | Nov 23 2026 03:02PM |
 | Stephen F Austin State University — Department of Mathematics & Statistics | [1037](https://www.ams.org/find-graduate-programs?search=1#school_1037) | 0 | 15 | 16 | Sep 6 2023 03:57PM |
 | Stevens Institute of Technology — Dept of Math Sci | [540](https://www.ams.org/find-graduate-programs?search=1#school_540) | 1 | 4 | 26 | Not supplied |
@@ -500,7 +500,7 @@ Counts below refer to 31 comparison fields, not entire programs certified as cur
 | University of British Columbia — Dept of Math | [976](https://www.ams.org/find-graduate-programs?search=1#school_976) | 4 | 15 | 12 | Dec 12 2022 03:21PM |
 | University of Calgary — Mathematics and Statistics | [987](https://www.ams.org/find-graduate-programs?search=1#school_987) | 1 | 15 | 15 | Dec 19 2022 03:04PM |
 | University of California at Irvine — Department of Mathematics | [3836](https://www.ams.org/find-graduate-programs?search=1#school_3836) | 1 | 11 | 19 | Dec 13 2024 07:57AM |
-| University of California Santa Barbara — Statistics and Applied Probability | [8524](https://www.ams.org/find-graduate-programs?search=1#school_8524) | 0 | 11 | 20 | Nov 9 2026 12:58PM |
+| University of California Santa Barbara — Statistics and Applied Probability | [8524](https://www.ams.org/find-graduate-programs?search=1#school_8524) | 1 | 11 | 19 | Nov 9 2026 12:58PM |
 | University of California Santa Cruz — Applied Mathematics | [863](https://www.ams.org/find-graduate-programs?search=1#school_863) | 0 | 13 | 18 | Dec 3 2021 02:59PM |
 | University of California, Berkeley — Biostatistics | [88](https://www.ams.org/find-graduate-programs?search=1#school_88) | 2 | 9 | 20 | Dec 6 2022 04:23PM |
 | University of California, Berkeley — Department of Mathematics | [2538](https://www.ams.org/find-graduate-programs?search=1#school_2538) | 7 | 11 | 13 | Sep 18 2025 03:52PM |
@@ -523,7 +523,7 @@ Counts below refer to 31 comparison fields, not entire programs certified as cur
 | University of California, Riverside — Dept of Statistics | [90](https://www.ams.org/find-graduate-programs?search=1#school_90) | 2 | 4 | 25 | Not supplied |
 | University of California, San Diego — Biostatistics, Herbert Wertheim School of Public Health and Human Longevity Science | [6449](https://www.ams.org/find-graduate-programs?search=1#school_6449) | 2 | 15 | 14 | Oct 8 2025 08:39AM |
 | University of California, San Diego — Dept of Mathematics | [8494](https://www.ams.org/find-graduate-programs?search=1#school_8494) | 1 | 10 | 20 | Sep 17 2026 01:01PM |
-| University of California, Santa Barbara — Dept of Mathematics | [81](https://www.ams.org/find-graduate-programs?search=1#school_81) | 0 | 4 | 27 | Not supplied |
+| University of California, Santa Barbara — Dept of Mathematics | [81](https://www.ams.org/find-graduate-programs?search=1#school_81) | 1 | 4 | 26 | Not supplied |
 | University of California, Santa Barbara — Statistics and Applied Probability | [94](https://www.ams.org/find-graduate-programs?search=1#school_94) | 0 | 15 | 16 | Sep 17 2026 12:59PM |
 | University of California, Santa Cruz — Mathematics | [6266](https://www.ams.org/find-graduate-programs?search=1#school_6266) | 1 | 15 | 15 | Sep 17 2025 10:21AM |
 | University of Central Arkansas — Dept of Mathematics | [111](https://www.ams.org/find-graduate-programs?search=1#school_111) | 1 | 15 | 15 | Sep 13 2021 12:18PM |
@@ -733,10 +733,10 @@ Counts below refer to 31 comparison fields, not entire programs certified as cur
 | University of Windsor — Department of Mathematics & Statistics | [2507](https://www.ams.org/find-graduate-programs?search=1#school_2507) | 0 | 14 | 17 | Jun 5 2025 08:02AM |
 | University of Wisconsin Milwaukee — Mathematical Sciences | [8855](https://www.ams.org/find-graduate-programs?search=1#school_8855) | 1 | 15 | 15 | Oct 29 2026 11:45AM |
 | University of Wisconsin Oshkosh — Department of Mathematics | [5075](https://www.ams.org/find-graduate-programs?search=1#school_5075) | 1 | 10 | 20 | Oct 22 2025 03:39PM |
-| University of Wisconsin, Madison — Department of Mathematics | [8565](https://www.ams.org/find-graduate-programs?search=1#school_8565) | 2 | 15 | 14 | Sep 23 2026 01:31PM |
-| University of Wisconsin, Madison — Dept of Biostat & Med Infor | [645](https://www.ams.org/find-graduate-programs?search=1#school_645) | 0 | 4 | 27 | Not supplied |
+| University of Wisconsin, Madison — Department of Mathematics | [8565](https://www.ams.org/find-graduate-programs?search=1#school_8565) | 3 | 15 | 13 | Sep 23 2026 01:31PM |
+| University of Wisconsin, Madison — Dept of Biostat & Med Infor | [645](https://www.ams.org/find-graduate-programs?search=1#school_645) | 1 | 4 | 26 | Not supplied |
 | University of Wisconsin, Madison — Dept of Industrial & Systems Engineering | [6203](https://www.ams.org/find-graduate-programs?search=1#school_6203) | 0 | 8 | 23 | Sep 15 2025 09:27AM |
-| University of Wisconsin, Madison — Statistics Dept | [648](https://www.ams.org/find-graduate-programs?search=1#school_648) | 0 | 6 | 25 | Sep 16 2025 03:46PM |
+| University of Wisconsin, Madison — Statistics Dept | [648](https://www.ams.org/find-graduate-programs?search=1#school_648) | 1 | 6 | 24 | Sep 16 2025 03:46PM |
 | University of Wisconsin, Milwaukee — Mathematical Sciences | [853](https://www.ams.org/find-graduate-programs?search=1#school_853) | 1 | 16 | 14 | Nov 4 2025 03:37PM |
 | University of Wisconsin, River Falls — Mathematics | [641](https://www.ams.org/find-graduate-programs?search=1#school_641) | 0 | 4 | 27 | Not supplied |
 | University of Wisconsin, Stout — Dept of Math, Stat & Comp Sci | [647](https://www.ams.org/find-graduate-programs?search=1#school_647) | 0 | 4 | 27 | Not supplied |

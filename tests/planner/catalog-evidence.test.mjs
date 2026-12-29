@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { programs, degreeTrackCount, curatedAmsIds } from '../../src/catalog/catalog.js';
 import { directorySchools, duplicateProgramIds } from '../../src/catalog/directory.js';
 import {
+  acceptanceRateLabel,
   acceptanceRatesByAmsId,
   acceptanceRatesFor,
   compareAcceptanceRates,
@@ -69,12 +70,18 @@ test('acceptance rates are sourced, degree-scoped, and sorted with unknowns last
       assert.ok(rate.percent >= 0 && rate.percent <= 100);
       assert.match(rate.source, /^https:\/\//);
       assert.ok(rate.cohort);
+      assert.match(rate.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
       if (rate.applied) assert.equal(rate.percent, (rate.admitted / rate.applied) * 100);
     }
   }
   const ubc = programs.find((p) => p.id === 'ams-51');
   assert.equal(formatAcceptanceRate(acceptanceRatesFor(ubc, 'Doctoral')[0]), '30.2%');
   assert.equal(formatAcceptanceRate(acceptanceRatesFor(ubc, 'Masters')[0]), '16.3%');
+  assert.equal(fieldEvidence(ubc, 'acceptanceRate').checkedOn, '2026-12-13');
+  const wisconsinMath = programs.find((p) => p.id === 'ams-8565');
+  const [mastersTrack] = acceptanceRatesFor(wisconsinMath, 'Masters');
+  assert.equal(acceptanceRateLabel(mastersTrack), 'Foundations of Advanced Studies · Master’s · 2025–26');
+  assert.equal(fieldEvidence(wisconsinMath, 'acceptanceRate').checkedOn, '2026-12-14');
   const combined = programs.find((p) => p.id === 'ams-100');
   assert.equal(acceptanceRatesFor(combined, 'Doctoral').some((rate) => rate.degree === 'Combined'), false);
   assert.ok(compareAcceptanceRates(12, 35, false) < 0);

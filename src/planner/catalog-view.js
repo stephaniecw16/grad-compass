@@ -1,11 +1,7 @@
 import { departmentPanel, departmentCardLinks, contactSummary } from './department-view.js';
 import { duplicateProgramIds, duplicatesByProgram } from '../catalog/directory.js';
 import { fieldEvidence, fieldLabels } from '../catalog/evidence.js';
-import {
-  acceptanceRateLabel,
-  acceptanceRatesCheckedOn,
-  formatAcceptanceRate,
-} from '../catalog/acceptance-rates.js';
+import { acceptanceRateLabel, formatAcceptanceRate } from '../catalog/acceptance-rates.js';
 import { html, sourceLink } from './markup.js';
 export { html, sourceLink } from './markup.js';
 import { writingSummary } from './research-workspace.js';
@@ -40,7 +36,7 @@ function rateRows(rates, showCounts = false) {
       (rate) => `<p class="program-rate"><strong>${formatAcceptanceRate(rate)}</strong>
       <span class="quiet">${html(acceptanceRateLabel(rate))}</span>
       <span class="field-source">${sourceLink(rate.source, 'Rate Source')}</span>
-      ${showCounts ? `<br><span class="quiet">${rate.applied ? `${rate.admitted.toLocaleString('en-US')} offers / ${rate.applied.toLocaleString('en-US')} applications · ` : ''}Checked ${acceptanceRatesCheckedOn}</span>` : ''}
+      ${showCounts ? `<br><span class="quiet">${rate.applied ? `${rate.admitted.toLocaleString('en-US')} offers / ${rate.applied.toLocaleString('en-US')} applications · ` : ''}Checked ${html(rate.checkedOn)}</span>` : ''}
     </p>`,
     )
     .join('');

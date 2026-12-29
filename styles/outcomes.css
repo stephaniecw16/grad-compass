@@ -4,7 +4,7 @@
   line-height: 1.7;
 }
 .outcomes :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .outcomes h3,
