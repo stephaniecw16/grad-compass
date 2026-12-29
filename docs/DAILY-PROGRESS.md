@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Why Math Color and Motion
+
+- Removed the polar rose and restored the green and cream palette across the Why Math page. Kept the photographed career stories and sourced outcome figures.
+- Added a small, one-time lift for headings, portrait names and the median time-to-degree figure when they enter the viewport. The effect respects reduced-motion settings and leaves text readable at all times.
+- Passed 38 Chromium and WebKit browser cases, including the scroll effect and reduced motion, and all 27 planner checks. Source checks, lint, formatting, type checking and build also passed.
+
 ## December 7, 2026 · Why Math Visual Redesign
 
 - Added a distinct layout, an interactive polar rose and photographed career stories about Katherine Johnson, Ingrid Daubechies and Cathy O’Neil. Included biography sources and photo credits, with a link to SIAM’s career profiles.

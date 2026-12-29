@@ -10,9 +10,9 @@ import {
   manuscriptQuote,
 } from '../catalog/math-outcomes.js';
 import { careerProfiles } from './why-math/career-profiles.js';
-import { drawPolarCurve, polarCurveFigure } from './why-math/polar-curve.js';
 
 let selectedArea = 'All Paths';
+let textObserver;
 const dollars = (amount) => '$' + amount.toLocaleString('en-US');
 const cite = (...keys) =>
   `<div class="outcome-citations">${keys.map((key) => sourceLink(outcomeSources[key].url, outcomeSources[key].label)).join('')}</div>`;
@@ -117,16 +117,13 @@ function occupationChart() {
 
 function heroSection() {
   return `<section class="outcome-hero">
-    <div class="outcome-hero-copy">
-      <h2>What Can You Do with <em>Mathematics?</em></h2>
-      <p class="outcome-lead">Mathematicians plan spacecraft trajectories, develop tools for imaging, and study how algorithms affect people. Explore what the work involves and when graduate study can help.</p>
-      <div class="actions">
-        <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
-        <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
-      </div>
-      <a class="outcome-hero-resource" href="#math-resources">Find Mentoring and Conferences</a>
+    <h2>What Can You Do with <em>Mathematics?</em></h2>
+    <p class="outcome-lead">Mathematicians plan spacecraft trajectories, develop tools for imaging, and study how algorithms affect people. Explore what the work involves and when graduate study can help.</p>
+    <div class="actions">
+      <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
+      <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
     </div>
-    ${polarCurveFigure()}
+    <a class="outcome-hero-resource" href="#math-resources">Find Mentoring and Conferences</a>
   </section>`;
 }
 
@@ -296,21 +293,44 @@ function sourcesSection() {
 </section>`;
 }
 
+export function stopOutcomesMotion() {
+  textObserver?.disconnect();
+  textObserver = undefined;
+}
+
+function observeOutcomeText(view) {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return;
+
+  // Text stays readable before the animation and each heading moves only once per visit.
+  const visibleFraction = 0.35;
+  textObserver = new IntersectionObserver(
+    (entries, observer) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < visibleFraction) continue;
+        entry.target.classList.add('outcome-text-lift');
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: visibleFraction },
+  );
+  const text = view.querySelectorAll(
+    '.outcome-section-heading, .outcome-profile h4, .outcome-duration-median',
+  );
+  text.forEach((element) => textObserver.observe(element));
+}
+
 /** A public learning pane. It never reads or writes a student's planning record. */
 export function drawOutcomes(view) {
   view.innerHTML = `${mathSubnavigation('outcomes')}<div class="outcomes">${heroSection()}${jumpNavigation()}${careerProfiles(outcomeSources.siam.url)}${pathwaySection()}${evidenceSection()}${degreeSection()}${accessSection()}${sourcesSection()}</div>`;
-  drawPolarCurve(view);
   drawPaths(view);
+  observeOutcomeText(view);
 }
 
 // Delegated controls preserve the current page, keyboard focus and account data.
 export function handleOutcomesClick(event, view) {
   const button = event.target.closest('button');
   if (!button || !view.querySelector('.outcomes')) return false;
-  if (button.dataset.outcomePetals) {
-    drawPolarCurve(view, Number(button.dataset.outcomePetals));
-    return true;
-  }
   if (button.dataset.outcomeJump) {
     const section = view.querySelector('#outcome-' + button.dataset.outcomeJump);
     if (section) {

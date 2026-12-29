@@ -366,18 +366,18 @@ test('empty searches, three-school comparisons and removing saved programs work'
 test('why math is public, shows sourced evidence, filters paths and downloads chart data', async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.route('**/public-config.json', (route) => route.fulfill({ status: 503, body: '{}' }));
   await page.goto('/#why-math');
   await expect(
     page.getByRole('heading', { name: 'What Can You Do with Mathematics?' }),
   ).toBeVisible();
   await expect(page.locator('.tabs a[href="#why-math"]')).toHaveAttribute('aria-current', 'page');
-  const curve = page.locator('#outcome-curve');
-  const originalCurve = await curve.evaluate((canvas) => canvas.toDataURL());
-  const sevenPetals = page.getByRole('button', { name: '7 Petals' });
-  await sevenPetals.click();
-  await expect(sevenPetals).toHaveAttribute('aria-pressed', 'true');
-  expect(await curve.evaluate((canvas) => canvas.toDataURL())).not.toBe(originalCurve);
+  await expect(page.locator('.outcomes canvas')).toHaveCount(0);
+  const degreeTitle = page.locator('#outcome-degree .outcome-section-heading');
+  await expect(degreeTitle).toHaveCSS('animation-name', 'none');
+  await degreeTitle.scrollIntoViewIfNeeded();
+  await expect(degreeTitle).toHaveCSS('animation-name', 'outcome-text-lift');
   await page.getByRole('button', { name: 'Career Stories' }).click();
   await expect(page.getByRole('heading', { name: 'Mathematics at Work' })).toBeFocused();
   await expect(page.locator('.outcome-profile')).toHaveCount(3);
@@ -437,12 +437,17 @@ test('why math charts and pathways fit a narrow screen without requiring an acco
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#why-math');
   await expect(
     page.getByRole('heading', { name: 'What Can You Do with Mathematics?' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Career Outcomes', exact: true }).click();
   await expect(page.locator('#outcome-salary')).toBeVisible();
+  await expect(page.locator('#outcome-evidence .outcome-section-heading')).toHaveCSS(
+    'animation-name',
+    'none',
+  );
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(fits).toBe(true);
   await page.getByRole('button', { name: 'Guidance and Belonging', exact: true }).click();

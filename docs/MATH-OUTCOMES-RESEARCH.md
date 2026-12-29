@@ -83,6 +83,6 @@ Fifteen public references are recorded in `src/catalog/math-outcomes.js`, with t
 ## Implementation and Validation
 
 - Separate `math-outcomes.js` evidence records, `outcomes-view.js` rendering/controls and scoped `outcomes.css`; existing browser JavaScript and build allowlist retained, with no new dependency.
-- Public `#why-math` route and homepage entry. Interest filters, the polar rose controls and section jumps retain keyboard focus and do not write account data. The polar rose shows the equation `r = cos(kθ)` with three odd values of `k` for students to try.
+- Public `#why-math` route and homepage entry. Section headings, portrait names and the median time-to-degree figure lift slightly once when scrolled into view. The text is always readable, and the effect honors reduced-motion settings. Interest filters and section jumps retain keyboard focus.
 - Source-linked CSV contains chart values, populations, years and units only; no account records or private manuscript links. Salary table and printed numeric labels provide alternatives to color/visual length.
 - All 32 Chromium/WebKit cases and 27 model/catalog/research checks passed. Browser coverage includes public access during account-config outage, filters/reset, math-only table/source links/CSV, resource navigation and 390px layout. Standard source, lint, formatting, type-contract and static-build checks passed. Local visual review inspected hero and salary chart.

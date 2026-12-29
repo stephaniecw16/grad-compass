@@ -1,5 +1,5 @@
 import { drawMathResources, handleMathResourceEvent } from './math-resources-view.js';
-import { drawOutcomes, handleOutcomesClick } from './outcomes-view.js';
+import { drawOutcomes, handleOutcomesClick, stopOutcomesMotion } from './outcomes-view.js';
 import { departmentInfo } from '../catalog/department-info.js';
 import {
   drawFunding,
@@ -256,6 +256,7 @@ function render() {
   document.querySelector('#hero').hidden = key !== 'directory' || !!location.hash;
   document.querySelector('#compare-count').textContent = compared.size;
   if (!ready) return;
+  stopOutcomesMotion();
   if (storageError && ['saved', 'profile', 'deadlines'].includes(key)) {
     view.innerHTML =
       '<div class="empty"><h2>Your Plan Could Not Be Loaded</h2><p>' +

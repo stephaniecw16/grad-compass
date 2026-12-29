@@ -1,25 +1,10 @@
 /* Career guidance stays visually distinct without changing the planning workspace. */
 .outcomes {
-  --outcome-ink: #2e223e;
-  --outcome-accent: #5e3b88;
-  --outcome-soft: #ede6f9;
   --outcome-cream: #f5eddd;
-  color: var(--outcome-ink);
   line-height: 1.7;
 }
-.outcomes a {
-  color: var(--outcome-accent);
-}
-.outcomes .primary {
-  color: white;
-  background: var(--outcome-accent);
-  border-color: var(--outcome-accent);
-}
-.outcomes .primary:hover {
-  background: #482c69;
-}
 .outcomes :focus-visible {
-  outline: 3px solid #9663c4;
+  outline: 3px solid var(--green);
   outline-offset: 4px;
 }
 .outcomes h3,
@@ -36,34 +21,33 @@
   margin: 1.25rem 0 0.35rem;
 }
 .outcome-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  align-items: stretch;
   margin: 1.1rem 0 0;
-  padding: 0.75rem;
+  padding: clamp(2rem, 4.4vw, 3.75rem) clamp(1.2rem, 4.4vw, 3.75rem);
   border-radius: 24px;
-  background: #ede4fa;
-}
-.outcome-hero-copy {
-  align-self: center;
-  padding: clamp(1.2rem, 3.5vw, 3.8rem);
+  background: linear-gradient(115deg, var(--soft), #f7f4ea);
+  border: 1px solid var(--line);
+  text-align: center;
 }
 .outcome-hero h2 {
   font:
     400 clamp(2.75rem, 5.1vw, 5.15rem)/1 Georgia,
     serif;
   letter-spacing: -0.05em;
-  margin: 0 0 1.25rem;
+  max-width: 21ch;
+  margin: 0 auto 1.25rem;
+  text-wrap: balance;
 }
 .outcome-hero h2 em {
-  color: var(--outcome-accent);
+  color: var(--green);
 }
 .outcome-lead {
-  max-width: 38ch;
+  max-width: 57ch;
+  margin-inline: auto;
   font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.55;
 }
 .outcome-hero .actions {
+  justify-content: center;
   margin-block: 1.6rem 1rem;
 }
 .outcome-hero .actions button {
@@ -72,52 +56,18 @@
 .outcome-hero-resource {
   font-size: 0.88rem;
 }
-.math-curve {
-  display: grid;
-  align-content: center;
-  margin: 0;
-  padding: clamp(1.2rem, 2.9vw, 2rem);
-  min-width: 0;
-  border-radius: 17px;
-  background: radial-gradient(ellipse at 65% 48%, #4c2862, #24192f 70%);
-  color: white;
-}
-.math-curve h3 {
-  font-size: 1.02rem;
-  margin: 0;
-}
-.math-curve figcaption p {
-  margin: 0.3rem 0 0;
-  color: #e5d7ee;
-  font-size: 0.85rem;
-}
-.math-curve canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-  margin: 0.15rem auto;
-}
-.math-curve-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-}
-.math-curve-controls button {
-  font-size: 0.75rem;
-  padding: 0.55rem 0.75rem;
-  color: #f7edf9;
-  background: #ffffff14;
-  border-color: #ffffff55;
-  border-radius: 999px;
-}
-.math-curve-controls button:hover {
-  background: #ffffff30;
-}
-.math-curve-controls button[aria-pressed='true'] {
-  color: #281734;
-  background: #f0d9ff;
-  border-color: #f0d9ff;
+@media (prefers-reduced-motion: no-preference) {
+  .outcome-text-lift {
+    animation: outcome-text-lift 320ms ease-out;
+  }
+  @keyframes outcome-text-lift {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
 }
 .outcome-jump-nav,
 .outcome-filters {
@@ -160,9 +110,9 @@
   padding: 0.6rem 0.9rem;
 }
 .outcome-filters button[aria-pressed='true'] {
-  background: var(--outcome-accent);
+  background: var(--green);
   color: white;
-  border-color: var(--outcome-accent);
+  border-color: var(--green);
 }
 .outcome-path-grid,
 .outcome-degree-grid,
@@ -186,7 +136,7 @@
   font-size: 0.9rem;
 }
 .outcome-roles {
-  color: var(--outcome-accent);
+  color: var(--green);
   font-weight: 600;
 }
 .outcome-next {
@@ -213,10 +163,10 @@
 .outcome-profile {
   overflow: hidden;
   border-radius: 18px;
-  background: var(--outcome-soft);
+  background: var(--soft);
 }
 .outcome-profile:nth-child(2) {
-  background: #f5eddd;
+  background: var(--outcome-cream);
 }
 .outcome-profile:nth-child(3) {
   background: #e3eee8;
@@ -232,7 +182,7 @@
   line-height: 1.55;
 }
 .outcome-profile-field {
-  color: var(--outcome-accent);
+  color: var(--green);
   font-size: 0.76rem;
   font-weight: 700;
   margin: 0;
@@ -265,7 +215,7 @@
   max-width: 850px;
 }
 .math-bar {
-  background: var(--outcome-accent);
+  background: var(--green);
 }
 .outcome-axis {
   display: flex;
@@ -338,7 +288,7 @@
 }
 .outcome-duration {
   margin: 0;
-  background: var(--outcome-soft);
+  background: var(--soft);
   border-color: transparent;
 }
 .outcome-duration-median {
@@ -351,7 +301,7 @@
   font-size: 0.87rem;
 }
 .outcome-duration-median strong {
-  color: var(--outcome-accent);
+  color: var(--green);
   font:
     400 clamp(3.8rem, 6.5vw, 5.4rem)/0.9 Georgia,
     serif;
@@ -367,7 +317,7 @@
   justify-content: space-between;
   gap: 0.15rem 0.65rem;
   padding: 0.48rem 0;
-  border-top: 1px solid #d4c7e5;
+  border-top: 1px solid #c8d5c8;
 }
 .outcome-duration-fields dd {
   margin: 0;
@@ -389,7 +339,7 @@
 .wage-track > span {
   display: block;
   height: 100%;
-  background: var(--outcome-accent);
+  background: var(--green);
   border-radius: 4px;
 }
 .outcome-context-card {
@@ -434,7 +384,7 @@
   font-size: 0.9rem;
 }
 .outcome-paper {
-  border-left: 3px solid var(--outcome-accent);
+  border-left: 3px solid var(--green);
   padding: 0.5rem 1.5rem;
   margin-bottom: 2rem;
   max-width: 900px;
@@ -464,7 +414,6 @@
   }
 }
 @media (max-width: 700px) {
-  .outcome-hero,
   .outcome-profile-grid,
   .outcome-evidence-grid,
   .outcome-degree-grid,
@@ -472,9 +421,6 @@
   .outcome-access-grid,
   .outcome-question-grid {
     grid-template-columns: 1fr;
-  }
-  .outcome-hero {
-    gap: 0.75rem;
   }
   .outcome-profile {
     display: grid;
@@ -505,8 +451,15 @@
   }
 }
 @media (max-width: 460px) {
+  .outcome-hero {
+    text-align: left;
+  }
   .outcome-hero h2 {
     font-size: clamp(2.1rem, 10.7vw, 2.75rem);
+    text-wrap: initial;
+  }
+  .outcome-hero .actions {
+    justify-content: flex-start;
   }
   .outcome-profile {
     display: block;
@@ -539,7 +492,7 @@
   box-shadow: 0 1px 4px #213b3512;
 }
 .outcome-manuscript-quote {
-  border-left: 3px solid var(--outcome-accent);
+  border-left: 3px solid var(--green);
   margin: 0 0 2rem;
   padding: 0.5rem 1.5rem;
   max-width: 940px;
