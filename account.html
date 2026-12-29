@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Your Free Account · Grad Compass</title>
+    <title>Sign In or Create an Account · Grad Compass</title>
     <link rel="stylesheet" href="styles/planner.css" />
     <script type="module" src="src/planner/account.js"></script>
   </head>
@@ -14,23 +14,9 @@
       ><a href="index.html#directory">Explore Programs</a>
     </header>
     <main class="account-page">
-      <p class="eyebrow">Your Research, in One Place</p>
-      <h1>Make Room for Your Next Chapter.</h1>
-      <p>
-        Keep a private shortlist, research notes, and personal deadlines. Online accounts save your
-        plan across devices.
-      </p>
-      <section class="panel" aria-labelledby="guest-heading">
-        <h2 id="guest-heading">Browse Without an Account</h2>
-        <p>
-          Explore every program, compare schools, and research funding and application requirements
-          without signing up. An account is only needed to save your personal planning information.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="index.html#directory">Continue Without an Account</a
-          ><a href="index.html#compare">Compare Schools as a Guest</a>
-        </div>
-      </section>
+      <h1 id="account-heading">Create an Account</h1>
+      <p>Save your shortlist, research notes, and deadlines.</p>
+      <p><a href="index.html#directory">Continue Without an Account</a></p>
       <form id="account-form" class="panel">
         <div class="form-grid">
           <label
@@ -45,9 +31,8 @@
             </select></label
           >
         </div>
-        <p id="local-explanation" class="notice" hidden>
-          Local accounts are only a preview. Their data stays in this browser and cannot be
-          recovered on another device. Use a fictional identity and a unique demo password.
+        <p id="local-explanation" class="quiet" hidden>
+          Use a made-up name and a demo password. Your plan stays in this browser.
         </p>
         <label id="name-field"
           >Your Name<input name="name" autocomplete="name" maxlength="120" required /></label
@@ -67,20 +52,15 @@
             autocomplete="new-password"
             required
         /></label>
-        <p class="quiet">
-          Use at least 10 characters. Online sign-up may require email confirmation.
-        </p>
+        <p id="password-help" class="quiet">Use at least 10 characters.</p>
         <p id="account-message" role="status" aria-live="polite"></p>
         <div class="save-bar">
           <button class="primary" id="account-submit" type="submit">Create My Free Account</button>
         </div>
       </form>
       <section id="demo" class="panel">
-        <h2>Want to Try Saving?</h2>
-        <p>
-          Try an optional fictional student planning account. Demo notes stay in this browser; the
-          directory contains real AMS programs.
-        </p>
+        <h2>Try the Student Demo</h2>
+        <p>Try saving a program with a sample account.</p>
         <button id="demo-start" type="button">Open the Student Demo</button>
       </section>
     </main>

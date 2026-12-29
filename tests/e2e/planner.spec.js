@@ -31,13 +31,15 @@ test('visitors research all AMS programs and compare evidence without signing in
 }) => {
   await page.goto('/');
   await expect(page.locator('#results .card')).toHaveCount(24);
-  await expect(page.getByRole('heading', { name: /Find the Math Program/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Find a Math Graduate Program' })).toBeVisible();
+  await expect(page.locator('#account-status')).toBeEmpty();
   await expect(page.locator('#results')).not.toContainText('Example Test University');
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
   await expect(page.locator('#results .card')).toHaveCount(1);
   await expect(page.locator('#results')).toContainText('Applied Mathematics ScM');
   await page.locator('[data-compare="brown-math"]').check();
   await page.locator('[data-compare="brown-applied"]').check();
+  await expect(page.getByRole('link', { name: 'Compare Selected' })).toBeVisible();
   await page.getByRole('link', { name: /Compare Schools/ }).click();
   await expect(page.getByRole('table').locator('thead th')).toHaveCount(3);
   for (const name of [
@@ -60,6 +62,24 @@ test('visitors research all AMS programs and compare evidence without signing in
   ).toHaveAttribute('href', /^https:\/\//);
   await page.getByRole('button', { name: 'Close Details' }).click();
   await expect(page.locator('a[href*="#application"]')).toHaveCount(0);
+});
+
+test('the mobile homepage links to a filtered directory and makes it easy to start over', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Applied Mathematics', exact: true }).click();
+  await expect(page.getByLabel('Research Area')).toHaveValue('Applied Mathematics');
+  await expect(page.locator('#result-count')).toContainText(/showing/i);
+  await page.getByRole('button', { name: 'Clear Filters', exact: true }).click();
+  await expect(page.getByLabel('Search Programs')).toBeFocused();
+  await expect(page.getByLabel('Research Area')).toBeHidden();
+  await expect(page).toHaveURL(/#directory$/);
+  await expect(page.locator('#result-count')).toContainText(
+    `${directorySchools.length} of ${directorySchools.length}`,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test('student saves research, checklist, profile and deadlines, exports calendar, and reloads', async ({
@@ -93,7 +113,7 @@ test('student saves research, checklist, profile and deadlines, exports calendar
   await expect(page.getByLabel('College or University')).toHaveValue('Example College');
   await openProfilePage(page, 'Deadlines');
   await expect(page.locator('#view')).toContainText('2027-01-06');
-  await expect(page.locator('#view')).toContainText('Your Personal Planning Date');
+  await expect(page.locator('#view')).toContainText('Your Date');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download Calendar' }).click();
   expect((await download).suggestedFilename()).toBe('Grad-Compass-Planning-Deadlines.ics');
@@ -115,7 +135,7 @@ test('two local student accounts have separate plans and can sign back in', asyn
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
   await expect(page.locator('#view')).toContainText('Auburn University');
   await page.locator('[data-remove="auburn"]').click();
-  await expect(page.locator('#view')).toContainText('Start with a Few Possibilities');
+  await expect(page.locator('#view')).toContainText('No Saved Programs Yet');
 });
 
 test('saving as a visitor continues after signup and retired staff routes do not grant access', async ({
@@ -168,7 +188,7 @@ test('the complete AMS catalog supports pagination, Canadian and degree filters,
   await page.getByRole('button', { name: 'Program Details', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Nova Scotia');
   await expect(page.getByRole('dialog')).toContainText('AMS Reported');
-  await expect(page.getByRole('dialog')).toContainText('Not Verified');
+  await expect(page.getByRole('dialog')).toContainText('Not verified');
   await expect(page.getByRole('dialog')).toContainText('University Source');
   await page.getByRole('button', { name: 'Close Details' }).click();
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Youngstown');
@@ -316,9 +336,11 @@ test('account entry offers guest comparison even when online account access is u
     route.fulfill({ status: 503, body: 'Unavailable' }),
   );
   await page.goto('/account.html');
-  await expect(page.getByRole('heading', { name: 'Browse Without an Account' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Create an Account' })).toBeVisible();
   await page.getByRole('link', { name: 'Continue Without an Account', exact: true }).click();
-  await expect(page.locator('#account-status')).toContainText('No Account Needed');
+  await expect(page.locator('#account-status')).toContainText(
+    'Online sign-in is temporarily unavailable',
+  );
   await expect(page.locator('#results .card')).toHaveCount(24);
   await page.getByRole('searchbox', { name: 'Search Programs' }).fill('Brown');
   await page.locator('[data-compare="brown-math"]').check();
@@ -333,6 +355,7 @@ test('guests filter professional contacts, open sourced department details and c
   page,
 }) => {
   await page.goto('/');
+  await page.getByText('More Filters', { exact: true }).click();
   await page.getByLabel('Contact Information').selectOption('department');
   await expect(page.locator('#results .card').first()).toBeVisible();
   await page.locator('[data-details]').first().click();
@@ -547,7 +570,7 @@ test('why math is public, shows sourced evidence, filters paths and downloads ch
   await page.getByRole('button', { name: 'Download Chart Data and Sources (CSV)' }).click();
   expect((await download).suggestedFilename()).toBe('Grad-Compass-Math-Outcomes-and-Sources.csv');
   await expect(page.locator('#outcome-download-status')).toContainText('downloaded');
-  await page.getByRole('link', { name: 'Find Programs That Fit You' }).click();
+  await page.getByRole('link', { name: 'Browse Graduate Programs' }).click();
   await expect(page.locator('#results .card')).toHaveCount(24);
 });
 
@@ -632,7 +655,7 @@ test('private navigation is absent for guests and works by hover or keyboard aft
   await expect(privateNavigation).toHaveCount(0);
   for (const route of ['saved', 'deadlines']) {
     await page.goto(`/#${route}`);
-    await expect(page.getByRole('heading', { name: 'Your Own Planning Space' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign In to See Your Plan' })).toBeVisible();
     await expect(privateNavigation).toHaveCount(0);
   }
   await signup(page, 'navigation@example.invalid', 'Fictional Planner');

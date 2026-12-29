@@ -26,9 +26,9 @@ const sectionHead = (title, description = '') =>
 function salaryChart() {
   return `<figure class="outcome-figure" aria-labelledby="salary-title">
     <figcaption>
-      <p class="eyebrow">After the Doctorate · Mathematics and Statistics · 2024</p>
+      <p class="eyebrow">Mathematics and Statistics · 2024</p>
       <h4 id="salary-title">Expected Salaries After a Doctorate</h4>
-      <p>Median expected basic annual salary, among new research doctorates reporting salary and definite U.S. commitments.</p>
+      <p>Median expected annual pay for new PhD graduates who reported a salary for a U.S. job or postdoc.</p>
     </figcaption>
     <div class="salary-chart">
       <div class="outcome-axis"><span>$0</span><span>$100k</span><span>$200k</span></div>
@@ -44,7 +44,7 @@ function salaryChart() {
         )
         .join('')}
     </div>
-    <p class="outcome-note">Math/statistics is a broad field, not pure mathematics alone. Non-postdoc sector values come from Table 6-7; postdoc values come from Table 6-6. These are selected groups with commitments, not all graduates. They do not measure the wage gain caused by a degree or predict your offer.</p>
+
     ${cite('salary', 'postdoc')}
     <details class="outcome-data">
       <summary>View Salary Data Table</summary>
@@ -64,7 +64,7 @@ function doctorateDurationCard() {
     </figcaption>
     <div class="outcome-duration-median"><strong>${doctorateDuration.median.toFixed(1)}</strong> <span>years from program start<br>Median across mathematics and statistics</span></div>
     <dl class="outcome-duration-fields">${doctorateDuration.fields.map(({ field, years }) => `<div><dt>${html(field)}</dt><dd>${years.toFixed(1)} years</dd></div>`).join('')}</dl>
-    <p class="outcome-note">The survey counts people who earned a doctorate. For a master’s that was a prerequisite or in the same field at the same institution, NCSES starts the clock at master’s entry.</p>
+    <p class="outcome-note">The survey counts people who earned a doctorate. It starts at master’s entry if that degree was required for the doctorate or was in the same field at the same university.</p>
     ${cite('duration')}
   </figure>`;
 }
@@ -112,14 +112,14 @@ function occupationChart() {
 </div>`,
     )
     .join('')}</div>
-<p class="outcome-note">Wages vary by location and experience. The linked occupation profiles give typical entry requirements.</p>
+
 </figure>`;
 }
 
 function heroSection() {
   return `<section class="outcome-hero">
     <h2>What Can You Do with <em>Mathematics?</em></h2>
-    <p class="outcome-lead">Mathematicians plan spacecraft trajectories, develop tools for imaging, and study how algorithms affect people. Explore what the work involves and when graduate study can help.</p>
+    <p class="outcome-lead">Mathematicians help navigate spacecraft, build tools for medical imaging, and study how algorithms affect people. See what these jobs involve and what you might study to get there.</p>
     <div class="actions">
       <button class="primary" type="button" data-outcome-jump="pathways">Explore Career Paths</button>
       <button type="button" data-outcome-jump="evidence">See the Outcome Data</button>
@@ -142,7 +142,7 @@ function jumpNavigation() {
 }
 
 function pathwaySection() {
-  return `<section id="outcome-pathways" class="outcome-section">${sectionHead('Career Paths', 'Choose an area to see example jobs, useful coursework and ways to try the work.')}<div class="outcome-filters" role="group" aria-label="Career Interests">${['All Paths', ...careerPaths.map((p) => p.area)].map((area) => `<button type="button" data-outcome-area="${html(area)}" aria-pressed="${area === selectedArea}">${html(area)}</button>`).join('')}</div>
+  return `<section id="outcome-pathways" class="outcome-section">${sectionHead('Career Paths', 'Pick an area to see jobs, courses, and ways to get experience.')}<div class="outcome-filters" role="group" aria-label="Career Interests">${['All Paths', ...careerPaths.map((p) => p.area)].map((area) => `<button type="button" data-outcome-area="${html(area)}" aria-pressed="${area === selectedArea}">${html(area)}</button>`).join('')}</div>
 <p id="outcome-path-count" class="quiet" role="status">
 </p>
 <div id="outcome-paths" class="outcome-path-grid">
@@ -176,11 +176,11 @@ function degreeSection() {
 </article>
 <article>
 <h4>A Master’s Degree</h4>
-<p>Consider deeper training for a specific role or research preparation. Compare the curriculum with real job requirements, total net cost, internships and verified alumni destinations.</p>
+<p>A master’s can help you build skills for a particular job or prepare for research. Look at the courses, what you’d pay after aid, and where graduates work.</p>
 </article>
 <article>
 <h4>A Research PhD</h4>
-<p>Choose this route if sustained research fits your aims. Examine advising, research fit, qualifying milestones, funding years, time to completion and routes inside and outside academia.</p>
+<p>A PhD is a chance to spend several years doing research. Ask how students find advisers, how many years of funding they get, and what graduates go on to do.</p>
 </article>
 </div>
 <div class="outcome-table table-wrap" tabindex="0" role="region" aria-label="Compare Related Fields">
@@ -222,7 +222,7 @@ function degreeSection() {
 </tbody>
 </table>
 </div>
-<p class="quiet">Courses and research areas overlap across departments. Check requirements and electives for the specific program.</p>
+
 <div class="outcome-finance">
 <h4>Questions About Funding, Workload and Advising</h4>
 <div class="outcome-question-grid">
@@ -242,7 +242,7 @@ function degreeSection() {
 }
 
 function accessSection() {
-  return `<section id="outcome-access" class="outcome-section">${sectionHead('Guidance and Belonging', 'Ask your department how students learn about research, get feedback on proofs and meet peers. These practices are part of learning mathematics.')}<div class="outcome-paper">
+  return `<section id="outcome-access" class="outcome-section">${sectionHead('Guidance and Belonging', 'Ask how students get feedback on proofs, meet peers, and find their first research project.')}<div class="outcome-paper">
 <p class="eyebrow">Informed by Stephanie Wang, Anuraag Kumar and Robin Frye</p>
 <h4>Making Mathematics a Viable and Visible Choice</h4>
 <p>In a small study at the University of Rochester, students described different experiences with advising, peer groups and learning what work a mathematics degree could lead to. The exploratory study draws on 13 survey responses and five linked student interviews.</p>
@@ -271,7 +271,7 @@ function accessSection() {
 <strong>An alumnus outside academia:</strong> “What does your job involve, and which skills helped you make the transition?”</li>
 </ol>
 <div class="actions"><a href="#math-resources">Browse Mathematics Mentoring Programs</a>${sourceLink(outcomeSources.sacnas.url, 'Explore SACNAS Mentoring')}</div>
-<p class="quiet">Check each program’s current eligibility and application process.</p>
+
 </div>
 </section>`;
 }
@@ -286,9 +286,9 @@ function sourcesSection() {
 </li>`,
     )
     .join('')}</ol>
-<p class="quiet">The career figures on this page cover the United States. Check local sources for wages and hiring requirements in other countries.</p>
+
 <div class="actions">
-<a class="button primary" href="#directory">Find Programs That Fit You</a>
+<a class="button primary" href="#directory">Browse Graduate Programs</a>
 <a class="button" href="#funding">Research Funding</a>
 </div>
 </section>`;

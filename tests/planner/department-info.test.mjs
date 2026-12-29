@@ -36,13 +36,13 @@ test('replaced AMS source IDs preserve saved programs, notes, and selected degre
 });
 test('central office contacts keep their scope, unknowns stay unknown, and failed links do not imply closure', () => {
   const central = programs.find(p => departmentInfo(p).contacts.some(c => c.kind === 'graduate-school'));
-  assert.match(contactSummary(central), /Central Graduate-School Office/);
+  assert.match(contactSummary(central), /Graduate School ·/);
   const missing = programs.find(p => !departmentInfo(p).contacts.length && !departmentInfo(p).phones.length);
   assert.equal(departmentEvidence(missing, 'departmentContacts'), null);
-  assert.match(contactSummary(missing), /No departmental email|No usable email/);
+  assert.match(contactSummary(missing), /No email or phone listed/);
   assert.match(linkCheckText({ outcome: 'not-retrieved', checkedOn: '2026-11-23' }), /may still open/);
   const amsOnly = programs.find(p => departmentInfo(p).contacts.some(c => c.status === 'ams'));
-  assert.match(contactSummary(amsOnly), /Role Not Independently Verified/);
+  assert.match(contactSummary(amsOnly), /AMS Contact/);
   assert.match(contactSummary(amsOnly), /Contact Source/);
 });
 

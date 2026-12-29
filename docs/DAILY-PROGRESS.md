@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 7, 2026 · Clearer Language and Navigation
+
+- Reworked the homepage around one main action and four research-area shortcuts. Studied how templates and usability research use plain headings, visible links, and short sections. [Squarespace Paloma](https://paloma-fluid-demo.squarespace.com/) · [Squarespace Clune](https://clune-fluid-demo.squarespace.com/) · [Nielsen Norman Group](https://www.nngroup.com/articles/how-users-read-on-the-web/)
+- Simplified the account, directory, comparison, funding, and Why Math pages. Moved additional filters and detailed source notes behind labeled controls. Kept deadlines, application instructions, study populations, and links to original sources beside the relevant information.
+- Reviewed desktop and phone layouts. Passed 44 browser tests in Chromium and WebKit, 29 planner tests, and the source, lint, formatting, type, and build checks.
+
 ## December 7, 2026 · Program Directory Deduplication
 
 - Grouped 703 program entries under 477 university and college cards. Removed 39 repeat directory entries and kept all 742 AMS records for citations, research, and saved plans.

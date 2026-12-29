@@ -6,10 +6,14 @@ const mode = document.querySelector('#account-mode');
 const scope = document.querySelector('#account-scope');
 function update() {
   const signup = mode.value === 'signup';
+  document.querySelector('#account-heading').textContent = signup ? 'Create an Account' : 'Sign In';
+  document.querySelector('#password-help').hidden = !signup;
   document.querySelector('#name-field').hidden = !signup;
   form.elements.name.required = signup;
   form.elements.password.autocomplete = signup ? 'new-password' : 'current-password';
   form.elements.password.minLength = signup ? 10 : 1;
+  if (signup) form.elements.password.setAttribute('aria-describedby', 'password-help');
+  else form.elements.password.removeAttribute('aria-describedby');
   document.querySelector('#account-submit').textContent = signup
     ? 'Create My Free Account'
     : 'Sign In';
@@ -57,8 +61,7 @@ form.addEventListener('submit', async (event) => {
       location.assign(plannerUrl());
       return;
     }
-    message.textContent =
-      'Check your inbox for a confirmation link. If this email already has an account, choose Sign In. Your plan can be saved after you confirm your email.';
+    message.textContent = 'Check your inbox for a confirmation link, then sign in.';
   } catch (error) {
     message.textContent = error.message;
   } finally {
@@ -67,12 +70,13 @@ form.addEventListener('submit', async (event) => {
   }
 });
 document.querySelector('#demo-start').addEventListener('click', async (event) => {
-  event.currentTarget.disabled = true;
+  const button = event.currentTarget;
+  button.disabled = true;
   try {
     await openLocalDemo('student');
     location.assign(plannerUrl(true));
   } catch (error) {
     message.textContent = error.message;
-    event.currentTarget.disabled = false;
+    button.disabled = false;
   }
 });

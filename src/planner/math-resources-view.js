@@ -57,7 +57,6 @@ export function drawMathResources(view) {
     <header class="math-resources-intro">
       <h2>Mathematics Mentoring, Programs and Conferences</h2>
       <p>Explore mathematics programs, conferences and mentoring for first-generation students, women, gender minorities and underrepresented racial and ethnic communities.</p>
-      <p class="quiet">Check each listing for eligibility, application dates and travel support.</p>
     </header>
     <div class="math-resource-tools">
       <label>Search Math Resources<input type="search" id="math-resource-query" value="${html(filters.query)}" placeholder="EDGE, mentoring, conference, graduate preparation…"></label>

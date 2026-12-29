@@ -13,7 +13,6 @@ import { directorySchools } from '../catalog/directory.js';
 import {
   html,
   sourceLink,
-  deadlineText,
   universityCard,
   programIsSaved,
   comparisonTable,
@@ -42,9 +41,11 @@ let account = null,
   dirty = false,
   saving = false;
 const compared = new Set(); // Public comparison choices do not expose any student's saved list.
+const researchAreas = [...new Set(programs.flatMap((program) => program.areas))].sort();
+const initialArea = new URLSearchParams(location.search).get('area');
 const filters = {
   query: '',
-  area: '',
+  area: researchAreas.includes(initialArea) ? initialArea : '',
   region: '',
   degree: '',
   country: '',
@@ -53,6 +54,16 @@ const filters = {
   page: 1,
 };
 const pageSize = 24;
+const hasDirectoryFilters = () =>
+  Boolean(
+    filters.query ||
+    filters.area ||
+    filters.region ||
+    filters.degree ||
+    filters.country ||
+    filters.contact ||
+    filters.sort !== 'name',
+  );
 let toastTimer;
 function notify(message) {
   const toast = document.querySelector('#toast');
@@ -81,7 +92,7 @@ function route() {
     : 'directory';
 }
 function signInNotice() {
-  return '<div class="empty"><h2>Your Own Planning Space</h2><p>Create a free account to save programs, notes, and deadlines.</p><a class="button primary" href="account.html">Create Free Account</a> <a class="button" href="account.html?mode=signin">Sign In</a></div>';
+  return '<div class="empty"><h2>Sign In to See Your Plan</h2><p>Create a free account to save programs, notes, and deadlines.</p><a class="button primary" href="account.html">Create Free Account</a> <a class="button" href="account.html?mode=signin">Sign In</a></div>';
 }
 function title(heading, description, actions = '') {
   return `<div class="view-heading"><div><h2>${heading}</h2><p>${description}</p></div>${actions}</div>`;
@@ -93,10 +104,33 @@ function drawDirectory() {
       .join('');
   view.innerHTML =
     title(
-      'A Program for Your Next Chapter',
-      `Explore graduate programs at ${directorySchools.length} universities and colleges in the United States and Canada.`,
+      'Program Directory',
+      `Graduate programs at ${directorySchools.length} schools in the U.S. and Canada.`,
     ) +
-    `<div class="filters"><label>Search Programs<input id="search" type="search" value="${html(filters.query)}" placeholder="School, department, city, or research area"></label><label>Degree Type<select id="degree" aria-label="Degree Type"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], filters.degree)}</select></label><label>Country<select id="country" aria-label="Country"><option value="">All Countries</option>${options(['United States', 'Canada'], filters.country)}</select></label><label>Research Area<select id="area"><option value="">All Areas</option>${options([...new Set(programs.flatMap((p) => p.areas))].sort(), filters.area)}</select></label><label>Region<select id="region"><option value="">All Regions</option>${options([...new Set(programs.map((p) => p.region))].sort(), filters.region)}</select></label><label>Contact Information<select id="contact"><option value="">All Programs</option><option value="university" ${filters.contact === 'university' ? 'selected' : ''}>University-Published Contact</option><option value="department" ${filters.contact === 'department' ? 'selected' : ''}>Department / Program Contact</option><option value="any" ${filters.contact === 'any' ? 'selected' : ''}>Any Listed Email or Phone</option><option value="missing" ${filters.contact === 'missing' ? 'selected' : ''}>No Listed Email or Phone</option></select></label><label>Sort By<select id="sort"><option value="name">School Name</option><option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Published Doctoral Deadline</option></select></label></div><p class="quiet" id="result-count" role="status"></p><div id="results" class="grid"></div><nav id="pagination" class="pagination" aria-label="Directory Pages"></nav><p class="quiet">AMS listings checked ${amsCheckedOn}. ${sourceLink(amsDirectory, 'Browse the AMS Directory')}</p>`;
+    `<div class="filters directory-filters">
+      <div class="directory-filter-row">
+        <label>Search Programs<input id="search" type="search" value="${html(filters.query)}" placeholder="School, department, city, or research area"></label>
+        <label>Degree Type<select id="degree" aria-label="Degree Type"><option value="">All Degree Types</option>${options(['Bridge/Postbaccalaureate', 'Masters', 'Doctoral', 'Certificate'], filters.degree)}</select></label>
+        <label>Country<select id="country" aria-label="Country"><option value="">All Countries</option>${options(['United States', 'Canada'], filters.country)}</select></label>
+      </div>
+      <details class="directory-extra-filters" ${filters.area || filters.region || filters.contact || filters.sort !== 'name' ? 'open' : ''}>
+        <summary>More Filters</summary>
+        <div class="directory-filter-row">
+          <label>Research Area<select id="area"><option value="">All Areas</option>${options(researchAreas, filters.area)}</select></label>
+          <label>Region<select id="region"><option value="">All Regions</option>${options([...new Set(programs.map((p) => p.region))].sort(), filters.region)}</select></label>
+          <label>Contact Information<select id="contact"><option value="">All Programs</option><option value="university" ${filters.contact === 'university' ? 'selected' : ''}>University-Published Contact</option><option value="department" ${filters.contact === 'department' ? 'selected' : ''}>Department or Program Contact</option><option value="any" ${filters.contact === 'any' ? 'selected' : ''}>Any Email or Phone</option><option value="missing" ${filters.contact === 'missing' ? 'selected' : ''}>No Email or Phone</option></select></label>
+          <label>Sort By<select id="sort"><option value="name">School Name</option><option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Doctoral Deadline</option></select></label>
+        </div>
+      </details>
+    </div>
+    <div class="directory-results-bar">
+      <p class="quiet" id="result-count" role="status"></p>
+      <button type="button" class="small" id="clear-directory-filters">Clear Filters</button>
+      <a class="button small primary" id="compare-selected" href="#compare">Compare Selected</a>
+    </div>
+    <div id="results" class="grid"></div>
+    <nav id="pagination" class="pagination" aria-label="Directory Pages"></nav>
+    <p class="quiet">Source: ${sourceLink(amsDirectory, 'AMS Graduate Program Directory')} · Checked ${amsCheckedOn}</p>`;
   drawResults();
 }
 function matchesContactFilter(program, selection) {
@@ -161,28 +195,33 @@ function drawResults() {
   filters.page = Math.min(filters.page, pages);
   const start = (filters.page - 1) * pageSize;
   document.querySelector('#result-count').textContent =
-    `${results.length} of ${directorySchools.length} schools · Showing ${results.length ? start + 1 : 0}–${Math.min(start + pageSize, results.length)} · ${compared.size} programs selected for comparison.`;
+    `${results.length} of ${directorySchools.length} schools · Showing ${results.length ? start + 1 : 0}–${Math.min(start + pageSize, results.length)}${compared.size ? ' · ' + compared.size + ' selected' : ''}`;
+  document.querySelector('#clear-directory-filters').hidden = !hasDirectoryFilters();
+  document.querySelector('#compare-selected').hidden = compared.size < 2;
   document.querySelector('#results').innerHTML = results.length
     ? results
         .slice(start, start + pageSize)
         .map((school) => universityCard(school, plan.saved, compared))
         .join('')
-    : '<p>No matching programs. Try a broader search or another degree type.</p>';
+    : '<div class="empty directory-empty"><h3>No Matching Programs</h3><p>Try a different search or clear your filters.</p></div>';
   document.querySelector('#pagination').innerHTML =
     `<button type="button" data-page="${filters.page - 1}" ${filters.page === 1 ? 'disabled' : ''}>Previous Page</button><span>Page ${filters.page} of ${pages}</span><button type="button" data-page="${filters.page + 1}" ${filters.page === pages ? 'disabled' : ''}>Next Page</button>`;
+}
+function updateCompareCount() {
+  const count = document.querySelector('#compare-count');
+  count.textContent = compared.size;
+  count.hidden = compared.size === 0;
 }
 function drawComparison() {
   const selected = programs.filter((p) => compared.has(p.id));
   view.innerHTML =
     title(
-      'Compare What Matters',
-      'Compare sourced facts and uncertainties side by side.',
+      'Compare Schools',
+      selected.length >= 2
+        ? 'See fees, deadlines, teaching, and other program details side by side.'
+        : 'Choose at least two programs in the directory.',
       '<a class="button" href="#directory">Choose Programs</a>',
-    ) +
-    (selected.length < 2
-      ? '<div class="empty"><h3>Choose Two or More Programs</h3><p>Check Compare on any program cards in the directory.</p><a class="button primary" href="#directory">Explore Programs</a></div>'
-      : '<p class="notice">Compare source dates and degree scope. AMS reports are not current university verification. “None” includes optional tests without a recommendation; unknown policies remain Not Verified. Program duration is not a measured graduation average.</p>' +
-        comparisonTable(selected));
+    ) + (selected.length >= 2 ? comparisonTable(selected) : '');
 }
 function savedPrograms() {
   return programs.filter((p) => Object.hasOwn(plan.saved, p.id));
@@ -206,15 +245,12 @@ function drawSaved() {
   }
   const list = savedPrograms();
   view.innerHTML =
-    title(
-      'Your Saved Programs',
-      'A shortlist, a few notes, and a clearer plan. Save changes using the button at the bottom right.',
-    ) +
+    title('Your Saved Programs', 'Keep your notes, deadlines, and to-dos for each program.') +
     (Object.keys(legacyEntries()).some((id) => !plan.saved[id])
-      ? '<p class="notice">An earlier shortlist exists for this account in this browser. <button type="button" id="import-legacy">Import My Earlier Saved Programs</button> Existing notes and plans will be preserved.</p>'
+      ? '<p class="notice">Found an earlier shortlist in this browser. <button type="button" id="import-legacy">Import My Earlier Saved Programs</button></p>'
       : '') +
     (!list.length
-      ? '<div class="empty"><h3>Start with a Few Possibilities</h3><p>Save schools from the directory to build your shortlist and checklist.</p><a class="button primary" href="#directory">Find Programs</a></div>'
+      ? '<div class="empty"><h3>No Saved Programs Yet</h3><p>Use Save Program to add a program from the directory.</p><a class="button primary" href="#directory">Find Programs</a></div>'
       : `<form id="saved-form">${list.map((p) => savedCard(p)).join('')}<div class="save-bar"><span id="save-state">All Changes Saved</span><button class="primary" type="submit">Save All Program Changes</button></div></form>`);
 }
 function savedCard(p) {
@@ -222,7 +258,7 @@ function savedCard(p) {
   const writingButton = writingFor(p, entry.degree).length
     ? `<button type="button" class="small" data-writing="${p.id}">View Statements and Questions</button>`
     : '';
-  return `<article class="panel plan-card" id="plan-${p.id}"><div class="card-top"><div><p class="eyebrow">${html(p.city)}</p><h3>${html(p.name)} · ${html(p.title)}</h3></div><button type="button" class="small" data-remove="${p.id}">Remove Program</button></div><p class="quiet">Published: ${html(deadlineText(p))}. ${sourceLink(p.sources[0]?.[1], 'Check Current Requirements')}</p><label>Degree or Program Track<select name="${p.id}.degree"><option value="">Choose a Degree for Planning</option>${p.degrees.map((degree) => `<option ${entry.degree === degree ? 'selected' : ''}>${html(degree)}</option>`).join('')}</select><span class="quiet">University policies and dates may differ by degree. Notes apply to this saved AMS listing.</span></label><div class="form-grid"><label>Planning Stage<select name="${p.id}.stage">${stages.map((stage) => `<option ${entry.stage === stage ? 'selected' : ''}>${html(stage)}</option>`).join('')}</select></label><label>My Planning Deadline<input type="date" name="${p.id}.deadline" value="${html(entry.deadline)}"><span class="quiet">Optional personal override. Published date: ${html(effectiveDeadline(p, { degree: entry.degree }) || 'No Confirmed Date for This Degree')}.</span></label></div><label>Research Notes<textarea name="${p.id}.notes" maxlength="5000" placeholder="Faculty interests, funding questions, what feels like a good fit…">${html(entry.notes)}</textarea></label><h3>My Planning Checklist</h3><div class="tasks">${checklist.map(([id, label]) => `<label class="check"><input type="checkbox" name="${p.id}.task.${id}" ${entry.tasks[id] ? 'checked' : ''}>${label}</label>`).join('')}</div><p class="quiet">${checklist.filter(([id]) => entry.tasks[id]).length} of ${checklist.length} planning steps complete. These are personal reminders; they do not verify submission or receipt.</p><div class="actions"><button type="button" class="small" data-details="${p.id}">View Program Research</button>${writingButton}</div></article>`;
+  return `<article class="panel plan-card" id="plan-${p.id}"><div class="card-top"><div><p class="eyebrow">${html(p.city)}</p><h3>${html(p.name)} · ${html(p.title)}</h3></div><button type="button" class="small" data-remove="${p.id}">Remove Program</button></div><label>Degree or Program Track<select name="${p.id}.degree"><option value="">Choose a Degree for Planning</option>${p.degrees.map((degree) => `<option ${entry.degree === degree ? 'selected' : ''}>${html(degree)}</option>`).join('')}</select></label><div class="form-grid"><label>Planning Stage<select name="${p.id}.stage">${stages.map((stage) => `<option ${entry.stage === stage ? 'selected' : ''}>${html(stage)}</option>`).join('')}</select></label><label>My Planning Deadline<input type="date" name="${p.id}.deadline" value="${html(entry.deadline)}"><span class="quiet">School deadline: ${html(effectiveDeadline(p, { degree: entry.degree }) || 'Not available for this degree')}.</span></label></div><label>Research Notes<textarea name="${p.id}.notes" maxlength="5000" placeholder="Faculty interests, funding questions, what feels like a good fit…">${html(entry.notes)}</textarea></label><h3>My Planning Checklist</h3><div class="tasks">${checklist.map(([id, label]) => `<label class="check"><input type="checkbox" name="${p.id}.task.${id}" ${entry.tasks[id] ? 'checked' : ''}>${label}</label>`).join('')}</div><p class="quiet">${checklist.filter(([id]) => entry.tasks[id]).length} of ${checklist.length} to-dos complete</p><div class="actions"><button type="button" class="small" data-details="${p.id}">View Program Research</button>${writingButton}</div></article>`;
 }
 function deadlineRows() {
   return savedPrograms()
@@ -237,17 +273,16 @@ function drawDeadlines() {
   const rows = deadlineRows();
   view.innerHTML =
     title(
-      'A Little More Time to Plan',
-      'Published deadlines and your personal overrides, in one place.',
+      'Deadlines',
+      'See school deadlines and dates you’ve added.',
       rows.length ? '<button type="button" id="calendar-export">Download Calendar</button>' : '',
     ) +
-    '<p class="notice">Calendar events are all-day planning reminders. Verify the university’s exact time, time zone, and cycle. No automated emails are sent.</p>' +
     (!rows.length
-      ? '<div class="empty"><h3>No Deadlines Yet</h3><p>Save a few programs to start your timeline.</p><a class="button" href="#directory">Explore Programs</a></div>'
+      ? '<div class="empty"><h3>No Deadlines Yet</h3><p>Save a program or add your own date in Saved Programs.</p><a class="button" href="#directory">Explore Programs</a></div>'
       : `<div class="panel">${rows
           .map(({ program: p, date }) => {
             const days = daysAway(date);
-            return `<div class="calendar-row"><div class="calendar-date ${days !== null && days <= 14 ? 'due-soon' : ''}">${html(date || 'Confirm Date')}</div><div><h3>${html(p.name)} · ${html(p.title)}</h3><p class="quiet">${html(plan.saved[p.id].deadline ? 'Your Personal Planning Date' : date ? 'Published Date for ' + (plan.saved[p.id].degree || 'Selected Degree') : 'No Verified Cycle Date for the Selected Degree')} ${days === null ? '' : days < 0 ? '· Date Passed' : days === 0 ? '· Today' : `· In ${days} Days`}</p>${sourceLink(p.sources[0]?.[1], 'Verify with the University')}</div></div>`;
+            return `<div class="calendar-row"><div class="calendar-date ${days !== null && days <= 14 ? 'due-soon' : ''}">${html(date || 'Confirm Date')}</div><div><h3>${html(p.name)} · ${html(p.title)}</h3><p class="quiet">${html(plan.saved[p.id].deadline ? 'Your Date' : date ? 'Published Date for ' + (plan.saved[p.id].degree || 'Selected Degree') : 'No Date Listed for This Degree')} ${days === null ? '' : days < 0 ? '· Date Passed' : days === 0 ? '· Today' : `· In ${days} Days`}</p>${sourceLink(p.sources[0]?.[1], 'Verify with the University')}</div></div>`;
           })
           .join(
             '',
@@ -260,11 +295,8 @@ function drawProfile() {
   }
   const p = plan.profile;
   view.innerHTML =
-    title(
-      'My Planning Profile',
-      'Keep the context for your program research. You can update this at any time.',
-    ) +
-    `<form id="profile-form" class="panel"><p class="notice">${account.local ? 'Local Preview · This profile stays in this browser. It will not appear on another device. Choose Online Account when signing in or creating an account for private storage across devices.' : 'Online Profile · Press Save My Profile to store your name, college and interests privately in your account. Sign in to the same online account on another browser or device to retrieve them.'}</p><label>Your Name<input name="name" value="${html(p.name)}" maxlength="120" autocomplete="name"></label><label>College or University<input name="college" value="${html(p.college)}" maxlength="200" autocomplete="organization"></label><label>Mathematical Interests<textarea name="interests" maxlength="1000" placeholder="Areas you want to explore, questions you want to ask…">${html(p.interests)}</textarea></label><p class="quiet">Signed in as ${html(account.user.email)}. This profile is for planning; application files and academic records are outside this website’s scope.</p><div class="save-bar"><span id="save-state">All Changes Saved</span><button class="primary" type="submit">Save My Profile</button></div></form>`;
+    title('Your Profile', 'Add your background and the math you’d like to study.') +
+    `<form id="profile-form" class="panel"><label>Your Name<input name="name" value="${html(p.name)}" maxlength="120" autocomplete="name"></label><label>College or University<input name="college" value="${html(p.college)}" maxlength="200" autocomplete="organization"></label><label>Mathematical Interests<textarea name="interests" maxlength="1000" placeholder="Areas you want to explore, questions you want to ask…">${html(p.interests)}</textarea></label><p class="quiet">Signed in as ${html(account.user.email)}</p><div class="save-bar"><span id="save-state">All Changes Saved</span><button class="primary" type="submit">Save My Profile</button></div></form>`;
 }
 const availableShortlist = () => (account && !storageError ? plan.saved : null);
 function render() {
@@ -279,7 +311,7 @@ function render() {
     else link.removeAttribute('aria-current');
   });
   document.querySelector('#hero').hidden = key !== 'directory' || !!location.hash;
-  document.querySelector('#compare-count').textContent = compared.size;
+  updateCompareCount();
   if (!ready) return;
   stopOutcomesMotion();
   if (storageError && ['saved', 'profile', 'deadlines'].includes(key)) {
@@ -346,10 +378,12 @@ view.addEventListener('change', (event) => {
     drawResults();
   }
   if (event.target.matches('[data-compare]')) {
-    if (event.target.checked) compared.add(event.target.dataset.compare);
-    else compared.delete(event.target.dataset.compare);
-    document.querySelector('#compare-count').textContent = compared.size;
+    const programId = event.target.dataset.compare;
+    if (event.target.checked) compared.add(programId);
+    else compared.delete(programId);
+    updateCompareCount();
     drawResults();
+    view.querySelector(`[data-compare="${CSS.escape(programId)}"]`)?.focus({ preventScroll: true });
     notify(`${compared.size} Programs Selected for Comparison`);
   }
   if (event.target.closest('#saved-form')) {
@@ -400,6 +434,24 @@ async function actions(event) {
     if (dialog.open) dialog.close();
     location.hash = 'requirements';
     render();
+    return;
+  }
+  if (button.id === 'clear-directory-filters') {
+    Object.assign(filters, {
+      query: '',
+      area: '',
+      region: '',
+      degree: '',
+      country: '',
+      contact: '',
+      sort: 'name',
+      page: 1,
+    });
+    const url = new URL(location.href);
+    url.searchParams.delete('area');
+    history.replaceState(null, '', url);
+    drawDirectory();
+    document.querySelector('#search').focus();
     return;
   }
   const { details, save, remove, uncompare } = button.dataset;
@@ -587,8 +639,8 @@ async function start() {
           ? account.user.name
           : account.user.user_metadata?.name || '';
       document.querySelector('#account-status').textContent = account.local
-        ? 'Local Preview · Saved in This Browser Only · ' + account.user.email
-        : 'Your Private Planning Workspace · Saved Across Devices · ' + account.user.email;
+        ? 'Saved in this browser · ' + account.user.email
+        : 'Signed in as ' + account.user.email;
       mountProfileNavigation();
       document.querySelector('#sign-out').addEventListener('click', async () => {
         if (!confirmDiscard()) return;
@@ -628,7 +680,7 @@ async function start() {
   } catch (error) {
     storageError = error.message;
     document.querySelector('#account-status').textContent =
-      'No Account Needed · Browsing and comparisons are available. Online account access is temporarily unavailable.';
+      'Online sign-in is temporarily unavailable. You can still browse.';
   }
   ready = true;
   render();

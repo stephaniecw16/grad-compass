@@ -7,7 +7,7 @@
       name="description"
       content="A free place to discover, compare, and plan for mathematics graduate programs."
     />
-    <title>Grad Compass · Find Your Next Chapter</title>
+    <title>Grad Compass · Math Graduate Programs</title>
     <link rel="stylesheet" href="styles/planner.css" />
     <link rel="stylesheet" href="styles/outcomes.css" />
     <script type="module" src="src/planner/planner.js"></script>
@@ -17,7 +17,7 @@
     <header class="site-header">
       <a class="brand" href="index.html"
         ><span class="gamma" aria-hidden="true">γ</span> Grad Compass</a
-      ><span class="brand-note">Your Math Grad School Planner</span>
+      >
       <div id="account-links">
         <a href="account.html?mode=signin">Sign In</a
         ><a class="button primary small" href="account.html">Create Free Account</a>
@@ -25,44 +25,42 @@
     </header>
     <main id="main">
       <section class="hero" id="hero">
-        <div>
-          <p class="eyebrow">A Little Clarity for Your Next Chapter</p>
-          <h1>Find the Math Program<br />That Fits You.</h1>
+        <div class="hero-intro">
+          <h1>Find a Math Graduate Program</h1>
           <p class="hero-copy">
-            Explore graduate programs across mathematics and related subjects, compare what matters,
-            and keep your research and deadlines together. Browsing and comparisons are free, with
-            no account required.
+            Compare programs, see what you’ll need to apply, and keep track of deadlines. Browse for
+            free without an account.
           </p>
           <div class="actions">
-            <a class="button primary" href="#directory"
-              >Explore All AMS Programs <span aria-hidden="true">↗</span></a
-            ><a href="#why-math">What Can You Do with Mathematics?</a>
+            <a class="button primary" href="#directory">Explore Programs</a>
             <a href="account.html#demo">Try the Student Demo</a>
           </div>
-          <p class="quiet">
-            Apply through each university’s official website. Grad Compass is your planning space.
-          </p>
         </div>
-        <aside class="hero-note" aria-label="Planning overview">
-          <span class="note-symbol" aria-hidden="true">∑</span>
-          <p>Big Questions.<br />Clearer Choices.</p>
-          <div><span>01</span> Discover Your Options</div>
-          <div><span>02</span> Compare Your Priorities</div>
-          <div><span>03</span> Make Your Plan</div>
-        </aside>
+        <div class="hero-research">
+          <h2>Browse by Research Area</h2>
+          <ul>
+            <li><a href="?area=Applied+Mathematics#directory">Applied Mathematics</a></li>
+            <li>
+              <a href="?area=Statistics+and+Biostatistics#directory"
+                >Statistics and Biostatistics</a
+              >
+            </li>
+            <li>
+              <a href="?area=Algebra+and+Number+Theory#directory">Algebra and Number Theory</a>
+            </li>
+            <li><a href="?area=Geometry+and+Topology#directory">Geometry and Topology</a></li>
+          </ul>
+        </div>
       </section>
       <nav class="tabs" aria-label="Student Workspace" inert>
         <a href="#directory">Program Directory</a><a href="#why-math">Why Math?</a
         ><a href="#funding">Scholarships and Fellowships</a
         ><a href="#requirements">Application Requirements</a
-        ><a href="#compare">Compare Schools <span id="compare-count">0</span></a>
+        ><a href="#compare">Compare Schools <span id="compare-count" hidden>0</span></a>
       </nav>
-      <div id="account-status" class="account-status" role="status">
-        No Account Needed · Browse and compare freely. Sign in only to save your shortlist, notes,
-        and deadlines.
-      </div>
+      <div id="account-status" class="account-status" role="status"></div>
       <div id="workspace" aria-busy="true">
-        <section id="view" aria-live="polite"><p>Loading the Program Directory…</p></section>
+        <section id="view"><p role="status">Loading Programs…</p></section>
       </div>
     </main>
     <footer>
