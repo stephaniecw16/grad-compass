@@ -1,6 +1,11 @@
 import { departmentPanel, departmentCardLinks, contactSummary } from './department-view.js';
 import { duplicateProgramIds, duplicatesByProgram } from '../catalog/directory.js';
 import { fieldEvidence, fieldLabels } from '../catalog/evidence.js';
+import {
+  acceptanceRateLabel,
+  acceptanceRatesCheckedOn,
+  formatAcceptanceRate,
+} from '../catalog/acceptance-rates.js';
 import { html, sourceLink } from './markup.js';
 export { html, sourceLink } from './markup.js';
 import { writingSummary } from './research-workspace.js';
@@ -12,6 +17,8 @@ const statusLabels = {
 export function compareCell(p, key) {
   if (key === 'departmentContacts') return contactSummary(p);
   const field = fieldEvidence(p, key);
+  if (field.rates) return rateRows(field.rates, true);
+  if (key === 'acceptanceRate') return '<span class="quiet">No published rate found</span>';
   if (!field.source && field.status === 'unverified')
     return '<span class="quiet">Not verified</span>';
   const source = sourceLink(field.source, statusLabels[field.status]);
@@ -27,6 +34,17 @@ export function compareCell(p, key) {
         : ''
     }`;
 }
+function rateRows(rates, showCounts = false) {
+  return rates
+    .map(
+      (rate) => `<p class="program-rate"><strong>${formatAcceptanceRate(rate)}</strong>
+      <span class="quiet">${html(acceptanceRateLabel(rate))}</span>
+      <span class="field-source">${sourceLink(rate.source, 'Rate Source')}</span>
+      ${showCounts ? `<br><span class="quiet">${rate.applied ? `${rate.admitted.toLocaleString('en-US')} offers / ${rate.applied.toLocaleString('en-US')} applications · ` : ''}Checked ${acceptanceRatesCheckedOn}</span>` : ''}
+    </p>`,
+    )
+    .join('');
+}
 export function programIsSaved(programId, shortlist) {
   const primaryId = duplicateProgramIds[programId] || programId;
   return (
@@ -34,8 +52,8 @@ export function programIsSaved(programId, shortlist) {
     (duplicatesByProgram.get(primaryId) || []).some((p) => Object.hasOwn(shortlist, p.id))
   );
 }
-function programCard({ program: p, title, degrees }, school, saved, compared) {
-  return `<section class="university-program" data-program="${p.id}"><h4>${html(title)}</h4><p class="location">${html(p.city)}</p><p class="quiet">${html(degrees.join(' · ') || 'Degree Not Listed')}</p><div class="tags">${p.areas
+function programCard({ program: p, title, degrees, rates }, school, saved, compared) {
+  return `<section class="university-program" data-program="${p.id}"><h4>${html(title)}</h4><p class="location">${html(p.city)}</p><p class="quiet">${html(degrees.join(' · ') || 'Degree Not Listed')}</p>${rates.length ? `<div class="program-rates"><strong>Acceptance Rate</strong>${rateRows(rates)}</div>` : ''}<div class="tags">${p.areas
     .slice(0, 3)
     .map((area) => `<span>${html(area)}</span>`)
     .join(

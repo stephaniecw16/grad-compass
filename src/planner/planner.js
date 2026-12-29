@@ -1,6 +1,7 @@
 import { drawMathResources, handleMathResourceEvent } from './math-resources-view.js';
 import { drawOutcomes, handleOutcomesClick, stopOutcomesMotion } from './outcomes-view.js';
 import { departmentInfo } from '../catalog/department-info.js';
+import { acceptanceRatesFor, compareAcceptanceRates } from '../catalog/acceptance-rates.js';
 import { writingFor } from '../catalog/application-writing.js';
 import {
   drawFunding,
@@ -119,7 +120,12 @@ function drawDirectory() {
           <label>Research Area<select id="area"><option value="">All Areas</option>${options(researchAreas, filters.area)}</select></label>
           <label>Region<select id="region"><option value="">All Regions</option>${options([...new Set(programs.map((p) => p.region))].sort(), filters.region)}</select></label>
           <label>Contact Information<select id="contact"><option value="">All Programs</option><option value="university" ${filters.contact === 'university' ? 'selected' : ''}>University-Published Contact</option><option value="department" ${filters.contact === 'department' ? 'selected' : ''}>Department or Program Contact</option><option value="any" ${filters.contact === 'any' ? 'selected' : ''}>Any Email or Phone</option><option value="missing" ${filters.contact === 'missing' ? 'selected' : ''}>No Email or Phone</option></select></label>
-          <label>Sort By<select id="sort"><option value="name">School Name</option><option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Doctoral Deadline</option></select></label>
+          <label>Sort By<select id="sort" aria-label="Sort By">
+            <option value="name">School Name</option>
+            <option value="deadline" ${filters.sort === 'deadline' ? 'selected' : ''}>Doctoral Deadline</option>
+            <option value="rate-asc" ${filters.sort === 'rate-asc' ? 'selected' : ''}>Acceptance Rate (Low to High)</option>
+            <option value="rate-desc" ${filters.sort === 'rate-desc' ? 'selected' : ''}>Acceptance Rate (High to Low)</option>
+          </select></label>
         </div>
       </details>
     </div>
@@ -128,6 +134,7 @@ function drawDirectory() {
       <button type="button" class="small" id="clear-directory-filters">Clear Filters</button>
       <a class="button small primary" id="compare-selected" href="#compare">Compare Selected</a>
     </div>
+    <p class="quiet" id="rate-sort-note" hidden></p>
     <div id="results" class="grid"></div>
     <nav id="pagination" class="pagination" aria-label="Directory Pages"></nav>
     <p class="quiet">Source: ${sourceLink(amsDirectory, 'AMS Graduate Program Directory')} · Checked ${amsCheckedOn}</p>`;
@@ -146,7 +153,13 @@ function matchesContactFilter(program, selection) {
 function drawResults() {
   const query = filters.query.trim().toLowerCase();
   const byDeadline = filters.sort === 'deadline';
+  const byRate = filters.sort.startsWith('rate-');
+  const descendingRate = filters.sort === 'rate-desc';
   const doctoralDeadline = ({ program }) => program.deadlinesByDegree.Doctoral || '9999';
+  const compareEntries = (a, b) => {
+    if (byRate) return compareAcceptanceRates(a.sortRate, b.sortRate, descendingRate);
+    return byDeadline ? doctoralDeadline(a).localeCompare(doctoralDeadline(b)) : 0;
+  };
   const results = directorySchools
     .map((school) => ({
       ...school,
@@ -163,6 +176,7 @@ function drawResults() {
                   p.ams.institution,
                   p.title,
                   p.city,
+                  p.ams.location,
                   p.country,
                   p.ams.department,
                   ...p.areas,
@@ -178,19 +192,18 @@ function drawResults() {
             (!filters.contact || matchesContactFilter(program, filters.contact))
           );
         })
-        .sort(
-          (a, b) =>
-            (byDeadline ? doctoralDeadline(a).localeCompare(doctoralDeadline(b)) : 0) ||
-            a.title.localeCompare(b.title),
-        ),
+        .map((entry) => {
+          const rates = acceptanceRatesFor(entry.program, filters.degree);
+          if (byRate) {
+            rates.sort((a, b) => compareAcceptanceRates(a.percent, b.percent, descendingRate));
+          }
+          const sortRate = rates[0]?.percent ?? null;
+          return { ...entry, rates, sortRate };
+        })
+        .sort((a, b) => compareEntries(a, b) || a.title.localeCompare(b.title)),
     }))
     .filter((school) => school.programs.length)
-    .sort(
-      (a, b) =>
-        (byDeadline
-          ? doctoralDeadline(a.programs[0]).localeCompare(doctoralDeadline(b.programs[0]))
-          : 0) || a.name.localeCompare(b.name),
-    );
+    .sort((a, b) => compareEntries(a.programs[0], b.programs[0]) || a.name.localeCompare(b.name));
   const pages = Math.max(1, Math.ceil(results.length / pageSize));
   filters.page = Math.min(filters.page, pages);
   const start = (filters.page - 1) * pageSize;
@@ -198,6 +211,11 @@ function drawResults() {
     `${results.length} of ${directorySchools.length} schools · Showing ${results.length ? start + 1 : 0}–${Math.min(start + pageSize, results.length)}${compared.size ? ' · ' + compared.size + ' selected' : ''}`;
   document.querySelector('#clear-directory-filters').hidden = !hasDirectoryFilters();
   document.querySelector('#compare-selected').hidden = compared.size < 2;
+  const rateSortNote = document.querySelector('#rate-sort-note');
+  rateSortNote.hidden = !byRate;
+  rateSortNote.textContent = byRate
+    ? `Schools are sorted by their ${descendingRate ? 'highest' : 'lowest'} published rate among matching programs. Schools without a rate appear last.`
+    : '';
   document.querySelector('#results').innerHTML = results.length
     ? results
         .slice(start, start + pageSize)

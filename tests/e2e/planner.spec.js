@@ -199,6 +199,48 @@ test('the complete AMS catalog supports pagination, Canadian and degree filters,
   await expect(page.locator('#results')).toContainText('Data Science and Statistics');
 });
 
+test('directory sorts by published acceptance rates in both directions and keeps unknowns last', async ({
+  page,
+}) => {
+  await page.goto('/#directory');
+  await page.getByText('More Filters', { exact: true }).click();
+  const sort = page.getByRole('combobox', { name: 'Sort By' });
+  const cards = page.locator('#results > article');
+  const rates = () =>
+    cards.evaluateAll((results) =>
+      results.map((card) => {
+        const text = card.querySelector('.program-rate strong')?.textContent;
+        return text ? Number.parseFloat(text) : null;
+      }),
+    );
+  for (const [value, direction] of [
+    ['rate-asc', 1],
+    ['rate-desc', -1],
+  ]) {
+    await sort.selectOption(value);
+    await expect(page.locator('#rate-sort-note')).toContainText('published rate');
+    const values = await rates();
+    const known = values.filter((value) => value !== null);
+    expect(known.length).toBeGreaterThan(1);
+    expect(values).toEqual([
+      ...known.slice().sort((a, b) => direction * (a - b)),
+      ...values.filter((value) => value === null),
+    ]);
+  }
+  await page.getByRole('searchbox', { name: 'Search Programs' }).fill('British Columbia');
+  await page.getByLabel('Degree Type', { exact: true }).selectOption('Doctoral');
+  const statistics = page.locator('[data-program="ams-51"]');
+  await expect(statistics).toContainText('Vancouver, British Columbia, Canada');
+  await expect(statistics.locator('.program-rate')).toContainText('30.2%');
+  await expect(statistics.locator('.program-rate')).not.toContainText('16.3%');
+  await statistics.getByRole('button', { name: 'Program Details' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('link', { name: 'Rate Source' }).first()).toHaveAttribute(
+    'href',
+    /grad\.ubc\.ca\/.+phd-statistics/,
+  );
+});
+
 test('a removed directory duplicate keeps its saved plan and source link', async ({ page }) => {
   await signup(page, 'older-shortlist@example.invalid', 'Fictional Returning Student');
   await page.getByRole('link', { name: 'Program Directory', exact: true }).click();

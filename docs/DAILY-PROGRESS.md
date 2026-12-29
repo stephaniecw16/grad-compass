@@ -1,5 +1,11 @@
 # Daily Progress
 
+## December 13, 2026 · Locations and Acceptance Rates
+
+- Standardized locations with a comma between the state or province and country, including school cards, saved programs, program details, and comparisons.
+- Added 23 program-level acceptance rates across 18 AMS listings at seven universities. Each rate includes its degree, cohort, and university source. Added both sort directions. Schools without a published rate appear last. [Research notes](ACCEPTANCE-RATES.md)
+- Passed 46 Chromium and WebKit browser cases, 31 planner checks, and the source, lint, formatting, type, and build checks.
+
 ## December 7, 2026 · Why Math Background and Analysis
 
 - Replaced the green Why Math hero with a paper-colored background and an original plot of the Joukowsky transform. The curves fade beneath the headline, and on phones the artwork sits below the main copy.

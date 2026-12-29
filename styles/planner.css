@@ -382,6 +382,17 @@ input[type='checkbox'] {
 .university-program p {
   margin: 0.4rem 0;
 }
+.program-rates {
+  border-left: 2px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  background: var(--paper);
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+.program-rate span {
+  margin-left: 0.3rem;
+}
 .university-program .tags {
   margin: 0.65rem 0;
 }

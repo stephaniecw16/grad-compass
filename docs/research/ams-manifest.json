@@ -863,6 +863,12 @@
       "ams": 0,
       "unverified": 724
     },
+    "acceptanceRate": {
+      "label": "Acceptance Rate",
+      "university": 18,
+      "ams": 0,
+      "unverified": 724
+    },
     "deadline": {
       "label": "Application Deadline",
       "university": 37,

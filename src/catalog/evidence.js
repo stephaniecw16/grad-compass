@@ -1,4 +1,11 @@
 import { departmentEvidence } from './department-info.js';
+import { formatLocation } from './catalog.js';
+import {
+  acceptanceRateLabel,
+  acceptanceRatesCheckedOn,
+  acceptanceRatesFor,
+  formatAcceptanceRate,
+} from './acceptance-rates.js';
 // Every comparison cell carries its own source, scope, and verification state.
 // AMS reports are useful evidence, but are never presented as a current university policy.
 import { comparisonData, comparisonMissing } from './comparison-data.js';
@@ -26,6 +33,7 @@ export const fieldLabels = [
   ['funding', 'Funding and Support Conditions'],
   ['milestones', 'Degree Requirements / Milestones'],
   ['preparation', 'Preparation / Admissions Notes'],
+  ['acceptanceRate', 'Acceptance Rate'],
   ['deadline', 'Application Deadline'],
   ['feePublished', 'Published Base Application Fee'],
   ['feeDomestic', 'Application Fee · Domestic'],
@@ -73,11 +81,32 @@ function tracks(program, callback) {
 export function fieldEvidence(program, key) {
   const p = program,
     report = p.ams;
+  if (key === 'acceptanceRate') {
+    const rates = acceptanceRatesFor(p);
+    if (!rates.length) return unknown(key);
+    const value = rates
+      .map((rate) => `${formatAcceptanceRate(rate)} (${acceptanceRateLabel(rate)})`)
+      .join(' · ');
+    return {
+      ...university(
+        value,
+        rates[0].source,
+        acceptanceRatesCheckedOn,
+        'Offers of admission divided by applications.',
+      ),
+      rates,
+    };
+  }
   if (key === 'departmentWebsite' || key === 'departmentContacts')
     return departmentEvidence(program, key) || unknown(key);
   const reviewed = universityChecks[report.amsId]?.[key];
   if (reviewed)
-    return { ...reviewed, status: reviewed.verification || 'university', checkedOn: '2026-11-23' };
+    return {
+      ...reviewed,
+      value: key === 'location' ? formatLocation(reviewed.value) : reviewed.value,
+      status: reviewed.verification || 'university',
+      checkedOn: '2026-11-23',
+    };
   if (key === 'degrees')
     return ams(
       p,
@@ -98,11 +127,11 @@ export function fieldEvidence(program, key) {
           p.city,
           p.officialUrl,
           p.checkedOn,
-          'Previously sourced location; AMS reports ' + report.location,
+          'Previously sourced location; AMS reports ' + formatLocation(report.location),
         )
       : ams(
           p,
-          report.location || 'Location not supplied',
+          formatLocation(report.location),
           'Check the university if the AMS location looks inconsistent.',
         );
   if (key === 'areas') {

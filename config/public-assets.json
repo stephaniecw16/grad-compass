@@ -4,6 +4,7 @@
   "index.html",
   "recommend-online.html",
   "recommend.html",
+  "src/catalog/acceptance-rates.js",
   "src/catalog/ams-data.js",
   "src/catalog/application-requirements-december.js",
   "src/catalog/application-writing.js",

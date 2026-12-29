@@ -1,0 +1,17 @@
+# Graduate Program Acceptance Rates
+
+Sources checked December 13, 2026. The first pass covers 23 rates across 18 AMS listings at seven universities.
+
+Rates represent offers of admission divided by applications for the reported program, degree, and cohort. Where a report gives a percentage from rounded averages, Grad Compass displays the published percentage. The directory keeps older figures labeled with their original years. Combined figures appear in the all-degrees view. Degree filters use only figures for the selected degree.
+
+| University | Reports Used |
+| --- | --- |
+| University of British Columbia | Vancouver Mathematics and Statistics program pages. Offers and applications for the 2025 master’s and PhD cohorts. [Mathematics PhD](https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics) · [Mathematics MSc](https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-mathematics) · [Statistics PhD](https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-statistics) · [Statistics MSc](https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-statistics) |
+| University of California, Los Angeles | Program profile percentages for Fall 2019 through Fall 2023. The Mathematics profile reports doctoral study. Biomathematics, Biostatistics, and Statistics each report across degrees. [Mathematics](https://grad.ucla.edu/requirements/?app=statistics&major=0540) · [Biomathematics](https://grad.ucla.edu/requirements/?app=statistics&major=0121) · [Biostatistics](https://grad.ucla.edu/requirements/?app=statistics&major=0132) · [Statistics](https://grad.ucla.edu/requirements/?app=statistics&major=0891) |
+| Cornell University | Select each graduate field in the doctoral dashboard. Applied Mathematics, Computational Biology, Operations Research and Information Engineering, and Statistics use 2024–25. Mathematics uses 2023–24 because the 2024–25 dashboard row shows 17 applications, zero offers, and one matriculation. [Doctoral Program Statistics](https://gradschool.cornell.edu/about/program-metrics-assessments-and-outcomes/doctoral-program-statistics/) |
+| Duke University | Statistical Science master’s and PhD application and offer counts for the completed 2025–26 academic year. [Master’s](https://gradschool.duke.edu/about/statistics/statistical-science-master-s-admissions-and-enrollment-statistics/) · [PhD](https://gradschool.duke.edu/about/statistics/statistical-science-phd-admissions-and-enrollment-statistics/) |
+| Yale University | The 2025 counts from the Mathematics and Statistics and Data Science PhD views. [Graduate School Facts and Figures](https://gsas.yale.edu/admissions/yale-gsas-facts-figures) |
+| University of California, San Diego | Fall 2025 Mathematics and Biostatistics in the historical admissions dashboard. Its scope excludes joint doctoral programs. [Graduate Admissions Data](https://grad.ucsd.edu/about/grad-data/admissions.html) |
+| University of Chicago | Mathematics and Statistics PhD application and admission counts for 2025–26. [PhD Program Data](https://provost.uchicago.edu/initiatives/phd-program-data) |
+
+When a school has more than one rate for the programs in a search, the low-to-high sort uses its lowest rate and the high-to-low sort uses its highest. Schools with no matching rate come last in both directions. A reported zero counts as a published rate. The catalog leaves unpublished figures blank and keeps the underlying AMS listings intact.

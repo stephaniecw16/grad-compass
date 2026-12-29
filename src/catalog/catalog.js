@@ -108,9 +108,17 @@ function region(location) {
 function country(location) {
   return location.endsWith('Canada')
     ? 'Canada'
-    : location.endsWith('United States of America')
+    : /United States(?: of America)?$/.test(location)
       ? 'United States'
       : 'Not Listed';
+}
+export function formatLocation(location, reportedCountry = country(location.trim())) {
+  const place = location
+    .trim()
+    .replace(/(?:^|[\s,]+)(?:United States(?: of America)?|Canada)$/, '')
+    .replace(/\s+,/g, ',');
+  if (!place) return reportedCountry === 'Not Listed' ? 'Location Not Listed' : reportedCountry;
+  return reportedCountry === 'Not Listed' ? place : `${place}, ${reportedCountry}`;
 }
 // Directory filters use a short, consistent taxonomy. Original source categories
 // remain unchanged in the evidence rows, with their degree scope and citations.
@@ -146,7 +154,10 @@ export const programs = amsListings.map((ams) => {
     title: old?.title || ams.department || 'Program Details Not Listed',
     degree: old?.degree || ams.tracks.map((track) => track.type).join(' · ') || 'Degree Not Listed',
     degrees: ams.tracks.map((track) => track.type),
-    city: corrections.location?.value || old?.city || ams.location || 'Location Not Listed',
+    city: formatLocation(
+      corrections.location?.value || old?.city || ams.location,
+      country(correctedLocation),
+    ),
     country: country(correctedLocation),
     region: region(correctedLocation),
     areas: [...new Set([...(old?.areas || []), ...areas].map((area) => areaLabels[area] || area))],

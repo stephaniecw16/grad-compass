@@ -2,6 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { programs, degreeTrackCount, curatedAmsIds } from '../../src/catalog/catalog.js';
 import { directorySchools, duplicateProgramIds } from '../../src/catalog/directory.js';
+import {
+  acceptanceRatesByAmsId,
+  acceptanceRatesFor,
+  compareAcceptanceRates,
+  formatAcceptanceRate,
+} from '../../src/catalog/acceptance-rates.js';
 import { amsListings } from '../../src/catalog/ams-data.js';
 import { fieldEvidence, fieldLabels } from '../../src/catalog/evidence.js';
 import { effectiveDeadline, normalizePlan } from '../../src/planner/plan-model.js';
@@ -43,6 +49,38 @@ test('directory groups universities and hides repeat program records without dro
     ['ams-8554', 'boise']);
   assert.ok(findSchool('University of Maryland, College Park'));
   assert.ok(findSchool('University of Maryland Eastern Shore'));
+});
+test('locations show a comma before the country while the AMS source stays intact', () => {
+  const example = programs.find((p) => p.id === 'ams-976');
+  assert.match(example.ams.location, /British Columbia Canada$/);
+  assert.equal(example.city, 'Vancouver, British Columbia, Canada');
+  assert.equal(fieldEvidence(example, 'location').value, example.city);
+  assert.equal(programs.find((p) => p.id === 'brown-math').city, 'Providence, RI, United States');
+  for (const program of programs) {
+    if (program.country !== 'Not Listed') assert.ok(program.city.endsWith(', ' + program.country));
+  }
+});
+test('acceptance rates are sourced, degree-scoped, and sorted with unknowns last', () => {
+  for (const [amsId, rates] of Object.entries(acceptanceRatesByAmsId)) {
+    const program = programs.find((p) => p.ams.amsId === amsId);
+    assert.ok(program, amsId);
+    for (const rate of rates) {
+      assert.ok(rate.degree === 'Combined' || program.degrees.includes(rate.degree), amsId);
+      assert.ok(rate.percent >= 0 && rate.percent <= 100);
+      assert.match(rate.source, /^https:\/\//);
+      assert.ok(rate.cohort);
+      if (rate.applied) assert.equal(rate.percent, (rate.admitted / rate.applied) * 100);
+    }
+  }
+  const ubc = programs.find((p) => p.id === 'ams-51');
+  assert.equal(formatAcceptanceRate(acceptanceRatesFor(ubc, 'Doctoral')[0]), '30.2%');
+  assert.equal(formatAcceptanceRate(acceptanceRatesFor(ubc, 'Masters')[0]), '16.3%');
+  const combined = programs.find((p) => p.id === 'ams-100');
+  assert.equal(acceptanceRatesFor(combined, 'Doctoral').some((rate) => rate.degree === 'Combined'), false);
+  assert.ok(compareAcceptanceRates(12, 35, false) < 0);
+  assert.ok(compareAcceptanceRates(12, 35, true) > 0);
+  assert.ok(compareAcceptanceRates(null, 0, true) > 0);
+  assert.ok(compareAcceptanceRates(null, 0, false) > 0);
 });
 test('every comparison field has source-scoped evidence or an explicit unknown', () => {
   for (const p of programs)
